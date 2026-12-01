@@ -76,6 +76,24 @@ the market's line.
 The résumé, odds and Vegas numbers are shown beside the ranking; none of
 them feed into it.
 
+## Projected scores
+
+A second model predicts total points (`powerrank/models/totals.py`), and each
+game's projected score combines it with the margin: home = (total + margin) / 2,
+away = (total - margin) / 2. It uses the league's recent scoring level,
+opponent-adjusted points scored/allowed and pace (plays per game), the margin
+model's per-play efficiency, both teams' QB and injury adjustments, and roof
+type (actual weather is only recorded after games, so it can't be used).
+
+| total points, mean absolute error | model | Vegas over/under |
+|---|---|---|
+| 2016-2025 (held out) | 10.64 | 10.44 |
+| 2026 through week 12 | 10.95 | 10.43 |
+
+Picking the model's side of the over/under went 1361-1377 on 2016-2025 and
+77-101 in 2026: no betting edge. Knowing who plays QB was the biggest single
+help, as it was for the margin.
+
 ## Team notes
 
 Each team gets a one-to-two sentence note on why it moved. The code works out

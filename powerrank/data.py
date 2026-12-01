@@ -37,6 +37,9 @@ class Game:
     away_coach: str | None = None
     home_qb_name: str | None = None
     away_qb_name: str | None = None
+    # "dome", "closed", "open" or "outdoors"; and the market's over/under.
+    roof: str | None = None
+    total_line: float | None = None
 
     @property
     def played(self) -> bool:
@@ -89,6 +92,8 @@ def to_games(df: pl.DataFrame) -> list[Game]:
             away_coach=r.get("away_coach"),
             home_qb_name=r.get("home_qb_name"),
             away_qb_name=r.get("away_qb_name"),
+            roof=r.get("roof"),
+            total_line=r.get("total_line"),
         )
         for r in df.iter_rows(named=True)
     ]

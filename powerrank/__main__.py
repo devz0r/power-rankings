@@ -22,6 +22,7 @@ from powerrank.models.epa import (
     fit_weights,
     load_weights,
 )
+from powerrank.models import totals
 from powerrank.models.qb import QbTracker
 from powerrank.pbp import FIRST_SEASON, load_qb_games, load_team_games
 from powerrank.teams import load_teams
@@ -107,10 +108,22 @@ def cmd_backtest(args: argparse.Namespace, games: list[Game]) -> None:
             print(f"{name:8}{model_scores.row()}")
         print(f"{'market':8}{market.row()}")
 
+    if inputs is not None:
+        epa = build_epa(games, inputs, fit_seasons=args.train)[0]
+        rows = totals.collect(epa, totals.ScoringTracker(inputs.stats), games, range(args.train.start, args.test.stop))
+        weights = totals.solve([r for r in rows if r[0] in args.train])
+        print("\ntotal points (model vs. the market's over/under)")
+        for label, seasons in (("train", args.train), ("test", args.test)):
+            c = totals.market_comparison([r for r in rows if r[0] in seasons], weights)
+            won, lost = c["over_under"]
+            print(f"{label} {seasons.start}-{seasons.stop - 1}: {c['games']} games, MAE model {c['mae']:.2f}, "
+                  f"market {c['market_mae']:.2f}; picking the model's side of the line: {won}-{lost}")
+
 
 def cmd_fit(args: argparse.Namespace, games: list[Game]) -> None:
     seasons = args.seasons or range(2006, max(g.season for g in games if g.played))
-    model, weights, rows = build_epa(games, load_inputs(games, args.refresh), fit_seasons=seasons)
+    inputs = load_inputs(games, args.refresh)
+    model, weights, rows = build_epa(games, inputs, fit_seasons=seasons)
     pre = model.preseason
     calibration = uncertainty.calibrate(model, games, seasons)
     params = {
@@ -146,6 +159,24 @@ def cmd_fit(args: argparse.Namespace, games: list[Game]) -> None:
         print(f"  {f:10} {w:+8.2f}")
     print(f"wrote {WEIGHTS_PATH}")
 
+    tracker = totals.ScoringTracker(inputs.stats)
+    total_rows = totals.collect(model, tracker, games, seasons)
+    total_weights = totals.solve(total_rows)
+    totals.WEIGHTS_PATH.write_text(
+        json.dumps(
+            {
+                "fitted_on": f"{seasons.start}-{seasons.stop - 1}",
+                "games": len(total_rows),
+                "cross_validated_mae": round(totals.cross_validated_mae(total_rows), 3),
+                "params": {"prior_games": tracker.prior_games, "carryover": tracker.carryover},
+                "weights": {f: round(w, 4) for f, w in total_weights.items()},
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    print(f"wrote {totals.WEIGHTS_PATH}")
+
 
 def completed_through(season_games: list[Game], today: date) -> int | None:
     """Last week such that it and every earlier week are fully played."""
@@ -168,8 +199,10 @@ def cmd_rank(args: argparse.Namespace, games: list[Game]) -> None:
     if through is None:
         sys.exit(f"no completed weeks in {season} yet")
 
-    model = build_model("epa", games, load_inputs(games, args.refresh))
+    inputs = load_inputs(games, args.refresh)
+    model = build_model("epa", games, inputs)
     saved = load_weights()
+    total_weights = totals.load_weights()["weights"] if totals.WEIGHTS_PATH.exists() else None
     previous_notes = {}
     if args.out.exists():
         try:
@@ -192,7 +225,7 @@ def cmd_rank(args: argparse.Namespace, games: list[Game]) -> None:
         games = corrected
     data = report.build(
         model, games, season, through, load_teams(refresh=args.refresh), saved["uncertainty"], previous_notes, client,
-        available,
+        available, totals.ScoringTracker(inputs.stats), total_weights,
     )
     missing = [gid for gid in model.missing_games if gid.startswith(f"{season}_")]
     if missing:
@@ -213,7 +246,13 @@ def cmd_rank(args: argparse.Namespace, games: list[Game]) -> None:
         print(f"\nweek {data['next_week']} (home team's expected margin)")
         for m in data["games"]:
             market = "n/a" if m["market_line"] is None else f"{m['market_line']:+.1f}"
-            print(f"  {m['away']:>3} @ {m['home']:<3}  model {m['model_line']:+5.1f}  market {market:>5}")
+            line = f"  {m['away']:>3} @ {m['home']:<3}  model {m['model_line']:+5.1f}  market {market:>5}"
+            if "projected_score" in m:
+                ps = m["projected_score"]
+                vegas_total = "n/a" if m["market_total"] is None else f"{m['market_total']:.1f}"
+                line += (f"   projected {m['away']} {ps['away']:.0f}, {m['home']} {ps['home']:.0f}"
+                         f"  (total {m['model_total']:.1f}, market {vegas_total})")
+            print(line)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(data, indent=2) + "\n")

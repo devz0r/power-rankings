@@ -1,0 +1,68 @@
+import itertools
+
+import pytest
+
+from powerrank.data import Game
+from powerrank.models import totals as T
+
+OFFENSE = {"AAA": 7.0, "BBB": 2.0, "CCC": -3.0, "DDD": -6.0}  # points scored above average
+DEFENSE = {"AAA": -4.0, "BBB": 0.0, "CCC": 1.0, "DDD": 3.0}  # points allowed above average
+
+
+def season(base: float = 22.0) -> list[Game]:
+    games = []
+    for i, (home, away) in enumerate(itertools.permutations(sorted(OFFENSE), 2)):
+        games.append(Game(
+            game_id=f"g{i}", season=2020, week=i // 2 + 1, game_type="REG", home=home, away=away,
+            neutral=False, gameday=None,
+            home_score=round(base + OFFENSE[home] + DEFENSE[away]),
+            away_score=round(base + OFFENSE[away] + DEFENSE[home]),
+            spread_line=0.0, roof="dome" if home == "AAA" else "outdoors", total_line=44.0,
+        ))
+    return games
+
+
+def test_tracker_recovers_points_scored_and_allowed():
+    tracker = T.ScoringTracker(prior_games=0.01, carryover=0.0)
+    T.replay(tracker, season())
+    for team in OFFENSE:
+        assert tracker.ratings[team]["off_pts"] == pytest.approx(OFFENSE[team] - sum(OFFENSE.values()) / 4, abs=0.6)
+        assert tracker.ratings[team]["def_pts"] == pytest.approx(DEFENSE[team] - sum(DEFENSE.values()) / 4, abs=0.6)
+
+
+def test_level_follows_recent_scoring():
+    tracker = T.ScoringTracker()
+    T.replay(tracker, season(base=22.0) * 5)
+    assert tracker.level == pytest.approx(44.0, abs=1.0)
+
+
+class FakeEpa:
+    """Stands in for the margin model: flat efficiency, a QB edge for AAA."""
+
+    _features = {t: {"off_pass": 0.0, "off_rush": 0.0, "def_pass": 0.0, "def_rush": 0.0} for t in OFFENSE}
+
+    def qb_adjustment(self, team, qb):
+        return 0.1 if team == "AAA" else 0.0
+
+    def missing(self, season, week, team):
+        return 0.0
+
+
+def test_features_describe_the_matchup():
+    tracker = T.ScoringTracker(prior_games=0.01, carryover=0.0)
+    games = season()
+    T.replay(tracker, games)
+    high = next(g for g in games if g.home == "AAA" and g.away == "BBB")  # two good offenses, AAA dome
+    low = next(g for g in games if g.home == "DDD" and g.away == "CCC")
+    fh, fl = T.features(high, tracker, FakeEpa()), T.features(low, tracker, FakeEpa())
+    assert set(fh) == set(T.FEATURES)
+    assert fh["indoor"] == 1.0 and fl["indoor"] == 0.0
+    assert fh["qb"] == pytest.approx(0.1)
+
+
+def test_solve_and_predict_round_trip():
+    rows = [(2020, {k: float(i % 7) if k == "points" else 0.0 for k in T.FEATURES}, 40.0 + 2 * (i % 7), None)
+            for i in range(50)]
+    weights = T.solve(rows)
+    assert weights["points"] == pytest.approx(2.0)
+    assert T.predict(weights, rows[3][1]) == pytest.approx(rows[3][2])

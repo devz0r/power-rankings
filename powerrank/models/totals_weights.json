@@ -1,0 +1,23 @@
+{
+  "fitted_on": "2006-2025",
+  "games": 5431,
+  "cross_validated_mae": 10.648,
+  "params": {
+    "prior_games": 16.0,
+    "carryover": 0.5
+  },
+  "weights": {
+    "intercept": 23.6084,
+    "level": 0.4614,
+    "points": 0.4018,
+    "pace": 0.3197,
+    "off_pass": 19.7639,
+    "off_rush": 3.4591,
+    "def_pass": 7.83,
+    "def_rush": 14.0066,
+    "indoor": 2.27,
+    "late_outdoor": -0.3325,
+    "qb": 21.5371,
+    "injuries": 0.5123
+  }
+}

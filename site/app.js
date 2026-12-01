@@ -152,7 +152,7 @@ function renderGames() {
   const byTeam = Object.fromEntries(state.data.teams.map((t) => [t.team, t]));
   const body = $("#games-table tbody");
   if (!games.length) {
-    body.replaceChildren(el("tr", {}, el("td", { colspan: "5", text: "No games scheduled." })));
+    body.replaceChildren(el("tr", {}, el("td", { colspan: "7", text: "No games scheduled." })));
     return;
   }
   const rows = [...games].sort((a, b) => Math.abs(b.model_line - (b.market_line ?? b.model_line)) - Math.abs(a.model_line - (a.market_line ?? a.model_line)));
@@ -160,13 +160,18 @@ function renderGames() {
     ...rows.map((g) => {
       const gap = g.market_line == null ? null : g.model_line - g.market_line;
       const away = byTeam[g.away], home = byTeam[g.home];
+      const ps = g.projected_score;
+      const projected = ps ? `${away.abbr} ${Math.round(ps.away)}, ${home.abbr} ${Math.round(ps.home)}` : "–";
+      const total = g.model_total == null ? "–" : `${g.model_total.toFixed(1)} / ${g.market_total == null ? "–" : g.market_total.toFixed(1)}`;
       return el(
         "tr",
         {},
         el("td", {}, el("div", { class: "team" }, logo(away), `${away.abbr} @ ${home.abbr}`, logo(home))),
+        el("td", { class: "num", text: projected }),
         el("td", { class: "num", text: fmt.pts(g.model_line) }),
         el("td", { class: "num", text: g.market_line == null ? "–" : fmt.pts(g.market_line) }),
         el("td", { class: "num " + (gap == null ? "flat" : Math.abs(gap) >= 3 ? "up" : "flat"), text: gap == null ? "–" : fmt.pts(gap) }),
+        el("td", { class: "num hide-md", text: total }),
         el("td", { class: "num hide-sm", text: fmt.pct(g.home_win_probability) }),
       );
     }),

@@ -9,6 +9,7 @@ import numpy as np
 from powerrank import backtest, market, notes, resume, simulate, tiers, uncertainty
 from powerrank.data import Game
 from powerrank.models.base import win_probability
+from powerrank.models import totals
 from powerrank.models.epa import EpaModel
 from powerrank.teams import Team
 
@@ -108,8 +109,12 @@ def build(
     previous_notes: dict[str, dict] | None = None,
     client=None,
     available=None,
+    scoring: totals.ScoringTracker | None = None,
+    total_weights: dict[str, float] | None = None,
 ) -> dict:
-    """Replay history through `through` and assemble the full report."""
+    """Replay history through `through` and assemble the full report. With a
+    `scoring` tracker and `total_weights`, games also get a projected total
+    and score."""
     season_games = [g for g in games if g.season == season]
     history = [g for g in games if g.season < season or (g.season == season and g.week <= through)]
     qb_names = {qb: name for g in games for qb, name in ((g.home_qb, g.home_qb_name), (g.away_qb, g.away_qb_name)) if qb}
@@ -232,11 +237,22 @@ def build(
     }
     note_counts = notes.attach(entries, contexts, previous_notes or {}, client)
 
+    if scoring is not None and total_weights:
+        totals.replay(scoring, history)
+
     matchups = []
     for g in season_games:
         if g.week != next_week:
             continue
         line = model.predict(g)
+        projection = {}
+        if scoring is not None and total_weights:
+            total = totals.predict(total_weights, totals.features(g, scoring, model))
+            projection = {
+                "model_total": round(total, 1),
+                "market_total": g.total_line,
+                "projected_score": {"home": round((total + line) / 2, 1), "away": round((total - line) / 2, 1)},
+            }
         matchups.append({
             "home": g.home,
             "away": g.away,
@@ -247,6 +263,7 @@ def build(
             "model_line": round(line, 1),
             "home_win_probability": round(win_probability(line, calibration["game_sd"]), 3),
             "market_line": g.spread_line,
+            **projection,
         })
 
     return {

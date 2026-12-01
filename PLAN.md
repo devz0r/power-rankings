@@ -88,3 +88,6 @@ The ranking is predictive: who would win on a neutral field next Sunday? Each te
 
 ## Team notes
 A short note per team on why it moved: facts computed in code, prose by Claude with a number check, template fallback. **Done.**
+
+## Projected scores
+A total-points model combined with the margin gives each game a projected score. **Done:** about 0.2 points behind the Vegas over/under on 2016-2025, 0.5 behind in 2026.
