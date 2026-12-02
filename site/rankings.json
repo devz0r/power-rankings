@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T12:52:43+00:00",
+  "generated": "2026-12-02T16:42:14+00:00",
   "season": 2026,
   "through_week": 12,
   "next_week": 13,
@@ -2638,7 +2638,7 @@
       "home_win_probability": 0.345,
       "market_line": -4.5,
       "model_total": 45.1,
-      "market_total": 45.5,
+      "market_total": 44.5,
       "projected_score": {
         "home": 19.9,
         "away": 25.2
@@ -2748,8 +2748,8 @@
     }
   ],
   "note_counts": {
-    "reused": 0,
-    "ai": 32,
+    "reused": 32,
+    "ai": 0,
     "template": 0
   }
 }
