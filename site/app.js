@@ -248,6 +248,49 @@ function stat(value, label) {
   return el("div", { class: "stat" }, el("b", { text: value }), el("span", { text: label }));
 }
 
+const UNITS = ["offense", "defense", "special_teams", "scoring", "quarterback", "injuries", "rating"];
+const unitState = { key: "offense", asc: false };
+
+function unitValue(t, key) {
+  return key === "rating" ? t.rating : t.breakdown[key];
+}
+
+function renderUnits() {
+  const { teams } = state.data;
+  const ranks = {};
+  for (const key of UNITS) {
+    const order = [...teams].sort((a, b) => unitValue(b, key) - unitValue(a, key));
+    ranks[key] = Object.fromEntries(order.map((t, i) => [t.team, i + 1]));
+  }
+  const { key, asc } = unitState;
+  const rows = [...teams].sort((a, b) => {
+    const c = key === "name" ? a.name.localeCompare(b.name) : unitValue(b, key) - unitValue(a, key);
+    return asc ? -c : c;
+  });
+  document.querySelectorAll("#units-table th[data-unit]").forEach((th) => {
+    const active = th.dataset.unit === key;
+    th.classList.toggle("sorted", active);
+    th.classList.toggle("asc", active && asc);
+    th.setAttribute("aria-sort", active ? (asc ? "ascending" : "descending") : "none");
+  });
+  $("#units-table tbody").replaceChildren(
+    ...rows.map((t) => {
+      const tr = el("tr", { class: "row", tabindex: "0" },
+        el("td", {}, el("div", { class: "team" }, logo(t), t.name)),
+        ...UNITS.map((k) => {
+          const v = unitValue(t, k);
+          const cls = "num " + (v > 0.05 ? "up" : v < -0.05 ? "down" : "flat") + (k === key ? " sorted-col" : "");
+          return el("td", { class: cls }, fmt.pts(v), el("span", { class: "unit-rank", text: ranks[k][t.team] }));
+        }),
+      );
+      const open = () => showDetail(t);
+      tr.addEventListener("click", open);
+      tr.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), open()));
+      return tr;
+    }),
+  );
+}
+
 function setView(view) {
   document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
   document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "view-" + view));
@@ -262,6 +305,18 @@ function init(data) {
   renderRankings();
   renderTiers();
   renderGames();
+  renderUnits();
+  document.querySelectorAll("#units-table th[data-unit]").forEach((th) => {
+    const sort = () => {
+      // Numbers start best-first, names A-Z; clicking again flips.
+      unitState.asc = unitState.key === th.dataset.unit ? !unitState.asc : false;
+      unitState.key = th.dataset.unit;
+      renderUnits();
+    };
+    th.tabIndex = 0;
+    th.addEventListener("click", sort);
+    th.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), sort()));
+  });
 
   document.querySelectorAll("#rank-table th[data-sort]").forEach((th) => {
     const sort = () => {
@@ -288,7 +343,7 @@ function init(data) {
   let saved = null;
   try { saved = localStorage.getItem("view"); } catch (e) { /* ignore */ }
   const wanted = location.hash.slice(1) || saved;
-  setView(["rankings", "tiers", "games"].includes(wanted) ? wanted : "rankings");
+  setView(["rankings", "tiers", "units", "games", "method"].includes(wanted) ? wanted : "rankings");
 }
 
 fetch("rankings.json", { cache: "no-cache" })

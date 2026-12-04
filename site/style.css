@@ -32,7 +32,20 @@ body {
 h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
 .sub { margin: 4px 0 14px; color: var(--muted); font-size: 14px; }
 
-.tabs { display: flex; gap: 4px; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { white-space: nowrap; flex: none; }
+th[data-unit] { cursor: pointer; user-select: none; }
+th[data-unit]:hover { color: var(--text); }
+.unit-rank { color: var(--muted); font-size: 11px; margin-left: 4px; display: inline-block; min-width: 16px; text-align: left; }
+#units-table td.sorted-col { font-weight: 700; }
+#units-table th:first-child, #units-table td:first-child { position: sticky; left: 0; background: var(--panel); z-index: 1; }
+#units-table tr.row:hover td:first-child { background: var(--panel-2); }
+.method { max-width: 760px; line-height: 1.6; }
+.method h2 { margin: 8px 0 12px; font-size: 22px; }
+.method h3 { margin: 24px 0 6px; font-size: 16px; }
+.method p, .method li { color: #d6d6db; }
+.method li { margin-bottom: 8px; }
 .tabs button {
   appearance: none; border: 0; background: none; color: var(--muted);
   font: inherit; font-weight: 600; padding: 10px 16px; cursor: pointer;

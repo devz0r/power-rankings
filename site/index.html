@@ -16,7 +16,9 @@
     <nav class="tabs" role="tablist" aria-label="View">
       <button role="tab" data-view="rankings" aria-selected="true">Rankings</button>
       <button role="tab" data-view="tiers" aria-selected="false">Tier list</button>
+      <button role="tab" data-view="units" aria-selected="false">Units</button>
       <button role="tab" data-view="games" aria-selected="false">Games</button>
+      <button role="tab" data-view="method" aria-selected="false">How it works</button>
     </nav>
   </div>
 </header>
@@ -53,6 +55,27 @@
     <p class="note">Tiers split at the natural gaps between ratings, so a tier can hold few teams or many. Teams are ordered by rating within a tier; ratings are uncertain by a few points, so neighbours are close calls. Click a team for details.</p>
   </section>
 
+  <section id="view-units" class="view" hidden>
+    <div class="table-scroll">
+      <table id="units-table">
+        <thead>
+          <tr>
+            <th data-unit="name">Team</th>
+            <th data-unit="offense" class="num" title="Passing, rushing and interceptions on offense, opponent-adjusted">Offense</th>
+            <th data-unit="defense" class="num" title="Passing, rushing and interceptions allowed, opponent-adjusted">Defense</th>
+            <th data-unit="special_teams" class="num" title="Field goals, extra points, kickoffs and punts">Special teams</th>
+            <th data-unit="scoring" class="num" title="Opponent-adjusted point differential, blowouts capped">Scoring margin</th>
+            <th data-unit="quarterback" class="num" title="This week's starter compared with the QBs behind the team's numbers">This week's QB</th>
+            <th data-unit="injuries" class="num" title="Players ruled out for this week's game">Injuries</th>
+            <th data-unit="rating" class="num" title="Sum of the units: this week's rating">Total</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Every unit is in points per game better (+) or worse (−) than average, and the units add up to the team's rating. The small number is the team's rank in that column. Click a column to sort; click again to flip. QB and injuries are only non-zero when this week's lineup differs from usual, and injury reports come out Wednesday to Friday.</p>
+  </section>
+
   <section id="view-games" class="view" hidden>
     <div class="table-scroll">
       <table id="games-table">
@@ -65,6 +88,39 @@
     <p class="note">Lines are the home team's expected margin; a negative number means the road team is favored. Gap is the model minus Vegas. Projected scores combine the model's margin with its own total-points projection; historically the totals miss by about 0.2 points more per game than the Vegas over/under.</p>
   </section>
 </main>
+
+<section id="view-method" class="view wrap method" hidden>
+  <h2>How it works</h2>
+  <p>Each team's <b>rating</b> is how many points it would beat an average team by on a neutral field, with this week's starting quarterback and injury report. The rank sorts by that number. It predicts; it doesn't reward records. Record, strength of record, playoff odds and the Vegas comparison are shown beside it and never feed into it.</p>
+
+  <h3>Offense and defense</h3>
+  <ol>
+    <li><b>Every play is measured.</b> Each play has an expected points added (EPA) value: how much it changed the offense's expected points given down, distance and field position. A 12-yard completion on 3rd-and-8 might be +1.5; a sack −1.8. Fumbles are charged the league-average cost of a fumble, because who recovers is mostly luck. Interceptions are tracked separately so they can count for less, since they repeat less from week to week. Plays are split into dropbacks (including sacks and scrambles) and designed runs.</li>
+    <li><b>Opponents are accounted for.</b> Every game gives two observations, like "this offense averaged +0.15 EPA per dropback against this defense". All of the season's games are fitted at once as <i>league average + home edge + offense strength + defense strength</i>, so gaining 6 yards a play against the best defense counts for more than against the worst.</li>
+    <li><b>Each unit starts from a preseason estimate</b> built from the last two seasons, quarterback and coaching changes, and draft picks. It counts as a fixed number of plays' worth of evidence and fades as real plays arrive: about 350 plays for a pass offense, but about 600 for a pass defense, because one game says less about a defense.</li>
+    <li><b>Ratings are converted to points</b> with weights learned from 2006–2025 games: 0.1 EPA per play is worth about 2.0 points for a passing offense and 1.7 for a running offense. A defense rating is what it allows, so a stingy defense becomes positive points.</li>
+  </ol>
+
+  <h3>The other pieces</h3>
+  <ul>
+    <li><b>Special teams:</b> field goals, extra points, kickoffs and punts, in points per game.</li>
+    <li><b>Scoring margin:</b> opponent-adjusted point differential with blowouts capped at 28. It catches what per-play numbers miss, like red-zone finishing, and counts about half because it overlaps with offense and defense.</li>
+    <li><b>Quarterback:</b> every QB has a career rating that follows him between teams. If this week's starter is better or worse than the QBs behind a team's numbers, the rating moves. Starters are checked against weekly rosters, so a QB on injured reserve isn't assumed to play.</li>
+    <li><b>Injuries:</b> other players ruled out, weighted by how much they've been playing lately; a full-time starter is worth about 0.8 points.</li>
+  </ul>
+
+  <h3>How sure it is</h3>
+  <p>A rating is uncertain by about ±4 points, measured from history, because teams keep changing during a season. The ranges, the chance a team is truly #1, and the playoff odds (10,000 simulated seasons) all use that uncertainty. Tiers split where the gaps between ratings are biggest.</p>
+
+  <h3>Projected scores</h3>
+  <p>A separate model predicts total points from scoring level, pace, efficiency, quarterbacks and roof type. The projected score splits that total by the margin.</p>
+
+  <h3>Track record</h3>
+  <p>Tested on 2016–2025 games it never saw while being tuned, the model misses the final margin by about 10.1 points on average, versus 9.8 for the Vegas closing line, and its totals trail the over/under by about 0.2 points. It's a good estimate of how strong teams are, not a way to beat the betting market.</p>
+
+  <h3>Updates</h3>
+  <p>Every Tuesday after Monday Night Football, and again Saturday with final injury reports and projected starters. Team notes are written by Claude from facts the model computes; every number in a note is checked against those facts.</p>
+</section>
 
 <dialog id="detail"></dialog>
 
