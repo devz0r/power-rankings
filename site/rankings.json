@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-09T01:10:03+00:00",
+  "generated": "2026-12-09T05:29:42+00:00",
   "season": 2026,
   "through_week": 13,
   "next_week": 14,
   "model": "epa",
   "home_field": 2.03,
-  "vegas_home_field": 1.37,
+  "vegas_home_field": 1.35,
   "rating_sd": 3.71,
   "game_sd": 13.44,
   "strength_of_record_reference": 4.17,
@@ -82,8 +82,8 @@
         "win_conference": 0.382,
         "win_super_bowl": 0.215
       },
-      "vegas_rating": 5.76,
-      "vegas_difference": 2.01,
+      "vegas_rating": 5.78,
+      "vegas_difference": 2.0,
       "note_hash": "1c4fa050daafddbc",
       "note": "Holds at #1 after a 33-23 win over the Giants (ranked #20) on the road. Not much changed under the hood this week. The model rates them 2.0 points higher than the betting market does.",
       "note_source": "template"
@@ -160,7 +160,7 @@
         "win_conference": 0.068,
         "win_super_bowl": 0.04
       },
-      "vegas_rating": 3.25,
+      "vegas_rating": 3.24,
       "vegas_difference": 3.01,
       "note_hash": "7ced4ee8bd0e5256",
       "note": "Holds at #2 after a 17-10 loss to the Chiefs (ranked #8) at home. Not much changed under the hood this week. The model rates them 3.0 points higher than the betting market does.",
@@ -316,7 +316,7 @@
         "win_conference": 0.307,
         "win_super_bowl": 0.148
       },
-      "vegas_rating": 6.29,
+      "vegas_rating": 6.3,
       "vegas_difference": -0.66,
       "note_hash": "c25b4b682fbb33ff",
       "note": "Slips 1 to #4 after a 26-24 loss to the Patriots (ranked #19) on the road. Not much changed under the hood this week.",
@@ -472,10 +472,10 @@
         "win_conference": 0.149,
         "win_super_bowl": 0.079
       },
-      "vegas_rating": 2.14,
-      "vegas_difference": 3.31,
-      "note_hash": "2f25e31c1f88936f",
-      "note": "Slips 2 to #6 after a 20-12 win over the Falcons (ranked #22) on the road. The biggest swing was injuries, +0.7 points. The model rates them 3.3 points higher than the betting market does.",
+      "vegas_rating": 2.21,
+      "vegas_difference": 3.24,
+      "note_hash": "241c32c2bf7704df",
+      "note": "Slips 2 to #6 after a 20-12 win over the Falcons (ranked #22) on the road. The biggest swing was injuries, +0.7 points. The model rates them 3.2 points higher than the betting market does.",
       "note_source": "template"
     },
     {
@@ -550,8 +550,8 @@
         "win_conference": 0.159,
         "win_super_bowl": 0.086
       },
-      "vegas_rating": 5.94,
-      "vegas_difference": -0.81,
+      "vegas_rating": 5.96,
+      "vegas_difference": -0.83,
       "note_hash": "ce488b0f377dedfd",
       "note": "Holds at #7 after a 27-9 win over the Jaguars (ranked #5) at home. Mostly injuries: +0.6 points.",
       "note_source": "template"
@@ -628,8 +628,8 @@
         "win_conference": 0.185,
         "win_super_bowl": 0.089
       },
-      "vegas_rating": 4.96,
-      "vegas_difference": 0.09,
+      "vegas_rating": 4.95,
+      "vegas_difference": 0.1,
       "note_hash": "19bbb59f9f8dfe67",
       "note": "Slips 2 to #8 after a 17-10 win over the Rams (ranked #2) on the road. The biggest swing was injuries, +0.7 points.",
       "note_source": "template"
@@ -706,8 +706,8 @@
         "win_conference": 0.076,
         "win_super_bowl": 0.035
       },
-      "vegas_rating": 2.79,
-      "vegas_difference": 0.41,
+      "vegas_rating": 2.85,
+      "vegas_difference": 0.35,
       "note_hash": "afd9edcffe044e08",
       "note": "Up 1 to #9 after a 30-17 win over the Panthers (ranked #17) at home. Mostly injuries: +0.6 points.",
       "note_source": "template"
@@ -784,8 +784,8 @@
         "win_conference": 0.101,
         "win_super_bowl": 0.043
       },
-      "vegas_rating": 3.61,
-      "vegas_difference": -0.94,
+      "vegas_rating": 3.57,
+      "vegas_difference": -0.9,
       "note_hash": "45981e1b37f24a88",
       "note": "Slips 1 to #10 after a 27-10 loss to the Browns (ranked #24) on the road. The biggest swing was scoring margin, -0.6 points.",
       "note_source": "template"
@@ -862,8 +862,8 @@
         "win_conference": 0.137,
         "win_super_bowl": 0.058
       },
-      "vegas_rating": 3.84,
-      "vegas_difference": -1.21,
+      "vegas_rating": 3.83,
+      "vegas_difference": -1.2,
       "note_hash": "e32eb12779b84225",
       "note": "Holds at #11 after a 41-10 win over the Dolphins (ranked #32) at home. The biggest swing was the offense, +0.5 points.",
       "note_source": "template"
@@ -940,8 +940,8 @@
         "win_conference": 0.015,
         "win_super_bowl": 0.007
       },
-      "vegas_rating": 2.26,
-      "vegas_difference": -0.67,
+      "vegas_rating": 2.27,
+      "vegas_difference": -0.68,
       "note_hash": "58fc38a06496ac6b",
       "note": "Holds at #12 after a 33-20 win over the Saints (ranked #28) on the road. Not much changed under the hood this week.",
       "note_source": "template"
@@ -1018,10 +1018,10 @@
         "win_conference": 0.009,
         "win_super_bowl": 0.005
       },
-      "vegas_rating": 3.82,
-      "vegas_difference": -2.27,
-      "note_hash": "a3e99aa182ef86bd",
-      "note": "Holds at #13 after a 13-10 loss to the Steelers (ranked #18) on the road. Mostly injuries: +1.0 points. The model rates them 2.3 points lower than the betting market does.",
+      "vegas_rating": 3.8,
+      "vegas_difference": -2.24,
+      "note_hash": "5f2eb17c9449fea8",
+      "note": "Holds at #13 after a 13-10 loss to the Steelers (ranked #18) on the road. Mostly injuries: +1.0 points. The model rates them 2.2 points lower than the betting market does.",
       "note_source": "template"
     },
     {
@@ -1096,8 +1096,8 @@
         "win_conference": 0.012,
         "win_super_bowl": 0.005
       },
-      "vegas_rating": -0.49,
-      "vegas_difference": 1.17,
+      "vegas_rating": -0.48,
+      "vegas_difference": 1.16,
       "note_hash": "86d6a67261b4ece0",
       "note": "Holds at #14 after a 20-12 win over the Chargers (ranked #25) at home. Not much changed under the hood this week.",
       "note_source": "template"
@@ -1174,10 +1174,10 @@
         "win_conference": 0.002,
         "win_super_bowl": 0.001
       },
-      "vegas_rating": 1.55,
-      "vegas_difference": -2.07,
-      "note_hash": "f6f41d49408590a1",
-      "note": "Up 1 to #15 after a 36-10 loss to the Seahawks (ranked #3) on the road. Mostly injuries: +1.0 points. The model rates them 2.1 points lower than the betting market does.",
+      "vegas_rating": 1.53,
+      "vegas_difference": -2.05,
+      "note_hash": "a41c4a79d63513b2",
+      "note": "Up 1 to #15 after a 36-10 loss to the Seahawks (ranked #3) on the road. Mostly injuries: +1.0 points. The model rates them 2.0 points lower than the betting market does.",
       "note_source": "template"
     },
     {
@@ -1252,8 +1252,8 @@
         "win_conference": 0.011,
         "win_super_bowl": 0.006
       },
-      "vegas_rating": -0.84,
-      "vegas_difference": 0.2,
+      "vegas_rating": -0.86,
+      "vegas_difference": 0.22,
       "note_hash": "eed117fa2d2e75a1",
       "note": "Up 1 to #16 after a 27-20 loss to the Titans (ranked #30) on the road. Mostly injuries: +1.2 points.",
       "note_source": "template"
@@ -1331,7 +1331,7 @@
         "win_super_bowl": 0.014
       },
       "vegas_rating": -1.08,
-      "vegas_difference": 0.33,
+      "vegas_difference": 0.32,
       "note_hash": "4205ee3f63ec4506",
       "note": "Slips 2 to #17 after a 30-17 loss to the Vikings (ranked #9) on the road. Not much changed under the hood this week.",
       "note_source": "template"
@@ -1408,8 +1408,8 @@
         "win_conference": 0.031,
         "win_super_bowl": 0.012
       },
-      "vegas_rating": -0.1,
-      "vegas_difference": -1.52,
+      "vegas_rating": -0.14,
+      "vegas_difference": -1.48,
       "note_hash": "8414ea0cab2d9a74",
       "note": "Up 1 to #18 after a 13-10 win over the Texans (ranked #13) at home. The biggest swing was the quarterback situation, +0.5 points. This week's starter puts them 1.8 points below their usual quarterback situation.",
       "note_source": "template"
@@ -1486,8 +1486,8 @@
         "win_conference": 0.022,
         "win_super_bowl": 0.007
       },
-      "vegas_rating": -1.42,
-      "vegas_difference": -0.89,
+      "vegas_rating": -1.39,
+      "vegas_difference": -0.92,
       "note_hash": "97568c630ff40a8f",
       "note": "Climbs 3 spots to #19 after a 26-24 win over the Bills (ranked #4) at home. The biggest swing was the quarterback situation, +0.6 points. This week's starter puts them 4.0 points below their usual quarterback situation.",
       "note_source": "template"
@@ -1564,8 +1564,8 @@
         "win_conference": 0.025,
         "win_super_bowl": 0.009
       },
-      "vegas_rating": -1.27,
-      "vegas_difference": -1.13,
+      "vegas_rating": -1.26,
+      "vegas_difference": -1.14,
       "note_hash": "de0f26a41cd003a1",
       "note": "Slips 2 to #20 after a 33-23 loss to the 49ers (ranked #1) at home. Mostly injuries: +0.5 points.",
       "note_source": "template"
@@ -1642,7 +1642,7 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -0.42,
+      "vegas_rating": -0.41,
       "vegas_difference": -2.64,
       "note_hash": "3cc2814bc16b29ad",
       "note": "Slips 1 to #21 after the bye week. Not much changed under the hood this week. This week's starter puts them 1.3 points below their usual quarterback situation.",
@@ -1720,8 +1720,8 @@
         "win_conference": 0.001,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -3.27,
-      "vegas_difference": -0.26,
+      "vegas_rating": -3.0,
+      "vegas_difference": -0.53,
       "note_hash": "5ff9c37e1a25daf1",
       "note": "Up 1 to #22 after a 20-12 loss to the Lions (ranked #6) at home. Mostly injuries: +0.8 points. This week's starter puts them 1.1 points above their usual quarterback situation.",
       "note_source": "template"
@@ -1798,8 +1798,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -2.49,
-      "vegas_difference": -1.22,
+      "vegas_rating": -2.5,
+      "vegas_difference": -1.21,
       "note_hash": "47ddf0e2cbfb94d9",
       "note": "Slips 2 to #23 after the bye week. Not much changed under the hood this week.",
       "note_source": "template"
@@ -1876,9 +1876,9 @@
         "win_conference": 0.008,
         "win_super_bowl": 0.003
       },
-      "vegas_rating": -1.92,
-      "vegas_difference": -3.09,
-      "note_hash": "d902a3b2693f08c2",
+      "vegas_rating": -2.17,
+      "vegas_difference": -2.84,
+      "note_hash": "63b27c9eea1497c1",
       "note": "Climbs 3 spots to #24 after a 27-10 win over the Bengals (ranked #10) at home. The biggest swing was scoring margin, +0.5 points. This week's starter puts them 1.6 points below their usual quarterback situation.",
       "note_source": "template"
     },
@@ -1954,8 +1954,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -4.17,
-      "vegas_difference": -1.44,
+      "vegas_rating": -4.18,
+      "vegas_difference": -1.42,
       "note_hash": "69507d2b0174c83d",
       "note": "Climbs 4 spots to #25 after a 20-12 loss to the Buccaneers (ranked #14) on the road. The biggest swing was injuries, +1.4 points.",
       "note_source": "template"
@@ -2032,8 +2032,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -5.37,
-      "vegas_difference": -0.27,
+      "vegas_rating": -5.24,
+      "vegas_difference": -0.41,
       "note_hash": "8ebed3677c683a9b",
       "note": "Slips 2 to #26 after the bye week. Not much changed under the hood this week. This week's starter puts them 1.6 points below their usual quarterback situation.",
       "note_source": "template"
@@ -2110,8 +2110,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -3.79,
-      "vegas_difference": -1.88,
+      "vegas_rating": -3.92,
+      "vegas_difference": -1.75,
       "note_hash": "8caeed1af2afe219",
       "note": "Slips 1 to #27 after a 39-38 loss to the Cardinals (ranked #31) on the road. The biggest swing was injuries, +1.1 points. This week's starter puts them 2.8 points below their usual quarterback situation.",
       "note_source": "template"
@@ -2188,8 +2188,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -4.06,
-      "vegas_difference": -2.59,
+      "vegas_rating": -4.08,
+      "vegas_difference": -2.58,
       "note_hash": "c4e58093d39f3ced",
       "note": "Falls 3 spots to #28 after a 33-20 loss to the Packers (ranked #12) at home. Not much changed under the hood this week. This week's starter puts them 2.0 points below their usual quarterback situation.",
       "note_source": "template"
@@ -2266,8 +2266,8 @@
         "win_conference": 0.001,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -3.75,
-      "vegas_difference": -3.0,
+      "vegas_rating": -3.8,
+      "vegas_difference": -2.95,
       "note_hash": "098c05b3cccef415",
       "note": "Slips 1 to #29 after the bye week. Not much changed under the hood this week. This week's starter puts them 2.8 points below their usual quarterback situation.",
       "note_source": "template"
@@ -2344,7 +2344,7 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -5.39,
+      "vegas_rating": -5.38,
       "vegas_difference": -1.59,
       "note_hash": "899a3944dcd17f9b",
       "note": "Up 2 to #30 after a 27-20 win over the Commanders (ranked #16) at home. The biggest swing was injuries, +1.9 points.",
@@ -2422,8 +2422,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -7.08,
-      "vegas_difference": -1.24,
+      "vegas_rating": -7.12,
+      "vegas_difference": -1.2,
       "note_hash": "15c99ac32efdc005",
       "note": "Holds at #31 after a 39-38 win over the Eagles (ranked #27) at home. Mostly injuries: +0.5 points. This week's starter puts them 2.4 points below their usual quarterback situation.",
       "note_source": "template"
@@ -2500,8 +2500,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -9.98,
-      "vegas_difference": 1.24,
+      "vegas_rating": -9.96,
+      "vegas_difference": 1.22,
       "note_hash": "99c81fc7f54923ec",
       "note": "Slips 2 to #32 after a 41-10 loss to the Broncos (ranked #11) on the road. Mostly injuries: +0.7 points. This week's starter puts them 1.9 points below their usual quarterback situation.",
       "note_source": "template"
@@ -2534,7 +2534,7 @@
       "away_starter": "Michael Penix Jr.",
       "model_line": 0.5,
       "home_win_probability": 0.516,
-      "market_line": 4.5,
+      "market_line": 3.5,
       "model_total": 37.7,
       "market_total": 36.5,
       "projected_score": {
@@ -2602,7 +2602,7 @@
       "away_starter": "Anthony Richardson",
       "model_line": 2.0,
       "home_win_probability": 0.559,
-      "market_line": 3.0,
+      "market_line": 2.5,
       "model_total": 38.0,
       "market_total": 41.5,
       "projected_score": {
