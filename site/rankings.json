@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-09T05:29:42+00:00",
+  "generated": "2026-12-10T05:34:16+00:00",
   "season": 2026,
   "through_week": 13,
   "next_week": 14,
   "model": "epa",
   "home_field": 2.03,
-  "vegas_home_field": 1.35,
+  "vegas_home_field": 1.39,
   "rating_sd": 3.71,
   "game_sd": 13.44,
-  "strength_of_record_reference": 4.17,
+  "strength_of_record_reference": 4.28,
   "teams": [
     {
       "rank": 1,
@@ -50,7 +50,7 @@
       "losses": 1,
       "ties": 0,
       "point_diff": 123,
-      "strength_of_record": 0.03,
+      "strength_of_record": 0.032,
       "strength_of_record_rank": 1,
       "best_win": {
         "opponent": "LA",
@@ -71,7 +71,7 @@
         "opponent_rating": -4.9
       },
       "remaining_schedule": -1.25,
-      "remaining_schedule_rank": 21,
+      "remaining_schedule_rank": 22,
       "chance_best": 0.236,
       "chance_top5": 0.689,
       "odds": {
@@ -80,11 +80,11 @@
         "win_division": 0.998,
         "top_seed": 0.844,
         "win_conference": 0.382,
-        "win_super_bowl": 0.215
+        "win_super_bowl": 0.213
       },
-      "vegas_rating": 5.78,
-      "vegas_difference": 2.0,
-      "note_hash": "1c4fa050daafddbc",
+      "vegas_rating": 5.73,
+      "vegas_difference": 2.04,
+      "note_hash": "af2f37193c822224",
       "note": "Holds at #1 after a 33-23 win over the Giants (ranked #20) on the road. Not much changed under the hood this week. The model rates them 2.0 points higher than the betting market does.",
       "note_source": "template"
     },
@@ -128,7 +128,7 @@
       "losses": 5,
       "ties": 0,
       "point_diff": 67,
-      "strength_of_record": 0.774,
+      "strength_of_record": 0.78,
       "strength_of_record_rank": 14,
       "best_win": {
         "opponent": "GB",
@@ -160,8 +160,8 @@
         "win_conference": 0.068,
         "win_super_bowl": 0.04
       },
-      "vegas_rating": 3.24,
-      "vegas_difference": 3.01,
+      "vegas_rating": 3.23,
+      "vegas_difference": 3.03,
       "note_hash": "7ced4ee8bd0e5256",
       "note": "Holds at #2 after a 17-10 loss to the Chiefs (ranked #8) at home. Not much changed under the hood this week. The model rates them 3.0 points higher than the betting market does.",
       "note_source": "template"
@@ -206,7 +206,7 @@
       "losses": 5,
       "ties": 0,
       "point_diff": 71,
-      "strength_of_record": 0.774,
+      "strength_of_record": 0.781,
       "strength_of_record_rank": 15,
       "best_win": {
         "opponent": "KC",
@@ -227,7 +227,7 @@
         "opponent_rating": -2.1
       },
       "remaining_schedule": 1.14,
-      "remaining_schedule_rank": 4,
+      "remaining_schedule_rank": 6,
       "chance_best": 0.122,
       "chance_top5": 0.522,
       "odds": {
@@ -236,10 +236,10 @@
         "win_division": 0.0,
         "top_seed": 0.0,
         "win_conference": 0.063,
-        "win_super_bowl": 0.038
+        "win_super_bowl": 0.037
       },
-      "vegas_rating": 5.28,
-      "vegas_difference": 0.89,
+      "vegas_rating": 5.32,
+      "vegas_difference": 0.86,
       "note_hash": "3d01d3e8985ff323",
       "note": "Climbs 5 spots to #3 after a 36-10 win over the Cowboys (ranked #15) at home. Mostly injuries: +1.6 points.",
       "note_source": "template"
@@ -284,7 +284,7 @@
       "losses": 2,
       "ties": 0,
       "point_diff": 106,
-      "strength_of_record": 0.117,
+      "strength_of_record": 0.121,
       "strength_of_record_rank": 2,
       "best_win": {
         "opponent": "LA",
@@ -305,20 +305,20 @@
         "opponent_rating": -2.9
       },
       "remaining_schedule": -0.21,
-      "remaining_schedule_rank": 13,
+      "remaining_schedule_rank": 14,
       "chance_best": 0.09,
       "chance_top5": 0.455,
       "odds": {
         "projected_wins": 13.2,
         "make_playoffs": 1.0,
-        "win_division": 0.986,
-        "top_seed": 0.602,
-        "win_conference": 0.307,
-        "win_super_bowl": 0.148
+        "win_division": 0.973,
+        "top_seed": 0.615,
+        "win_conference": 0.3,
+        "win_super_bowl": 0.145
       },
-      "vegas_rating": 6.3,
-      "vegas_difference": -0.66,
-      "note_hash": "c25b4b682fbb33ff",
+      "vegas_rating": 6.42,
+      "vegas_difference": -0.79,
+      "note_hash": "97553014f598c7fc",
       "note": "Slips 1 to #4 after a 26-24 loss to the Patriots (ranked #19) on the road. Not much changed under the hood this week.",
       "note_source": "template"
     },
@@ -362,7 +362,7 @@
       "losses": 4,
       "ties": 0,
       "point_diff": 119,
-      "strength_of_record": 0.625,
+      "strength_of_record": 0.633,
       "strength_of_record_rank": 9,
       "best_win": {
         "opponent": "CIN",
@@ -383,19 +383,19 @@
         "opponent_rating": -2.4
       },
       "remaining_schedule": -0.97,
-      "remaining_schedule_rank": 17,
+      "remaining_schedule_rank": 18,
       "chance_best": 0.092,
       "chance_top5": 0.462,
       "odds": {
         "projected_wins": 11.4,
-        "make_playoffs": 0.982,
+        "make_playoffs": 0.979,
         "win_division": 0.954,
-        "top_seed": 0.038,
-        "win_conference": 0.2,
-        "win_super_bowl": 0.103
+        "top_seed": 0.043,
+        "win_conference": 0.193,
+        "win_super_bowl": 0.098
       },
-      "vegas_rating": 5.39,
-      "vegas_difference": 0.17,
+      "vegas_rating": 5.18,
+      "vegas_difference": 0.38,
       "note_hash": "d5e16f61f20b2185",
       "note": "Holds at #5 after a 27-9 loss to the Bears (ranked #7) on the road. The biggest swing was injuries, +2.5 points.",
       "note_source": "template"
@@ -440,7 +440,7 @@
       "losses": 3,
       "ties": 0,
       "point_diff": 72,
-      "strength_of_record": 0.346,
+      "strength_of_record": 0.354,
       "strength_of_record_rank": 7,
       "best_win": {
         "opponent": "MIN",
@@ -461,9 +461,9 @@
         "opponent_rating": -1.8
       },
       "remaining_schedule": 0.33,
-      "remaining_schedule_rank": 12,
+      "remaining_schedule_rank": 13,
       "chance_best": 0.086,
-      "chance_top5": 0.444,
+      "chance_top5": 0.445,
       "odds": {
         "projected_wins": 12.1,
         "make_playoffs": 0.954,
@@ -472,10 +472,10 @@
         "win_conference": 0.149,
         "win_super_bowl": 0.079
       },
-      "vegas_rating": 2.21,
-      "vegas_difference": 3.24,
-      "note_hash": "241c32c2bf7704df",
-      "note": "Slips 2 to #6 after a 20-12 win over the Falcons (ranked #22) on the road. The biggest swing was injuries, +0.7 points. The model rates them 3.2 points higher than the betting market does.",
+      "vegas_rating": 2.69,
+      "vegas_difference": 2.76,
+      "note_hash": "56d3053681dfb942",
+      "note": "Slips 2 to #6 after a 20-12 win over the Falcons (ranked #23) on the road. The biggest swing was injuries, +0.7 points. The model rates them 2.8 points higher than the betting market does.",
       "note_source": "template"
     },
     {
@@ -518,7 +518,7 @@
       "losses": 2,
       "ties": 0,
       "point_diff": 87,
-      "strength_of_record": 0.119,
+      "strength_of_record": 0.123,
       "strength_of_record_rank": 3,
       "best_win": {
         "opponent": "DET",
@@ -550,8 +550,8 @@
         "win_conference": 0.159,
         "win_super_bowl": 0.086
       },
-      "vegas_rating": 5.96,
-      "vegas_difference": -0.83,
+      "vegas_rating": 5.8,
+      "vegas_difference": -0.67,
       "note_hash": "ce488b0f377dedfd",
       "note": "Holds at #7 after a 27-9 win over the Jaguars (ranked #5) at home. Mostly injuries: +0.6 points.",
       "note_source": "template"
@@ -596,7 +596,7 @@
       "losses": 3,
       "ties": 0,
       "point_diff": 112,
-      "strength_of_record": 0.302,
+      "strength_of_record": 0.309,
       "strength_of_record_rank": 6,
       "best_win": {
         "opponent": "LA",
@@ -616,21 +616,21 @@
         "week": 8,
         "opponent_rating": 2.0
       },
-      "remaining_schedule": -1.25,
-      "remaining_schedule_rank": 19,
+      "remaining_schedule": -0.34,
+      "remaining_schedule_rank": 15,
       "chance_best": 0.07,
       "chance_top5": 0.399,
       "odds": {
-        "projected_wins": 12.3,
-        "make_playoffs": 0.988,
-        "win_division": 0.542,
-        "top_seed": 0.107,
-        "win_conference": 0.185,
-        "win_super_bowl": 0.089
+        "projected_wins": 12.2,
+        "make_playoffs": 0.984,
+        "win_division": 0.545,
+        "top_seed": 0.1,
+        "win_conference": 0.176,
+        "win_super_bowl": 0.085
       },
-      "vegas_rating": 4.95,
-      "vegas_difference": 0.1,
-      "note_hash": "19bbb59f9f8dfe67",
+      "vegas_rating": 5.0,
+      "vegas_difference": 0.05,
+      "note_hash": "37e54079986ba10b",
       "note": "Slips 2 to #8 after a 17-10 win over the Rams (ranked #2) on the road. The biggest swing was injuries, +0.7 points.",
       "note_source": "template"
     },
@@ -674,7 +674,7 @@
       "losses": 3,
       "ties": 0,
       "point_diff": 52,
-      "strength_of_record": 0.234,
+      "strength_of_record": 0.241,
       "strength_of_record_rank": 4,
       "best_win": {
         "opponent": "CHI",
@@ -694,8 +694,8 @@
         "week": 8,
         "opponent_rating": 5.4
       },
-      "remaining_schedule": 0.38,
-      "remaining_schedule_rank": 11,
+      "remaining_schedule": 1.29,
+      "remaining_schedule_rank": 5,
       "chance_best": 0.026,
       "chance_top5": 0.217,
       "odds": {
@@ -704,11 +704,11 @@
         "win_division": 0.233,
         "top_seed": 0.014,
         "win_conference": 0.076,
-        "win_super_bowl": 0.035
+        "win_super_bowl": 0.034
       },
-      "vegas_rating": 2.85,
-      "vegas_difference": 0.35,
-      "note_hash": "afd9edcffe044e08",
+      "vegas_rating": 2.96,
+      "vegas_difference": 0.24,
+      "note_hash": "66e88e1d630b69cd",
       "note": "Up 1 to #9 after a 30-17 win over the Panthers (ranked #17) at home. Mostly injuries: +0.6 points.",
       "note_source": "template"
     },
@@ -752,7 +752,7 @@
       "losses": 4,
       "ties": 0,
       "point_diff": 76,
-      "strength_of_record": 0.656,
+      "strength_of_record": 0.664,
       "strength_of_record_rank": 10,
       "best_win": {
         "opponent": "HOU",
@@ -773,20 +773,20 @@
         "opponent_rating": -5.4
       },
       "remaining_schedule": -2.29,
-      "remaining_schedule_rank": 29,
+      "remaining_schedule_rank": 30,
       "chance_best": 0.02,
       "chance_top5": 0.181,
       "odds": {
         "projected_wins": 11.2,
-        "make_playoffs": 0.941,
-        "win_division": 0.624,
-        "top_seed": 0.027,
-        "win_conference": 0.101,
-        "win_super_bowl": 0.043
+        "make_playoffs": 0.929,
+        "win_division": 0.623,
+        "top_seed": 0.028,
+        "win_conference": 0.097,
+        "win_super_bowl": 0.042
       },
-      "vegas_rating": 3.57,
-      "vegas_difference": -0.9,
-      "note_hash": "45981e1b37f24a88",
+      "vegas_rating": 3.51,
+      "vegas_difference": -0.84,
+      "note_hash": "8c2270a53e33d09b",
       "note": "Slips 1 to #10 after a 27-10 loss to the Browns (ranked #24) on the road. The biggest swing was scoring margin, -0.6 points.",
       "note_source": "template"
     },
@@ -830,7 +830,7 @@
       "losses": 3,
       "ties": 0,
       "point_diff": 35,
-      "strength_of_record": 0.257,
+      "strength_of_record": 0.264,
       "strength_of_record_rank": 5,
       "best_win": {
         "opponent": "JAX",
@@ -850,21 +850,21 @@
         "week": 12,
         "opponent_rating": -2.1
       },
-      "remaining_schedule": -2.14,
-      "remaining_schedule_rank": 28,
+      "remaining_schedule": -1.24,
+      "remaining_schedule_rank": 20,
       "chance_best": 0.02,
-      "chance_top5": 0.185,
+      "chance_top5": 0.186,
       "odds": {
-        "projected_wins": 12.1,
-        "make_playoffs": 0.979,
-        "win_division": 0.457,
-        "top_seed": 0.215,
-        "win_conference": 0.137,
-        "win_super_bowl": 0.058
+        "projected_wins": 12.0,
+        "make_playoffs": 0.972,
+        "win_division": 0.455,
+        "top_seed": 0.199,
+        "win_conference": 0.131,
+        "win_super_bowl": 0.054
       },
-      "vegas_rating": 3.83,
-      "vegas_difference": -1.2,
-      "note_hash": "e32eb12779b84225",
+      "vegas_rating": 3.95,
+      "vegas_difference": -1.32,
+      "note_hash": "6f37395e35ed8140",
       "note": "Holds at #11 after a 41-10 win over the Dolphins (ranked #32) at home. The biggest swing was the offense, +0.5 points.",
       "note_source": "template"
     },
@@ -908,7 +908,7 @@
       "losses": 5,
       "ties": 0,
       "point_diff": 5,
-      "strength_of_record": 0.713,
+      "strength_of_record": 0.72,
       "strength_of_record_rank": 13,
       "best_win": {
         "opponent": "NE",
@@ -929,7 +929,7 @@
         "opponent_rating": -3.7
       },
       "remaining_schedule": 0.59,
-      "remaining_schedule_rank": 7,
+      "remaining_schedule_rank": 9,
       "chance_best": 0.01,
       "chance_top5": 0.122,
       "odds": {
@@ -938,10 +938,10 @@
         "win_division": 0.004,
         "top_seed": 0.0,
         "win_conference": 0.015,
-        "win_super_bowl": 0.007
+        "win_super_bowl": 0.006
       },
-      "vegas_rating": 2.27,
-      "vegas_difference": -0.68,
+      "vegas_rating": 2.35,
+      "vegas_difference": -0.75,
       "note_hash": "58fc38a06496ac6b",
       "note": "Holds at #12 after a 33-20 win over the Saints (ranked #28) on the road. Not much changed under the hood this week.",
       "note_source": "template"
@@ -1007,21 +1007,21 @@
         "opponent_rating": -4.9
       },
       "remaining_schedule": -0.82,
-      "remaining_schedule_rank": 15,
+      "remaining_schedule_rank": 16,
       "chance_best": 0.013,
       "chance_top5": 0.122,
       "odds": {
         "projected_wins": 7.8,
-        "make_playoffs": 0.092,
+        "make_playoffs": 0.079,
         "win_division": 0.046,
         "top_seed": 0.0,
-        "win_conference": 0.009,
-        "win_super_bowl": 0.005
+        "win_conference": 0.008,
+        "win_super_bowl": 0.004
       },
-      "vegas_rating": 3.8,
-      "vegas_difference": -2.24,
-      "note_hash": "5f2eb17c9449fea8",
-      "note": "Holds at #13 after a 13-10 loss to the Steelers (ranked #18) on the road. Mostly injuries: +1.0 points. The model rates them 2.2 points lower than the betting market does.",
+      "vegas_rating": 3.83,
+      "vegas_difference": -2.28,
+      "note_hash": "17baf90755ecac0b",
+      "note": "Holds at #13 after a 13-10 loss to the Steelers (ranked #18) on the road. Mostly injuries: +1.0 points. The model rates them 2.3 points lower than the betting market does.",
       "note_source": "template"
     },
     {
@@ -1084,21 +1084,21 @@
         "week": 2,
         "opponent_rating": -3.8
       },
-      "remaining_schedule": -2.32,
-      "remaining_schedule_rank": 30,
+      "remaining_schedule": -1.47,
+      "remaining_schedule_rank": 25,
       "chance_best": 0.005,
       "chance_top5": 0.076,
       "odds": {
-        "projected_wins": 6.9,
-        "make_playoffs": 0.173,
-        "win_division": 0.172,
+        "projected_wins": 6.8,
+        "make_playoffs": 0.157,
+        "win_division": 0.156,
         "top_seed": 0.0,
-        "win_conference": 0.012,
-        "win_super_bowl": 0.005
+        "win_conference": 0.011,
+        "win_super_bowl": 0.004
       },
-      "vegas_rating": -0.48,
-      "vegas_difference": 1.16,
-      "note_hash": "86d6a67261b4ece0",
+      "vegas_rating": -0.38,
+      "vegas_difference": 1.06,
+      "note_hash": "460f43abdaa451d2",
       "note": "Holds at #14 after a 20-12 win over the Chargers (ranked #25) at home. Not much changed under the hood this week.",
       "note_source": "template"
     },
@@ -1142,7 +1142,7 @@
       "losses": 8,
       "ties": 0,
       "point_diff": -2,
-      "strength_of_record": 0.992,
+      "strength_of_record": 0.993,
       "strength_of_record_rank": 22,
       "best_win": {
         "opponent": "HOU",
@@ -1174,10 +1174,10 @@
         "win_conference": 0.002,
         "win_super_bowl": 0.001
       },
-      "vegas_rating": 1.53,
-      "vegas_difference": -2.05,
-      "note_hash": "a41c4a79d63513b2",
-      "note": "Up 1 to #15 after a 36-10 loss to the Seahawks (ranked #3) on the road. Mostly injuries: +1.0 points. The model rates them 2.0 points lower than the betting market does.",
+      "vegas_rating": 1.41,
+      "vegas_difference": -1.93,
+      "note_hash": "19cf1f92dddd6f0d",
+      "note": "Up 1 to #15 after a 36-10 loss to the Seahawks (ranked #3) on the road. Mostly injuries: +1.0 points.",
       "note_source": "template"
     },
     {
@@ -1220,7 +1220,7 @@
       "losses": 6,
       "ties": 1,
       "point_diff": -22,
-      "strength_of_record": 0.923,
+      "strength_of_record": 0.926,
       "strength_of_record_rank": 18,
       "best_win": {
         "opponent": "SEA",
@@ -1241,7 +1241,7 @@
         "opponent_rating": -8.9
       },
       "remaining_schedule": 0.67,
-      "remaining_schedule_rank": 6,
+      "remaining_schedule_rank": 8,
       "chance_best": 0.002,
       "chance_top5": 0.037,
       "odds": {
@@ -1250,11 +1250,11 @@
         "win_division": 0.194,
         "top_seed": 0.0,
         "win_conference": 0.011,
-        "win_super_bowl": 0.006
+        "win_super_bowl": 0.005
       },
-      "vegas_rating": -0.86,
-      "vegas_difference": 0.22,
-      "note_hash": "eed117fa2d2e75a1",
+      "vegas_rating": -1.17,
+      "vegas_difference": 0.53,
+      "note_hash": "16218c07a6a06fa3",
       "note": "Up 1 to #16 after a 27-20 loss to the Titans (ranked #30) on the road. Mostly injuries: +1.2 points.",
       "note_source": "template"
     },
@@ -1298,7 +1298,7 @@
       "losses": 6,
       "ties": 0,
       "point_diff": -10,
-      "strength_of_record": 0.897,
+      "strength_of_record": 0.901,
       "strength_of_record_rank": 17,
       "best_win": {
         "opponent": "DET",
@@ -1318,21 +1318,21 @@
         "week": 3,
         "opponent_rating": -3.6
       },
-      "remaining_schedule": -1.81,
-      "remaining_schedule_rank": 24,
+      "remaining_schedule": -1.38,
+      "remaining_schedule_rank": 23,
       "chance_best": 0.002,
       "chance_top5": 0.034,
       "odds": {
         "projected_wins": 8.6,
-        "make_playoffs": 0.788,
-        "win_division": 0.788,
+        "make_playoffs": 0.802,
+        "win_division": 0.802,
         "top_seed": 0.0,
-        "win_conference": 0.036,
+        "win_conference": 0.037,
         "win_super_bowl": 0.014
       },
-      "vegas_rating": -1.08,
-      "vegas_difference": 0.32,
-      "note_hash": "4205ee3f63ec4506",
+      "vegas_rating": -1.02,
+      "vegas_difference": 0.27,
+      "note_hash": "63e3ea142993fafc",
       "note": "Slips 2 to #17 after a 30-17 loss to the Vikings (ranked #9) on the road. Not much changed under the hood this week.",
       "note_source": "template"
     },
@@ -1349,7 +1349,7 @@
       "color": "#000000",
       "color2": "#FFB612",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
-      "tier": "C",
+      "tier": "D",
       "rating": -1.62,
       "rating_change": 1.04,
       "range": [
@@ -1376,7 +1376,7 @@
       "losses": 4,
       "ties": 0,
       "point_diff": 38,
-      "strength_of_record": 0.661,
+      "strength_of_record": 0.669,
       "strength_of_record_rank": 12,
       "best_win": {
         "opponent": "CIN",
@@ -1397,20 +1397,20 @@
         "opponent_rating": -6.6
       },
       "remaining_schedule": -1.25,
-      "remaining_schedule_rank": 20,
+      "remaining_schedule_rank": 21,
       "chance_best": 0.001,
       "chance_top5": 0.021,
       "odds": {
         "projected_wins": 10.5,
-        "make_playoffs": 0.834,
-        "win_division": 0.271,
-        "top_seed": 0.01,
-        "win_conference": 0.031,
-        "win_super_bowl": 0.012
+        "make_playoffs": 0.813,
+        "win_division": 0.27,
+        "top_seed": 0.011,
+        "win_conference": 0.029,
+        "win_super_bowl": 0.011
       },
-      "vegas_rating": -0.14,
-      "vegas_difference": -1.48,
-      "note_hash": "8414ea0cab2d9a74",
+      "vegas_rating": -0.19,
+      "vegas_difference": -1.43,
+      "note_hash": "dc4783e6f3767bab",
       "note": "Up 1 to #18 after a 13-10 win over the Texans (ranked #13) at home. The biggest swing was the quarterback situation, +0.5 points. This week's starter puts them 1.8 points below their usual quarterback situation.",
       "note_source": "template"
     },
@@ -1434,7 +1434,7 @@
         -7.1,
         2.4
       ],
-      "healthy_rating": -2.31,
+      "healthy_rating": 2.23,
       "starter": "Tommy DeVito",
       "breakdown": {
         "offense": 0.36,
@@ -1454,7 +1454,7 @@
       "losses": 5,
       "ties": 0,
       "point_diff": 6,
-      "strength_of_record": 0.657,
+      "strength_of_record": 0.665,
       "strength_of_record_rank": 11,
       "best_win": {
         "opponent": "BUF",
@@ -1475,20 +1475,20 @@
         "opponent_rating": 0.1
       },
       "remaining_schedule": -0.9,
-      "remaining_schedule_rank": 16,
+      "remaining_schedule_rank": 17,
       "chance_best": 0.001,
       "chance_top5": 0.014,
       "odds": {
-        "projected_wins": 9.3,
-        "make_playoffs": 0.653,
-        "win_division": 0.014,
-        "top_seed": 0.002,
-        "win_conference": 0.022,
-        "win_super_bowl": 0.007
+        "projected_wins": 9.7,
+        "make_playoffs": 0.77,
+        "win_division": 0.027,
+        "top_seed": 0.004,
+        "win_conference": 0.058,
+        "win_super_bowl": 0.027
       },
-      "vegas_rating": -1.39,
-      "vegas_difference": -0.92,
-      "note_hash": "97568c630ff40a8f",
+      "vegas_rating": -1.27,
+      "vegas_difference": -1.04,
+      "note_hash": "30bdcb69003b94e0",
       "note": "Climbs 3 spots to #19 after a 26-24 win over the Bills (ranked #4) at home. The biggest swing was the quarterback situation, +0.6 points. This week's starter puts them 4.0 points below their usual quarterback situation.",
       "note_source": "template"
     },
@@ -1532,7 +1532,7 @@
       "losses": 4,
       "ties": 1,
       "point_diff": 6,
-      "strength_of_record": 0.618,
+      "strength_of_record": 0.627,
       "strength_of_record_rank": 8,
       "best_win": {
         "opponent": "JAX",
@@ -1553,7 +1553,7 @@
         "opponent_rating": -5.0
       },
       "remaining_schedule": 0.49,
-      "remaining_schedule_rank": 8,
+      "remaining_schedule_rank": 10,
       "chance_best": 0.001,
       "chance_top5": 0.014,
       "odds": {
@@ -1561,11 +1561,11 @@
         "make_playoffs": 0.777,
         "win_division": 0.772,
         "top_seed": 0.0,
-        "win_conference": 0.025,
+        "win_conference": 0.026,
         "win_super_bowl": 0.009
       },
-      "vegas_rating": -1.26,
-      "vegas_difference": -1.14,
+      "vegas_rating": -1.47,
+      "vegas_difference": -0.93,
       "note_hash": "de0f26a41cd003a1",
       "note": "Slips 2 to #20 after a 33-23 loss to the 49ers (ranked #1) at home. Mostly injuries: +0.5 points.",
       "note_source": "template"
@@ -1631,105 +1631,27 @@
         "opponent_rating": -5.8
       },
       "remaining_schedule": -1.38,
-      "remaining_schedule_rank": 22,
+      "remaining_schedule_rank": 24,
       "chance_best": 0.001,
       "chance_top5": 0.009,
       "odds": {
         "projected_wins": 6.3,
-        "make_playoffs": 0.017,
+        "make_playoffs": 0.015,
         "win_division": 0.001,
         "top_seed": 0.0,
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -0.41,
-      "vegas_difference": -2.64,
-      "note_hash": "3cc2814bc16b29ad",
+      "vegas_rating": -0.38,
+      "vegas_difference": -2.68,
+      "note_hash": "10205651db15744d",
       "note": "Slips 1 to #21 after the bye week. Not much changed under the hood this week. This week's starter puts them 1.3 points below their usual quarterback situation.",
       "note_source": "template"
     },
     {
       "rank": 22,
-      "previous_rank": 23,
-      "rank_change": 1,
-      "team": "ATL",
-      "abbr": "ATL",
-      "name": "Atlanta Falcons",
-      "nickname": "Falcons",
-      "conference": "NFC",
-      "division": "NFC South",
-      "color": "#A71930",
-      "color2": "#000000",
-      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
-      "tier": "D",
-      "rating": -3.53,
-      "rating_change": 0.46,
-      "range": [
-        -8.3,
-        1.2
-      ],
-      "healthy_rating": -3.53,
-      "starter": "Michael Penix Jr.",
-      "breakdown": {
-        "offense": -2.31,
-        "defense": 0.07,
-        "special_teams": -0.57,
-        "scoring": -1.84,
-        "quarterback": 1.13,
-        "injuries": -0.0
-      },
-      "preseason_rating": -3.18,
-      "offseason": {
-        "qb_changed": true,
-        "veteran_qb": true,
-        "coach_changed": true
-      },
-      "wins": 3,
-      "losses": 9,
-      "ties": 0,
-      "point_diff": -79,
-      "strength_of_record": 0.997,
-      "strength_of_record_rank": 27,
-      "best_win": {
-        "opponent": "SF",
-        "opponent_abbr": "SF",
-        "opponent_name": "49ers",
-        "opponent_starter": "Brock Purdy",
-        "score": "29-20",
-        "week": 7,
-        "opponent_rating": 6.5
-      },
-      "worst_loss": {
-        "opponent": "BAL",
-        "opponent_abbr": "BAL",
-        "opponent_name": "Ravens",
-        "opponent_starter": "Tyler Huntley",
-        "score": "30-23",
-        "week": 5,
-        "opponent_rating": -4.8
-      },
-      "remaining_schedule": -2.07,
-      "remaining_schedule_rank": 27,
-      "chance_best": 0.0,
-      "chance_top5": 0.005,
-      "odds": {
-        "projected_wins": 5.3,
-        "make_playoffs": 0.028,
-        "win_division": 0.028,
-        "top_seed": 0.0,
-        "win_conference": 0.001,
-        "win_super_bowl": 0.0
-      },
-      "vegas_rating": -3.0,
-      "vegas_difference": -0.53,
-      "note_hash": "5ff9c37e1a25daf1",
-      "note": "Up 1 to #22 after a 20-12 loss to the Lions (ranked #6) at home. Mostly injuries: +0.8 points. This week's starter puts them 1.1 points above their usual quarterback situation.",
-      "note_source": "template"
-    },
-    {
-      "rank": 23,
       "previous_rank": 21,
-      "rank_change": -2,
+      "rank_change": -1,
       "team": "NYJ",
       "abbr": "NYJ",
       "name": "New York Jets",
@@ -1786,22 +1708,100 @@
         "week": 7,
         "opponent_rating": -6.5
       },
-      "remaining_schedule": -0.42,
-      "remaining_schedule_rank": 14,
+      "remaining_schedule": 0.49,
+      "remaining_schedule_rank": 11,
       "chance_best": 0.0,
       "chance_top5": 0.006,
       "odds": {
-        "projected_wins": 6.1,
-        "make_playoffs": 0.011,
+        "projected_wins": 5.9,
+        "make_playoffs": 0.007,
         "win_division": 0.0,
         "top_seed": 0.0,
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -2.5,
-      "vegas_difference": -1.21,
-      "note_hash": "47ddf0e2cbfb94d9",
-      "note": "Slips 2 to #23 after the bye week. Not much changed under the hood this week.",
+      "vegas_rating": -2.36,
+      "vegas_difference": -1.35,
+      "note_hash": "a1c8324322f07c62",
+      "note": "Slips 1 to #22 after the bye week. Not much changed under the hood this week.",
+      "note_source": "template"
+    },
+    {
+      "rank": 23,
+      "previous_rank": 23,
+      "rank_change": 0,
+      "team": "ATL",
+      "abbr": "ATL",
+      "name": "Atlanta Falcons",
+      "nickname": "Falcons",
+      "conference": "NFC",
+      "division": "NFC South",
+      "color": "#A71930",
+      "color2": "#000000",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+      "tier": "E",
+      "rating": -4.23,
+      "rating_change": -0.25,
+      "range": [
+        -9.0,
+        0.5
+      ],
+      "healthy_rating": -3.53,
+      "starter": "Andy Dalton",
+      "breakdown": {
+        "offense": -2.31,
+        "defense": 0.07,
+        "special_teams": -0.57,
+        "scoring": -1.84,
+        "quarterback": 0.42,
+        "injuries": -0.0
+      },
+      "preseason_rating": -3.18,
+      "offseason": {
+        "qb_changed": true,
+        "veteran_qb": true,
+        "coach_changed": true
+      },
+      "wins": 3,
+      "losses": 9,
+      "ties": 0,
+      "point_diff": -79,
+      "strength_of_record": 0.997,
+      "strength_of_record_rank": 27,
+      "best_win": {
+        "opponent": "SF",
+        "opponent_abbr": "SF",
+        "opponent_name": "49ers",
+        "opponent_starter": "Brock Purdy",
+        "score": "29-20",
+        "week": 7,
+        "opponent_rating": 6.5
+      },
+      "worst_loss": {
+        "opponent": "BAL",
+        "opponent_abbr": "BAL",
+        "opponent_name": "Ravens",
+        "opponent_starter": "Tyler Huntley",
+        "score": "30-23",
+        "week": 5,
+        "opponent_rating": -4.8
+      },
+      "remaining_schedule": -1.64,
+      "remaining_schedule_rank": 27,
+      "chance_best": 0.0,
+      "chance_top5": 0.003,
+      "odds": {
+        "projected_wins": 5.2,
+        "make_playoffs": 0.025,
+        "win_division": 0.025,
+        "top_seed": 0.0,
+        "win_conference": 0.001,
+        "win_super_bowl": 0.0
+      },
+      "vegas_rating": -2.75,
+      "vegas_difference": -1.49,
+      "note_hash": "6ddf5148fd980f0c",
+      "note": "Holds at #23 after a 20-12 loss to the Lions (ranked #6) at home. Mostly the quarterback situation: -0.8 points.",
       "note_source": "template"
     },
     {
@@ -1844,7 +1844,7 @@
       "losses": 5,
       "ties": 0,
       "point_diff": -18,
-      "strength_of_record": 0.832,
+      "strength_of_record": 0.837,
       "strength_of_record_rank": 16,
       "best_win": {
         "opponent": "CIN",
@@ -1865,20 +1865,20 @@
         "opponent_rating": -7.6
       },
       "remaining_schedule": -1.99,
-      "remaining_schedule_rank": 26,
+      "remaining_schedule_rank": 29,
       "chance_best": 0.0,
       "chance_top5": 0.002,
       "odds": {
         "projected_wins": 9.1,
-        "make_playoffs": 0.462,
-        "win_division": 0.103,
+        "make_playoffs": 0.42,
+        "win_division": 0.105,
         "top_seed": 0.0,
-        "win_conference": 0.008,
+        "win_conference": 0.007,
         "win_super_bowl": 0.003
       },
-      "vegas_rating": -2.17,
-      "vegas_difference": -2.84,
-      "note_hash": "63b27c9eea1497c1",
+      "vegas_rating": -2.3,
+      "vegas_difference": -2.71,
+      "note_hash": "0210d0c80c908dc2",
       "note": "Climbs 3 spots to #24 after a 27-10 win over the Bengals (ranked #10) at home. The biggest swing was scoring margin, +0.5 points. This week's starter puts them 1.6 points below their usual quarterback situation.",
       "note_source": "template"
     },
@@ -1943,7 +1943,7 @@
         "opponent_rating": -7.0
       },
       "remaining_schedule": 0.4,
-      "remaining_schedule_rank": 10,
+      "remaining_schedule_rank": 12,
       "chance_best": 0.0,
       "chance_top5": 0.001,
       "odds": {
@@ -1954,8 +1954,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -4.18,
-      "vegas_difference": -1.42,
+      "vegas_rating": -4.1,
+      "vegas_difference": -1.5,
       "note_hash": "69507d2b0174c83d",
       "note": "Climbs 4 spots to #25 after a 20-12 loss to the Buccaneers (ranked #14) on the road. The biggest swing was injuries, +1.4 points.",
       "note_source": "template"
@@ -2021,7 +2021,7 @@
         "opponent_rating": -7.9
       },
       "remaining_schedule": -1.48,
-      "remaining_schedule_rank": 23,
+      "remaining_schedule_rank": 26,
       "chance_best": 0.0,
       "chance_top5": 0.001,
       "odds": {
@@ -2032,8 +2032,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -5.24,
-      "vegas_difference": -0.41,
+      "vegas_rating": -5.3,
+      "vegas_difference": -0.34,
       "note_hash": "8ebed3677c683a9b",
       "note": "Slips 2 to #26 after the bye week. Not much changed under the hood this week. This week's starter puts them 1.6 points below their usual quarterback situation.",
       "note_source": "template"
@@ -2078,7 +2078,7 @@
       "losses": 8,
       "ties": 0,
       "point_diff": -70,
-      "strength_of_record": 0.995,
+      "strength_of_record": 0.996,
       "strength_of_record_rank": 24,
       "best_win": {
         "opponent": "PIT",
@@ -2099,7 +2099,7 @@
         "opponent_rating": -8.5
       },
       "remaining_schedule": 1.09,
-      "remaining_schedule_rank": 5,
+      "remaining_schedule_rank": 7,
       "chance_best": 0.0,
       "chance_top5": 0.002,
       "odds": {
@@ -2110,8 +2110,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -3.92,
-      "vegas_difference": -1.75,
+      "vegas_rating": -4.02,
+      "vegas_difference": -1.65,
       "note_hash": "8caeed1af2afe219",
       "note": "Slips 1 to #27 after a 39-38 loss to the Cardinals (ranked #31) on the road. The biggest swing was injuries, +1.1 points. This week's starter puts them 2.8 points below their usual quarterback situation.",
       "note_source": "template"
@@ -2129,14 +2129,14 @@
       "color": "#D3BC8D",
       "color2": "#000000",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
-      "tier": "E",
+      "tier": "F",
       "rating": -6.66,
       "rating_change": -0.13,
       "range": [
         -11.4,
         -1.9
       ],
-      "healthy_rating": -6.66,
+      "healthy_rating": -4.52,
       "starter": "Spencer Rattler",
       "breakdown": {
         "offense": -1.53,
@@ -2177,20 +2177,20 @@
         "opponent_rating": -3.8
       },
       "remaining_schedule": -1.84,
-      "remaining_schedule_rank": 25,
+      "remaining_schedule_rank": 28,
       "chance_best": 0.0,
       "chance_top5": 0.001,
       "odds": {
-        "projected_wins": 4.9,
-        "make_playoffs": 0.011,
-        "win_division": 0.011,
+        "projected_wins": 5.1,
+        "make_playoffs": 0.017,
+        "win_division": 0.017,
         "top_seed": 0.0,
-        "win_conference": 0.0,
+        "win_conference": 0.001,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -4.08,
-      "vegas_difference": -2.58,
-      "note_hash": "c4e58093d39f3ced",
+      "vegas_rating": -4.06,
+      "vegas_difference": -2.59,
+      "note_hash": "70e73982e90c95d9",
       "note": "Falls 3 spots to #28 after a 33-20 loss to the Packers (ranked #12) at home. Not much changed under the hood this week. This week's starter puts them 2.0 points below their usual quarterback situation.",
       "note_source": "template"
     },
@@ -2207,7 +2207,7 @@
       "color": "#000000",
       "color2": "#A5ACAF",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
-      "tier": "E",
+      "tier": "F",
       "rating": -6.75,
       "rating_change": -0.03,
       "range": [
@@ -2234,7 +2234,7 @@
       "losses": 7,
       "ties": 0,
       "point_diff": -49,
-      "strength_of_record": 0.943,
+      "strength_of_record": 0.946,
       "strength_of_record_rank": 19,
       "best_win": {
         "opponent": "CLE",
@@ -2255,20 +2255,20 @@
         "opponent_rating": 0.3
       },
       "remaining_schedule": -3.05,
-      "remaining_schedule_rank": 31,
+      "remaining_schedule_rank": 32,
       "chance_best": 0.0,
       "chance_top5": 0.001,
       "odds": {
         "projected_wins": 7.1,
-        "make_playoffs": 0.041,
+        "make_playoffs": 0.033,
         "win_division": 0.0,
         "top_seed": 0.0,
         "win_conference": 0.001,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -3.8,
-      "vegas_difference": -2.95,
-      "note_hash": "098c05b3cccef415",
+      "vegas_rating": -3.77,
+      "vegas_difference": -2.98,
+      "note_hash": "3c5fec553181318f",
       "note": "Slips 1 to #29 after the bye week. Not much changed under the hood this week. This week's starter puts them 2.8 points below their usual quarterback situation.",
       "note_source": "template"
     },
@@ -2285,7 +2285,7 @@
       "color": "#4495D2",
       "color2": "#D50A0A",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png",
-      "tier": "E",
+      "tier": "F",
       "rating": -6.97,
       "rating_change": 2.33,
       "range": [
@@ -2333,7 +2333,7 @@
         "opponent_rating": -3.8
       },
       "remaining_schedule": -1.0,
-      "remaining_schedule_rank": 18,
+      "remaining_schedule_rank": 19,
       "chance_best": 0.0,
       "chance_top5": 0.0,
       "odds": {
@@ -2344,9 +2344,9 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -5.38,
-      "vegas_difference": -1.59,
-      "note_hash": "899a3944dcd17f9b",
+      "vegas_rating": -5.97,
+      "vegas_difference": -1.0,
+      "note_hash": "1092e4b5ea9732bf",
       "note": "Up 2 to #30 after a 27-20 win over the Commanders (ranked #16) at home. The biggest swing was injuries, +1.9 points.",
       "note_source": "template"
     },
@@ -2364,20 +2364,20 @@
       "color2": "#000000",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
       "tier": "F",
-      "rating": -8.32,
-      "rating_change": 0.63,
+      "rating": -8.03,
+      "rating_change": 0.93,
       "range": [
-        -13.1,
-        -3.6
+        -12.8,
+        -3.3
       ],
       "healthy_rating": -8.32,
-      "starter": "Josh Johnson",
+      "starter": "Kedon Slovis",
       "breakdown": {
         "offense": -1.14,
         "defense": -1.26,
         "special_teams": -0.64,
         "scoring": -2.88,
-        "quarterback": -2.41,
+        "quarterback": -2.11,
         "injuries": -0.0
       },
       "preseason_rating": -2.07,
@@ -2410,8 +2410,8 @@
         "week": 4,
         "opponent_rating": -1.5
       },
-      "remaining_schedule": -3.35,
-      "remaining_schedule_rank": 32,
+      "remaining_schedule": -2.81,
+      "remaining_schedule_rank": 31,
       "chance_best": 0.0,
       "chance_top5": 0.0,
       "odds": {
@@ -2422,10 +2422,10 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -7.12,
-      "vegas_difference": -1.2,
-      "note_hash": "15c99ac32efdc005",
-      "note": "Holds at #31 after a 39-38 win over the Eagles (ranked #27) at home. Mostly injuries: +0.5 points. This week's starter puts them 2.4 points below their usual quarterback situation.",
+      "vegas_rating": -7.21,
+      "vegas_difference": -0.81,
+      "note_hash": "61bac6a95c646a19",
+      "note": "Holds at #31 after a 39-38 win over the Eagles (ranked #27) at home. Mostly injuries: +0.5 points. This week's starter puts them 2.1 points below their usual quarterback situation.",
       "note_source": "template"
     },
     {
@@ -2488,20 +2488,20 @@
         "week": 10,
         "opponent_rating": -5.9
       },
-      "remaining_schedule": 0.48,
-      "remaining_schedule_rank": 9,
+      "remaining_schedule": 1.39,
+      "remaining_schedule_rank": 4,
       "chance_best": 0.0,
       "chance_top5": 0.0,
       "odds": {
-        "projected_wins": 2.4,
+        "projected_wins": 2.3,
         "make_playoffs": 0.0,
         "win_division": 0.0,
         "top_seed": 0.0,
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -9.96,
-      "vegas_difference": 1.22,
+      "vegas_rating": -9.62,
+      "vegas_difference": 0.89,
       "note_hash": "99c81fc7f54923ec",
       "note": "Slips 2 to #32 after a 41-10 loss to the Broncos (ranked #11) on the road. Mostly injuries: +0.7 points. This week's starter puts them 1.9 points below their usual quarterback situation.",
       "note_source": "template"
@@ -2531,15 +2531,15 @@
       "neutral": false,
       "gameday": "2026-12-13",
       "home_starter": "Shedeur Sanders",
-      "away_starter": "Michael Penix Jr.",
-      "model_line": 0.5,
-      "home_win_probability": 0.516,
-      "market_line": 3.5,
-      "model_total": 37.7,
-      "market_total": 36.5,
+      "away_starter": "Andy Dalton",
+      "model_line": 1.3,
+      "home_win_probability": 0.537,
+      "market_line": 3.0,
+      "model_total": 37.1,
+      "market_total": 35.5,
       "projected_score": {
-        "home": 19.1,
-        "away": 18.6
+        "home": 19.2,
+        "away": 17.9
       }
     },
     {
@@ -2551,9 +2551,9 @@
       "away_starter": "Caleb Williams",
       "model_line": -11.8,
       "home_win_probability": 0.189,
-      "market_line": -16.5,
+      "market_line": -15.5,
       "model_total": 41.4,
-      "market_total": 43.5,
+      "market_total": 40.5,
       "projected_score": {
         "home": 14.8,
         "away": 26.6
@@ -2585,7 +2585,7 @@
       "away_starter": "C.J. Stroud",
       "model_line": -0.2,
       "home_win_probability": 0.495,
-      "market_line": -2.5,
+      "market_line": -3.0,
       "model_total": 45.4,
       "market_total": 44.5,
       "projected_score": {
@@ -2604,7 +2604,7 @@
       "home_win_probability": 0.559,
       "market_line": 2.5,
       "model_total": 38.0,
-      "market_total": 41.5,
+      "market_total": 42.5,
       "projected_score": {
         "home": 20.0,
         "away": 18.0
@@ -2670,7 +2670,7 @@
       "away_starter": "Cam Ward",
       "model_line": 14.4,
       "home_win_probability": 0.859,
-      "market_line": 7.5,
+      "market_line": 9.5,
       "model_total": 51.9,
       "market_total": 54.5,
       "projected_score": {
@@ -2721,7 +2721,7 @@
       "away_starter": "J.J. McCarthy",
       "model_line": 10.6,
       "home_win_probability": 0.785,
-      "market_line": 7.0,
+      "market_line": 7.5,
       "model_total": 41.7,
       "market_total": 40.5,
       "projected_score": {
@@ -2757,7 +2757,7 @@
       "home_win_probability": 0.753,
       "market_line": 6.5,
       "model_total": 40.1,
-      "market_total": 39.5,
+      "market_total": 38.5,
       "projected_score": {
         "home": 24.6,
         "away": 15.4
