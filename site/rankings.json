@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-16T22:31:47+00:00",
+  "generated": "2026-12-19T19:00:17+00:00",
   "season": 2026,
   "through_week": 14,
   "next_week": 15,
   "model": "epa",
   "home_field": 2.03,
-  "vegas_home_field": 1.47,
+  "vegas_home_field": 1.51,
   "rating_sd": 3.71,
   "game_sd": 13.44,
   "strength_of_record_reference": 4.38,
@@ -70,106 +70,28 @@
         "week": 7,
         "opponent_rating": -5.3
       },
-      "remaining_schedule": -2.83,
+      "remaining_schedule": -2.93,
       "remaining_schedule_rank": 29,
-      "chance_best": 0.253,
-      "chance_top5": 0.72,
+      "chance_best": 0.3,
+      "chance_top5": 0.769,
       "odds": {
-        "projected_wins": 15.0,
+        "projected_wins": 14.3,
         "make_playoffs": 1.0,
         "win_division": 1.0,
-        "top_seed": 0.934,
-        "win_conference": 0.393,
+        "top_seed": 0.879,
+        "win_conference": 0.392,
         "win_super_bowl": 0.227
       },
-      "vegas_rating": 6.36,
-      "vegas_difference": 1.78,
-      "note_hash": "f5fb55a0aceafe87",
-      "note": "San Francisco stays on top at 12-1 with six straight wins, the latest a 27-12 win over the Rams. The offense is the engine at +4.3 points, and the Super Bowl odds sit at 23 percent.",
+      "vegas_rating": 6.11,
+      "vegas_difference": 2.03,
+      "note_hash": "49b85f81e3632b0c",
+      "note": "The 49ers have won 6 straight and sit at 12-1 with a 100 percent shot at the division. The offense, at +4.3 points, is doing most of the work, and the model has them favored by 1.5 at Kansas City.",
       "note_source": "ai"
     },
     {
       "rank": 2,
-      "previous_rank": 2,
-      "rank_change": 0,
-      "team": "SEA",
-      "abbr": "SEA",
-      "name": "Seattle Seahawks",
-      "nickname": "Seahawks",
-      "conference": "NFC",
-      "division": "NFC West",
-      "color": "#002244",
-      "color2": "#69be28",
-      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
-      "tier": "S",
-      "rating": 7.02,
-      "rating_change": 1.54,
-      "range": [
-        2.3,
-        11.8
-      ],
-      "healthy_rating": 7.02,
-      "starter": "Sam Darnold",
-      "breakdown": {
-        "offense": 0.62,
-        "defense": 2.16,
-        "special_teams": 0.99,
-        "scoring": 3.01,
-        "quarterback": 0.24,
-        "injuries": -0.0
-      },
-      "preseason_rating": 5.15,
-      "offseason": {
-        "qb_changed": false,
-        "veteran_qb": false,
-        "coach_changed": false
-      },
-      "wins": 8,
-      "losses": 5,
-      "ties": 0,
-      "point_diff": 99,
-      "strength_of_record": 0.732,
-      "strength_of_record_rank": 11,
-      "best_win": {
-        "opponent": "KC",
-        "opponent_abbr": "KC",
-        "opponent_name": "Chiefs",
-        "opponent_starter": "Patrick Mahomes",
-        "score": "20-3",
-        "week": 7,
-        "opponent_rating": 3.6
-      },
-      "worst_loss": {
-        "opponent": "WAS",
-        "opponent_abbr": "WAS",
-        "opponent_name": "Commanders",
-        "opponent_starter": "Jayden Daniels",
-        "score": "33-31",
-        "week": 3,
-        "opponent_rating": -1.8
-      },
-      "remaining_schedule": 2.01,
-      "remaining_schedule_rank": 6,
-      "chance_best": 0.164,
-      "chance_top5": 0.6,
-      "odds": {
-        "projected_wins": 10.5,
-        "make_playoffs": 0.614,
-        "win_division": 0.0,
-        "top_seed": 0.0,
-        "win_conference": 0.091,
-        "win_super_bowl": 0.052
-      },
-      "vegas_rating": 6.91,
-      "vegas_difference": 0.11,
-      "note_hash": "8a76ced392f02f62",
-      "note": "Seattle held at No. 2 after a 38-10 win over the Giants, and the rating gained 1.5 points. The defense (+2.2 points) carries them, and the division is out of reach at 0 percent.",
-      "note_source": "ai"
-    },
-    {
-      "rank": 3,
       "previous_rank": 4,
-      "rank_change": 1,
+      "rank_change": 2,
       "team": "JAX",
       "abbr": "JAX",
       "name": "Jacksonville Jaguars",
@@ -180,8 +102,8 @@
       "color2": "#000000",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png",
       "tier": "A",
-      "rating": 6.15,
-      "rating_change": 0.91,
+      "rating": 6.14,
+      "rating_change": 0.9,
       "range": [
         1.4,
         10.9
@@ -194,7 +116,7 @@
         "special_teams": 0.36,
         "scoring": 3.07,
         "quarterback": 0.02,
-        "injuries": -0.0
+        "injuries": -0.01
       },
       "preseason_rating": 2.1,
       "offseason": {
@@ -228,20 +150,98 @@
       },
       "remaining_schedule": 0.08,
       "remaining_schedule_rank": 12,
-      "chance_best": 0.11,
-      "chance_top5": 0.516,
+      "chance_best": 0.136,
+      "chance_top5": 0.573,
       "odds": {
-        "projected_wins": 11.6,
-        "make_playoffs": 0.997,
-        "win_division": 0.994,
-        "top_seed": 0.037,
-        "win_conference": 0.211,
-        "win_super_bowl": 0.107
+        "projected_wins": 11.7,
+        "make_playoffs": 0.998,
+        "win_division": 0.996,
+        "top_seed": 0.036,
+        "win_conference": 0.21,
+        "win_super_bowl": 0.108
       },
-      "vegas_rating": 4.2,
-      "vegas_difference": 1.95,
-      "note_hash": "7cbc1270e60d1d92",
-      "note": "Jacksonville moves up to No. 3 after a 27-9 win over the Steelers. At 9-4 they have a 99 percent shot at the division, and the defense is the best unit at +1.6 points.",
+      "vegas_rating": 3.86,
+      "vegas_difference": 2.28,
+      "note_hash": "ef63bb0d5d27fbec",
+      "note": "Jacksonville jumps two spots to #2 after a 27-9 win over the Steelers. The defense, at +1.6 points, leads the way, and the model likes them by 3.7 at Houston.",
+      "note_source": "ai"
+    },
+    {
+      "rank": 3,
+      "previous_rank": 2,
+      "rank_change": -1,
+      "team": "SEA",
+      "abbr": "SEA",
+      "name": "Seattle Seahawks",
+      "nickname": "Seahawks",
+      "conference": "NFC",
+      "division": "NFC West",
+      "color": "#002244",
+      "color2": "#69be28",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+      "tier": "A",
+      "rating": 5.69,
+      "rating_change": 0.2,
+      "range": [
+        0.9,
+        10.4
+      ],
+      "healthy_rating": 7.02,
+      "starter": "Sam Darnold",
+      "breakdown": {
+        "offense": 0.62,
+        "defense": 2.16,
+        "special_teams": 0.99,
+        "scoring": 3.01,
+        "quarterback": 0.24,
+        "injuries": -1.33
+      },
+      "preseason_rating": 5.15,
+      "offseason": {
+        "qb_changed": false,
+        "veteran_qb": false,
+        "coach_changed": false
+      },
+      "wins": 8,
+      "losses": 5,
+      "ties": 0,
+      "point_diff": 99,
+      "strength_of_record": 0.732,
+      "strength_of_record_rank": 11,
+      "best_win": {
+        "opponent": "KC",
+        "opponent_abbr": "KC",
+        "opponent_name": "Chiefs",
+        "opponent_starter": "Patrick Mahomes",
+        "score": "20-3",
+        "week": 7,
+        "opponent_rating": 3.6
+      },
+      "worst_loss": {
+        "opponent": "WAS",
+        "opponent_abbr": "WAS",
+        "opponent_name": "Commanders",
+        "opponent_starter": "Jayden Daniels",
+        "score": "33-31",
+        "week": 3,
+        "opponent_rating": -1.8
+      },
+      "remaining_schedule": 2.01,
+      "remaining_schedule_rank": 6,
+      "chance_best": 0.111,
+      "chance_top5": 0.515,
+      "odds": {
+        "projected_wins": 10.5,
+        "make_playoffs": 0.618,
+        "win_division": 0.0,
+        "top_seed": 0.0,
+        "win_conference": 0.089,
+        "win_super_bowl": 0.055
+      },
+      "vegas_rating": 6.84,
+      "vegas_difference": -1.15,
+      "note_hash": "e0e405d75812db87",
+      "note": "Seattle beat the Giants 38-10 but slips one spot to #3, because players ruled out cost them 1.3 points this week. The defense is the strength at +2.2 points.",
       "note_source": "ai"
     },
     {
@@ -258,11 +258,11 @@
       "color2": "#C60C30",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
       "tier": "A",
-      "rating": 5.7,
-      "rating_change": 0.58,
+      "rating": 5.58,
+      "rating_change": 0.45,
       "range": [
-        0.9,
-        10.5
+        0.8,
+        10.3
       ],
       "healthy_rating": 5.7,
       "starter": "Josh Allen",
@@ -272,7 +272,7 @@
         "special_teams": 0.18,
         "scoring": 2.99,
         "quarterback": 0.01,
-        "injuries": -0.0
+        "injuries": -0.13
       },
       "preseason_rating": 1.77,
       "offseason": {
@@ -306,20 +306,20 @@
       },
       "remaining_schedule": -1.12,
       "remaining_schedule_rank": 18,
-      "chance_best": 0.092,
-      "chance_top5": 0.459,
+      "chance_best": 0.11,
+      "chance_top5": 0.502,
       "odds": {
         "projected_wins": 13.7,
         "make_playoffs": 1.0,
         "win_division": 0.999,
-        "top_seed": 0.678,
-        "win_conference": 0.317,
-        "win_super_bowl": 0.155
+        "top_seed": 0.684,
+        "win_conference": 0.323,
+        "win_super_bowl": 0.156
       },
-      "vegas_rating": 6.52,
-      "vegas_difference": -0.82,
-      "note_hash": "525434017855efd1",
-      "note": "Buffalo edged Green Bay 40-37 on the road and climbs to No. 4 at 11-2. The offense is the strength at +2.9 points, while the defense is the one unit below average at -0.4.",
+      "vegas_rating": 6.51,
+      "vegas_difference": -0.94,
+      "note_hash": "bf1d8894047c028a",
+      "note": "Buffalo outlasted Green Bay 40-37 on the road and moves up to #4 at 11-2. The offense is +2.9 points, the defense is -0.4, and the Bears visit next.",
       "note_source": "ai"
     },
     {
@@ -336,11 +336,11 @@
       "color2": "#FFD100",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
       "tier": "A",
-      "rating": 5.58,
-      "rating_change": 0.32,
+      "rating": 4.86,
+      "rating_change": -0.4,
       "range": [
-        0.8,
-        10.3
+        0.1,
+        9.6
       ],
       "healthy_rating": 5.58,
       "starter": "Matthew Stafford",
@@ -350,7 +350,7 @@
         "special_teams": -0.38,
         "scoring": 2.1,
         "quarterback": 0.03,
-        "injuries": -0.0
+        "injuries": -0.72
       },
       "preseason_rating": 5.61,
       "offseason": {
@@ -384,182 +384,26 @@
       },
       "remaining_schedule": 3.57,
       "remaining_schedule_rank": 2,
-      "chance_best": 0.09,
-      "chance_top5": 0.453,
+      "chance_best": 0.081,
+      "chance_top5": 0.435,
       "odds": {
         "projected_wins": 9.2,
-        "make_playoffs": 0.304,
+        "make_playoffs": 0.307,
         "win_division": 0.0,
         "top_seed": 0.0,
-        "win_conference": 0.039,
-        "win_super_bowl": 0.023
+        "win_conference": 0.038,
+        "win_super_bowl": 0.021
       },
-      "vegas_rating": 3.87,
-      "vegas_difference": 1.71,
-      "note_hash": "bff8f165cb518a8a",
-      "note": "The Rams fell two spots to No. 5 after a 27-12 loss to the 49ers. At 7-6 the playoff odds are 30 percent, even though the rating still reads +5.6.",
+      "vegas_rating": 3.8,
+      "vegas_difference": 1.06,
+      "note_hash": "5ded3d81ec4a61f0",
+      "note": "The Rams drop two spots to #5 after a 27-12 loss in San Francisco. At 7-6 with a 31 playoff percent, they now host Dallas as 7.4-point favorites.",
       "note_source": "ai"
     },
     {
       "rank": 6,
-      "previous_rank": 8,
-      "rank_change": 2,
-      "team": "DET",
-      "abbr": "DET",
-      "name": "Detroit Lions",
-      "nickname": "Lions",
-      "conference": "NFC",
-      "division": "NFC North",
-      "color": "#0076B6",
-      "color2": "#B0B7BC",
-      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
-      "tier": "A",
-      "rating": 5.17,
-      "rating_change": 0.62,
-      "range": [
-        0.4,
-        9.9
-      ],
-      "healthy_rating": 5.17,
-      "starter": "Jared Goff",
-      "breakdown": {
-        "offense": 3.02,
-        "defense": -0.34,
-        "special_teams": 0.57,
-        "scoring": 1.89,
-        "quarterback": 0.02,
-        "injuries": -0.0
-      },
-      "preseason_rating": 4.16,
-      "offseason": {
-        "qb_changed": false,
-        "veteran_qb": false,
-        "coach_changed": false
-      },
-      "wins": 10,
-      "losses": 3,
-      "ties": 0,
-      "point_diff": 79,
-      "strength_of_record": 0.327,
-      "strength_of_record_rank": 6,
-      "best_win": {
-        "opponent": "MIN",
-        "opponent_abbr": "MIN",
-        "opponent_name": "Vikings",
-        "opponent_starter": "Kyler Murray",
-        "score": "19-15",
-        "week": 8,
-        "opponent_rating": 2.3
-      },
-      "worst_loss": {
-        "opponent": "CAR",
-        "opponent_abbr": "CAR",
-        "opponent_name": "Panthers",
-        "opponent_starter": "Bryce Young",
-        "score": "32-26",
-        "week": 4,
-        "opponent_rating": -1.2
-      },
-      "remaining_schedule": 2.75,
-      "remaining_schedule_rank": 4,
-      "chance_best": 0.072,
-      "chance_top5": 0.409,
-      "odds": {
-        "projected_wins": 12.2,
-        "make_playoffs": 0.976,
-        "win_division": 0.246,
-        "top_seed": 0.013,
-        "win_conference": 0.13,
-        "win_super_bowl": 0.069
-      },
-      "vegas_rating": 1.54,
-      "vegas_difference": 3.64,
-      "note_hash": "64b0df9703f2f8b5",
-      "note": "Detroit is 10-3 with a 98 percent shot at the playoffs, and the model likes them 3.6 points more than the betting market does. The offense (+3.0 points) carries them into a week 15 trip to Minnesota that it sees as a toss-up.",
-      "note_source": "ai"
-    },
-    {
-      "rank": 7,
-      "previous_rank": 7,
-      "rank_change": 0,
-      "team": "CHI",
-      "abbr": "CHI",
-      "name": "Chicago Bears",
-      "nickname": "Bears",
-      "conference": "NFC",
-      "division": "NFC North",
-      "color": "#0B162A",
-      "color2": "#E64100",
-      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
-      "tier": "A",
-      "rating": 5.04,
-      "rating_change": 0.29,
-      "range": [
-        0.3,
-        9.8
-      ],
-      "healthy_rating": 5.04,
-      "starter": "Caleb Williams",
-      "breakdown": {
-        "offense": 1.07,
-        "defense": 0.64,
-        "special_teams": 0.7,
-        "scoring": 2.13,
-        "quarterback": 0.5,
-        "injuries": -0.0
-      },
-      "preseason_rating": 0.39,
-      "offseason": {
-        "qb_changed": false,
-        "veteran_qb": false,
-        "coach_changed": false
-      },
-      "wins": 11,
-      "losses": 2,
-      "ties": 0,
-      "point_diff": 93,
-      "strength_of_record": 0.106,
-      "strength_of_record_rank": 3,
-      "best_win": {
-        "opponent": "SEA",
-        "opponent_abbr": "SEA",
-        "opponent_name": "Seahawks",
-        "opponent_starter": "Sam Darnold",
-        "score": "34-17",
-        "week": 8,
-        "opponent_rating": 5.4
-      },
-      "worst_loss": {
-        "opponent": "MIN",
-        "opponent_abbr": "MIN",
-        "opponent_name": "Vikings",
-        "opponent_starter": "Carson Wentz",
-        "score": "9-3",
-        "week": 2,
-        "opponent_rating": 0.5
-      },
-      "remaining_schedule": 3.93,
-      "remaining_schedule_rank": 1,
-      "chance_best": 0.066,
-      "chance_top5": 0.402,
-      "odds": {
-        "projected_wins": 13.1,
-        "make_playoffs": 0.996,
-        "win_division": 0.453,
-        "top_seed": 0.047,
-        "win_conference": 0.148,
-        "win_super_bowl": 0.076
-      },
-      "vegas_rating": 5.4,
-      "vegas_difference": -0.36,
-      "note_hash": "d0f44657c5933c68",
-      "note": "Chicago has won 8 straight and is 11-2, yet sits at No. 7 as the model sees a +5.0 team. The latest was a 29-23 win at Miami, and next up is a trip to Buffalo.",
-      "note_source": "ai"
-    },
-    {
-      "rank": 8,
       "previous_rank": 6,
-      "rank_change": -2,
+      "rank_change": 0,
       "team": "KC",
       "abbr": "KC",
       "name": "Kansas City Chiefs",
@@ -618,20 +462,176 @@
       },
       "remaining_schedule": -1.39,
       "remaining_schedule_rank": 21,
-      "chance_best": 0.057,
-      "chance_top5": 0.361,
+      "chance_best": 0.071,
+      "chance_top5": 0.418,
       "odds": {
         "projected_wins": 11.7,
-        "make_playoffs": 0.979,
-        "win_division": 0.368,
+        "make_playoffs": 0.975,
+        "win_division": 0.369,
         "top_seed": 0.009,
         "win_conference": 0.133,
-        "win_super_bowl": 0.063
+        "win_super_bowl": 0.061
       },
-      "vegas_rating": 5.74,
-      "vegas_difference": -1.08,
-      "note_hash": "10261be6aed33017",
-      "note": "Kansas City drops two spots to No. 8 after a 30-20 loss in Cincinnati. The rating slipped 0.4 points, and the offense (+1.5 points) is still the best thing they have.",
+      "vegas_rating": 5.75,
+      "vegas_difference": -1.09,
+      "note_hash": "f36b7e92ac04a482",
+      "note": "Kansas City stays at #6 despite a 30-20 loss at Cincinnati. The offense is still their best unit at +1.5 points, and the Patriots are next at home.",
+      "note_source": "ai"
+    },
+    {
+      "rank": 7,
+      "previous_rank": 8,
+      "rank_change": 1,
+      "team": "DET",
+      "abbr": "DET",
+      "name": "Detroit Lions",
+      "nickname": "Lions",
+      "conference": "NFC",
+      "division": "NFC North",
+      "color": "#0076B6",
+      "color2": "#B0B7BC",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
+      "tier": "B",
+      "rating": 3.8,
+      "rating_change": -0.74,
+      "range": [
+        -1.0,
+        8.6
+      ],
+      "healthy_rating": 5.17,
+      "starter": "Jared Goff",
+      "breakdown": {
+        "offense": 3.02,
+        "defense": -0.34,
+        "special_teams": 0.57,
+        "scoring": 1.89,
+        "quarterback": 0.02,
+        "injuries": -1.37
+      },
+      "preseason_rating": 4.16,
+      "offseason": {
+        "qb_changed": false,
+        "veteran_qb": false,
+        "coach_changed": false
+      },
+      "wins": 10,
+      "losses": 3,
+      "ties": 0,
+      "point_diff": 79,
+      "strength_of_record": 0.327,
+      "strength_of_record_rank": 6,
+      "best_win": {
+        "opponent": "MIN",
+        "opponent_abbr": "MIN",
+        "opponent_name": "Vikings",
+        "opponent_starter": "Kyler Murray",
+        "score": "19-15",
+        "week": 8,
+        "opponent_rating": 2.3
+      },
+      "worst_loss": {
+        "opponent": "CAR",
+        "opponent_abbr": "CAR",
+        "opponent_name": "Panthers",
+        "opponent_starter": "Bryce Young",
+        "score": "32-26",
+        "week": 4,
+        "opponent_rating": -1.2
+      },
+      "remaining_schedule": 2.75,
+      "remaining_schedule_rank": 4,
+      "chance_best": 0.047,
+      "chance_top5": 0.325,
+      "odds": {
+        "projected_wins": 12.2,
+        "make_playoffs": 0.975,
+        "win_division": 0.247,
+        "top_seed": 0.016,
+        "win_conference": 0.132,
+        "win_super_bowl": 0.067
+      },
+      "vegas_rating": 1.53,
+      "vegas_difference": 2.28,
+      "note_hash": "87e8ffb7251b733d",
+      "note": "Detroit is 10-3 and up a spot to #7, though injuries cost them 1.4 points this week. The model has them as underdogs by 1.4 at Minnesota.",
+      "note_source": "ai"
+    },
+    {
+      "rank": 8,
+      "previous_rank": 7,
+      "rank_change": -1,
+      "team": "CHI",
+      "abbr": "CHI",
+      "name": "Chicago Bears",
+      "nickname": "Bears",
+      "conference": "NFC",
+      "division": "NFC North",
+      "color": "#0B162A",
+      "color2": "#E64100",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
+      "tier": "B",
+      "rating": 3.64,
+      "rating_change": -1.11,
+      "range": [
+        -1.1,
+        8.4
+      ],
+      "healthy_rating": 5.04,
+      "starter": "Caleb Williams",
+      "breakdown": {
+        "offense": 1.07,
+        "defense": 0.64,
+        "special_teams": 0.7,
+        "scoring": 2.13,
+        "quarterback": 0.5,
+        "injuries": -1.41
+      },
+      "preseason_rating": 0.39,
+      "offseason": {
+        "qb_changed": false,
+        "veteran_qb": false,
+        "coach_changed": false
+      },
+      "wins": 11,
+      "losses": 2,
+      "ties": 0,
+      "point_diff": 93,
+      "strength_of_record": 0.106,
+      "strength_of_record_rank": 3,
+      "best_win": {
+        "opponent": "SEA",
+        "opponent_abbr": "SEA",
+        "opponent_name": "Seahawks",
+        "opponent_starter": "Sam Darnold",
+        "score": "34-17",
+        "week": 8,
+        "opponent_rating": 5.4
+      },
+      "worst_loss": {
+        "opponent": "MIN",
+        "opponent_abbr": "MIN",
+        "opponent_name": "Vikings",
+        "opponent_starter": "Carson Wentz",
+        "score": "9-3",
+        "week": 2,
+        "opponent_rating": 0.5
+      },
+      "remaining_schedule": 3.93,
+      "remaining_schedule_rank": 1,
+      "chance_best": 0.041,
+      "chance_top5": 0.312,
+      "odds": {
+        "projected_wins": 13.1,
+        "make_playoffs": 0.996,
+        "win_division": 0.436,
+        "top_seed": 0.087,
+        "win_conference": 0.142,
+        "win_super_bowl": 0.073
+      },
+      "vegas_rating": 5.37,
+      "vegas_difference": -1.73,
+      "note_hash": "90fcf4e970f37e57",
+      "note": "The Bears have won 8 straight, yet they fall to #8 because injuries took 1.0 points off their rating. They beat Miami 29-23 and now travel to Buffalo.",
       "note_source": "ai"
     },
     {
@@ -695,21 +695,21 @@
         "opponent_rating": 5.2
       },
       "remaining_schedule": 0.56,
-      "remaining_schedule_rank": 11,
-      "chance_best": 0.025,
-      "chance_top5": 0.211,
+      "remaining_schedule_rank": 10,
+      "chance_best": 0.032,
+      "chance_top5": 0.255,
       "odds": {
         "projected_wins": 12.3,
-        "make_playoffs": 0.991,
-        "win_division": 0.301,
-        "top_seed": 0.006,
-        "win_conference": 0.089,
-        "win_super_bowl": 0.042
+        "make_playoffs": 0.994,
+        "win_division": 0.317,
+        "top_seed": 0.018,
+        "win_conference": 0.099,
+        "win_super_bowl": 0.049
       },
-      "vegas_rating": 3.18,
-      "vegas_difference": -0.04,
-      "note_hash": "fe823ec493dbc0a9",
-      "note": "Minnesota won 10-9 at New England for its third straight and rises two spots to No. 9. The defense is +1.9 points, but the offense is -1.6, and that is a thin way to be 10-3.",
+      "vegas_rating": 3.16,
+      "vegas_difference": -0.01,
+      "note_hash": "597cccb81eca6edb",
+      "note": "Minnesota climbs two spots to #9 on a 10-9 win at New England, its 3rd straight. The defense is +1.9 points, the offense -1.6, and the Lions come to town.",
       "note_source": "ai"
     },
     {
@@ -774,20 +774,20 @@
       },
       "remaining_schedule": -2.79,
       "remaining_schedule_rank": 28,
-      "chance_best": 0.022,
-      "chance_top5": 0.209,
+      "chance_best": 0.029,
+      "chance_top5": 0.254,
       "odds": {
-        "projected_wins": 11.6,
-        "make_playoffs": 0.98,
-        "win_division": 0.733,
-        "top_seed": 0.025,
-        "win_conference": 0.113,
+        "projected_wins": 11.7,
+        "make_playoffs": 0.983,
+        "win_division": 0.74,
+        "top_seed": 0.026,
+        "win_conference": 0.116,
         "win_super_bowl": 0.051
       },
-      "vegas_rating": 3.63,
-      "vegas_difference": -0.59,
-      "note_hash": "acb19b28ba1c5370",
-      "note": "Cincinnati beat Kansas City 30-20 but slides a spot to No. 10 anyway, since the teams above them also won. The offense is +2.0 points, and the defense is -0.6.",
+      "vegas_rating": 3.65,
+      "vegas_difference": -0.61,
+      "note_hash": "89b114ed03373c3a",
+      "note": "Cincinnati beat Kansas City 30-20 at home and still slipped a spot to #10. The offense is +2.0 points, and Carolina is next, with the Bengals favored by 2.4.",
       "note_source": "ai"
     },
     {
@@ -804,11 +804,11 @@
       "color2": "#FB4F14",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
       "tier": "B",
-      "rating": 2.38,
-      "rating_change": -0.25,
+      "rating": 1.96,
+      "rating_change": -0.67,
       "range": [
-        -2.4,
-        7.1
+        -2.8,
+        6.7
       ],
       "healthy_rating": 2.38,
       "starter": "Bo Nix",
@@ -818,7 +818,7 @@
         "special_teams": 0.17,
         "scoring": 1.36,
         "quarterback": 0.01,
-        "injuries": -0.0
+        "injuries": -0.42
       },
       "preseason_rating": 1.8,
       "offseason": {
@@ -852,20 +852,20 @@
       },
       "remaining_schedule": -0.99,
       "remaining_schedule_rank": 17,
-      "chance_best": 0.016,
-      "chance_top5": 0.16,
+      "chance_best": 0.015,
+      "chance_top5": 0.169,
       "odds": {
         "projected_wins": 12.4,
-        "make_playoffs": 0.992,
+        "make_playoffs": 0.993,
         "win_division": 0.631,
-        "top_seed": 0.25,
-        "win_conference": 0.143,
-        "win_super_bowl": 0.057
+        "top_seed": 0.245,
+        "win_conference": 0.136,
+        "win_super_bowl": 0.056
       },
-      "vegas_rating": 4.25,
-      "vegas_difference": -1.87,
-      "note_hash": "b1ef169f463e6185",
-      "note": "Denver is 10-3 after a 24-22 win over the Jets, but the point differential is only 37 and the rating fell 0.2 points. They slip to No. 11.",
+      "vegas_rating": 4.3,
+      "vegas_difference": -2.34,
+      "note_hash": "9d48af459d9e0fbe",
+      "note": "Denver is 10-3 but only #11, with a point differential of 37. The model rates them 2.3 points lower than the betting market, and they edged the Jets 24-22.",
       "note_source": "ai"
     },
     {
@@ -881,12 +881,12 @@
       "color": "#203731",
       "color2": "#FFB612",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
-      "tier": "B",
-      "rating": 1.69,
-      "rating_change": 0.13,
+      "tier": "C",
+      "rating": 0.84,
+      "rating_change": -0.72,
       "range": [
-        -3.1,
-        6.4
+        -3.9,
+        5.6
       ],
       "healthy_rating": 1.69,
       "starter": "Jordan Love",
@@ -896,7 +896,7 @@
         "special_teams": -0.29,
         "scoring": 0.73,
         "quarterback": 0.01,
-        "injuries": -0.0
+        "injuries": -0.85
       },
       "preseason_rating": 2.71,
       "offseason": {
@@ -930,20 +930,20 @@
       },
       "remaining_schedule": -0.21,
       "remaining_schedule_rank": 14,
-      "chance_best": 0.012,
-      "chance_top5": 0.118,
+      "chance_best": 0.009,
+      "chance_top5": 0.105,
       "odds": {
         "projected_wins": 9.2,
-        "make_playoffs": 0.109,
+        "make_playoffs": 0.1,
         "win_division": 0.0,
         "top_seed": 0.0,
-        "win_conference": 0.009,
+        "win_conference": 0.008,
         "win_super_bowl": 0.004
       },
-      "vegas_rating": 2.25,
-      "vegas_difference": -0.56,
-      "note_hash": "ac6170f38bc988c5",
-      "note": "Green Bay lost a 40-37 shootout to Buffalo and stays at No. 12. At 7-6 with a point differential of 2, the playoff odds are down to 11 percent.",
+      "vegas_rating": 2.23,
+      "vegas_difference": -1.39,
+      "note_hash": "1c3bd694d1fe02da",
+      "note": "Green Bay lost 40-37 at home to Buffalo and is 7-6 with a 10 percent playoff chance. Injuries cost them 0.8 points, and Miami is next, with the Packers favored by 11.6.",
       "note_source": "ai"
     },
     {
@@ -959,12 +959,12 @@
       "color": "#03202F",
       "color2": "#A71930",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
-      "tier": "B",
-      "rating": 1.33,
-      "rating_change": 1.6,
+      "tier": "C",
+      "rating": 0.45,
+      "rating_change": 0.72,
       "range": [
-        -3.4,
-        6.1
+        -4.3,
+        5.2
       ],
       "healthy_rating": 1.33,
       "starter": "C.J. Stroud",
@@ -974,7 +974,7 @@
         "special_teams": -0.09,
         "scoring": 0.93,
         "quarterback": 0.02,
-        "injuries": -0.0
+        "injuries": -0.88
       },
       "preseason_rating": 1.84,
       "offseason": {
@@ -1008,20 +1008,20 @@
       },
       "remaining_schedule": -1.46,
       "remaining_schedule_rank": 22,
-      "chance_best": 0.008,
-      "chance_top5": 0.102,
+      "chance_best": 0.007,
+      "chance_top5": 0.087,
       "odds": {
-        "projected_wins": 7.3,
-        "make_playoffs": 0.01,
-        "win_division": 0.006,
+        "projected_wins": 7.2,
+        "make_playoffs": 0.009,
+        "win_division": 0.004,
         "top_seed": 0.0,
-        "win_conference": 0.002,
+        "win_conference": 0.001,
         "win_super_bowl": 0.001
       },
-      "vegas_rating": 4.53,
-      "vegas_difference": -3.19,
-      "note_hash": "a9ec561129672dc8",
-      "note": "Houston sits at 5-8 with a 1 percent playoff chance, yet the model still ranks them 13th. The defense (+0.5 points) is the best unit, and the 22-19 loss at Washington didn't sink them. The market is 3.2 points higher on them.",
+      "vegas_rating": 4.89,
+      "vegas_difference": -4.44,
+      "note_hash": "721bf37504e040f2",
+      "note": "Houston is 5-8 and climbs to #13 after a 22-19 loss to Washington. The model rates them 4.4 points lower than the market, and Jacksonville comes next.",
       "note_source": "ai"
     },
     {
@@ -1038,11 +1038,11 @@
       "color2": "#322F2B",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png",
       "tier": "C",
-      "rating": 0.8,
-      "rating_change": 0.22,
+      "rating": 0.2,
+      "rating_change": -0.38,
       "range": [
-        -4.0,
-        5.6
+        -4.6,
+        4.9
       ],
       "healthy_rating": 0.8,
       "starter": "Baker Mayfield",
@@ -1052,7 +1052,7 @@
         "special_teams": -0.13,
         "scoring": 0.15,
         "quarterback": 0.56,
-        "injuries": -0.0
+        "injuries": -0.6
       },
       "preseason_rating": 1.07,
       "offseason": {
@@ -1087,181 +1087,25 @@
       "remaining_schedule": -2.2,
       "remaining_schedule_rank": 26,
       "chance_best": 0.005,
-      "chance_top5": 0.08,
+      "chance_top5": 0.078,
       "odds": {
         "projected_wins": 7.4,
-        "make_playoffs": 0.146,
-        "win_division": 0.144,
+        "make_playoffs": 0.15,
+        "win_division": 0.148,
         "top_seed": 0.0,
-        "win_conference": 0.01,
+        "win_conference": 0.013,
         "win_super_bowl": 0.005
       },
-      "vegas_rating": -0.37,
-      "vegas_difference": 1.17,
-      "note_hash": "9edbbfdef68d1e63",
-      "note": "Tampa Bay won 33-32 at Baltimore but still drops a spot to No. 14. At 5-8, they have a 14 percent shot at the division, and the defense (+1.0 points) is the reason.",
+      "vegas_rating": -0.32,
+      "vegas_difference": 0.51,
+      "note_hash": "12668fc328594d58",
+      "note": "Tampa Bay won 33-32 at Baltimore but still slid a spot to #14. The defense is +1.0 points, the offense -0.8, and New Orleans visits next.",
       "note_source": "ai"
     },
     {
       "rank": 15,
-      "previous_rank": 16,
-      "rank_change": 1,
-      "team": "CAR",
-      "abbr": "CAR",
-      "name": "Carolina Panthers",
-      "nickname": "Panthers",
-      "conference": "NFC",
-      "division": "NFC South",
-      "color": "#0085CA",
-      "color2": "#000000",
-      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png",
-      "tier": "C",
-      "rating": -0.14,
-      "rating_change": 1.0,
-      "range": [
-        -4.9,
-        4.6
-      ],
-      "healthy_rating": -0.14,
-      "starter": "Bryce Young",
-      "breakdown": {
-        "offense": 1.13,
-        "defense": -0.82,
-        "special_teams": -0.09,
-        "scoring": -0.38,
-        "quarterback": 0.01,
-        "injuries": -0.0
-      },
-      "preseason_rating": -2.05,
-      "offseason": {
-        "qb_changed": false,
-        "veteran_qb": false,
-        "coach_changed": false
-      },
-      "wins": 7,
-      "losses": 6,
-      "ties": 0,
-      "point_diff": 7,
-      "strength_of_record": 0.886,
-      "strength_of_record_rank": 17,
-      "best_win": {
-        "opponent": "DET",
-        "opponent_abbr": "DET",
-        "opponent_name": "Lions",
-        "opponent_starter": "Jared Goff",
-        "score": "32-26",
-        "week": 4,
-        "opponent_rating": 4.8
-      },
-      "worst_loss": {
-        "opponent": "CLE",
-        "opponent_abbr": "CLE",
-        "opponent_name": "Browns",
-        "opponent_starter": "Deshaun Watson",
-        "score": "21-18",
-        "week": 3,
-        "opponent_rating": -3.2
-      },
-      "remaining_schedule": -0.19,
-      "remaining_schedule_rank": 13,
-      "chance_best": 0.003,
-      "chance_top5": 0.05,
-      "odds": {
-        "projected_wins": 9.0,
-        "make_playoffs": 0.854,
-        "win_division": 0.853,
-        "top_seed": 0.0,
-        "win_conference": 0.046,
-        "win_super_bowl": 0.02
-      },
-      "vegas_rating": -1.13,
-      "vegas_difference": 0.99,
-      "note_hash": "661764d719d9ef71",
-      "note": "Carolina hung 52 on the Saints in a 52-35 win and goes up a spot to No. 15. At 7-6 they have an 85 percent chance to win the division.",
-      "note_source": "ai"
-    },
-    {
-      "rank": 16,
-      "previous_rank": 17,
-      "rank_change": 1,
-      "team": "WAS",
-      "abbr": "WAS",
-      "name": "Washington Commanders",
-      "nickname": "Commanders",
-      "conference": "NFC",
-      "division": "NFC East",
-      "color": "#5A1414",
-      "color2": "#FFB612",
-      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
-      "tier": "C",
-      "rating": -0.37,
-      "rating_change": 1.34,
-      "range": [
-        -5.1,
-        4.4
-      ],
-      "healthy_rating": -0.37,
-      "starter": "Jayden Daniels",
-      "breakdown": {
-        "offense": 0.14,
-        "defense": -0.41,
-        "special_teams": 0.29,
-        "scoring": -0.68,
-        "quarterback": 0.3,
-        "injuries": -0.0
-      },
-      "preseason_rating": 0.34,
-      "offseason": {
-        "qb_changed": false,
-        "veteran_qb": false,
-        "coach_changed": false
-      },
-      "wins": 6,
-      "losses": 6,
-      "ties": 1,
-      "point_diff": -19,
-      "strength_of_record": 0.895,
-      "strength_of_record_rank": 18,
-      "best_win": {
-        "opponent": "SEA",
-        "opponent_abbr": "SEA",
-        "opponent_name": "Seahawks",
-        "opponent_starter": "Drew Lock",
-        "score": "33-31",
-        "week": 3,
-        "opponent_rating": 4.5
-      },
-      "worst_loss": {
-        "opponent": "TEN",
-        "opponent_abbr": "TEN",
-        "opponent_name": "Titans",
-        "opponent_starter": "Cam Ward",
-        "score": "27-20",
-        "week": 13,
-        "opponent_rating": -8.6
-      },
-      "remaining_schedule": 1.12,
-      "remaining_schedule_rank": 9,
-      "chance_best": 0.002,
-      "chance_top5": 0.044,
-      "odds": {
-        "projected_wins": 8.4,
-        "make_playoffs": 0.339,
-        "win_division": 0.337,
-        "top_seed": 0.0,
-        "win_conference": 0.021,
-        "win_super_bowl": 0.008
-      },
-      "vegas_rating": -0.62,
-      "vegas_difference": 0.25,
-      "note_hash": "d2ca29cb7fd63d29",
-      "note": "Washington beat Houston 22-19 and the rating rose 1.3 points, with injuries adding 1.1. At 6-6-1 they are up a spot to No. 16 and have a 34 percent division chance.",
-      "note_source": "ai"
-    },
-    {
-      "rank": 17,
       "previous_rank": 15,
-      "rank_change": -2,
+      "rank_change": 0,
       "team": "DAL",
       "abbr": "DAL",
       "name": "Dallas Cowboys",
@@ -1320,20 +1164,176 @@
       },
       "remaining_schedule": 2.11,
       "remaining_schedule_rank": 5,
-      "chance_best": 0.002,
-      "chance_top5": 0.041,
+      "chance_best": 0.003,
+      "chance_top5": 0.053,
       "odds": {
         "projected_wins": 6.7,
         "make_playoffs": 0.032,
         "win_division": 0.032,
         "top_seed": 0.0,
-        "win_conference": 0.003,
+        "win_conference": 0.002,
         "win_super_bowl": 0.001
       },
-      "vegas_rating": 1.78,
-      "vegas_difference": -2.33,
-      "note_hash": "e4a8e6134b0b4bcf",
-      "note": "Dallas had a bye and still fell two spots to No. 17. The offense is +2.2 points and the defense is -2.4, and the model rates them 2.3 points lower than the market.",
+      "vegas_rating": 1.73,
+      "vegas_difference": -2.27,
+      "note_hash": "e387d29a432ff946",
+      "note": "Dallas had its bye and holds at #15 with a 5-8 record. The offense is +2.2 points, but the defense at -2.4 points is dragging them down.",
+      "note_source": "ai"
+    },
+    {
+      "rank": 16,
+      "previous_rank": 17,
+      "rank_change": 1,
+      "team": "WAS",
+      "abbr": "WAS",
+      "name": "Washington Commanders",
+      "nickname": "Commanders",
+      "conference": "NFC",
+      "division": "NFC East",
+      "color": "#5A1414",
+      "color2": "#FFB612",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+      "tier": "C",
+      "rating": -0.9,
+      "rating_change": 0.81,
+      "range": [
+        -5.7,
+        3.9
+      ],
+      "healthy_rating": -0.37,
+      "starter": "Jayden Daniels",
+      "breakdown": {
+        "offense": 0.14,
+        "defense": -0.41,
+        "special_teams": 0.29,
+        "scoring": -0.68,
+        "quarterback": 0.3,
+        "injuries": -0.53
+      },
+      "preseason_rating": 0.34,
+      "offseason": {
+        "qb_changed": false,
+        "veteran_qb": false,
+        "coach_changed": false
+      },
+      "wins": 6,
+      "losses": 6,
+      "ties": 1,
+      "point_diff": -19,
+      "strength_of_record": 0.895,
+      "strength_of_record_rank": 18,
+      "best_win": {
+        "opponent": "SEA",
+        "opponent_abbr": "SEA",
+        "opponent_name": "Seahawks",
+        "opponent_starter": "Drew Lock",
+        "score": "33-31",
+        "week": 3,
+        "opponent_rating": 4.5
+      },
+      "worst_loss": {
+        "opponent": "TEN",
+        "opponent_abbr": "TEN",
+        "opponent_name": "Titans",
+        "opponent_starter": "Cam Ward",
+        "score": "27-20",
+        "week": 13,
+        "opponent_rating": -8.6
+      },
+      "remaining_schedule": 1.12,
+      "remaining_schedule_rank": 8,
+      "chance_best": 0.002,
+      "chance_top5": 0.045,
+      "odds": {
+        "projected_wins": 8.3,
+        "make_playoffs": 0.342,
+        "win_division": 0.339,
+        "top_seed": 0.0,
+        "win_conference": 0.02,
+        "win_super_bowl": 0.01
+      },
+      "vegas_rating": -0.57,
+      "vegas_difference": -0.33,
+      "note_hash": "2fe6447a8352131a",
+      "note": "Washington beat Houston 22-19 and gains a spot to #16, with a 34 percent chance to win the division. Atlanta visits next, with the Commanders favored by 5.5.",
+      "note_source": "ai"
+    },
+    {
+      "rank": 17,
+      "previous_rank": 16,
+      "rank_change": -1,
+      "team": "CAR",
+      "abbr": "CAR",
+      "name": "Carolina Panthers",
+      "nickname": "Panthers",
+      "conference": "NFC",
+      "division": "NFC South",
+      "color": "#0085CA",
+      "color2": "#000000",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png",
+      "tier": "D",
+      "rating": -1.36,
+      "rating_change": -0.21,
+      "range": [
+        -6.1,
+        3.4
+      ],
+      "healthy_rating": -0.14,
+      "starter": "Bryce Young",
+      "breakdown": {
+        "offense": 1.13,
+        "defense": -0.82,
+        "special_teams": -0.09,
+        "scoring": -0.38,
+        "quarterback": 0.01,
+        "injuries": -1.22
+      },
+      "preseason_rating": -2.05,
+      "offseason": {
+        "qb_changed": false,
+        "veteran_qb": false,
+        "coach_changed": false
+      },
+      "wins": 7,
+      "losses": 6,
+      "ties": 0,
+      "point_diff": 7,
+      "strength_of_record": 0.886,
+      "strength_of_record_rank": 17,
+      "best_win": {
+        "opponent": "DET",
+        "opponent_abbr": "DET",
+        "opponent_name": "Lions",
+        "opponent_starter": "Jared Goff",
+        "score": "32-26",
+        "week": 4,
+        "opponent_rating": 4.8
+      },
+      "worst_loss": {
+        "opponent": "CLE",
+        "opponent_abbr": "CLE",
+        "opponent_name": "Browns",
+        "opponent_starter": "Deshaun Watson",
+        "score": "21-18",
+        "week": 3,
+        "opponent_rating": -3.2
+      },
+      "remaining_schedule": -0.19,
+      "remaining_schedule_rank": 13,
+      "chance_best": 0.002,
+      "chance_top5": 0.034,
+      "odds": {
+        "projected_wins": 9.0,
+        "make_playoffs": 0.85,
+        "win_division": 0.849,
+        "top_seed": 0.0,
+        "win_conference": 0.043,
+        "win_super_bowl": 0.018
+      },
+      "vegas_rating": -1.12,
+      "vegas_difference": -0.24,
+      "note_hash": "e34ddb7d46dfb31d",
+      "note": "Carolina hung 52 on New Orleans and still dropped a spot to #17, with injuries costing 0.8 points. They are 7-6 with an 85 percent division chance.",
       "note_source": "ai"
     },
     {
@@ -1399,19 +1399,19 @@
       "remaining_schedule": -1.21,
       "remaining_schedule_rank": 20,
       "chance_best": 0.001,
-      "chance_top5": 0.014,
+      "chance_top5": 0.02,
       "odds": {
         "projected_wins": 9.2,
-        "make_playoffs": 0.642,
+        "make_playoffs": 0.626,
         "win_division": 0.001,
         "top_seed": 0.0,
-        "win_conference": 0.047,
+        "win_conference": 0.045,
         "win_super_bowl": 0.02
       },
-      "vegas_rating": -1.98,
-      "vegas_difference": -0.35,
-      "note_hash": "950481abf99882d8",
-      "note": "New England lost 10-9 to Minnesota at home but moves up a spot to No. 18. Tommy DeVito at quarterback puts them 3.8 points below their usual situation.",
+      "vegas_rating": -1.95,
+      "vegas_difference": -0.38,
+      "note_hash": "be93e79f393b9ca8",
+      "note": "New England lost 10-9 to Minnesota at home and moves up a spot to #18. Tommy DeVito starting puts them 3.8 points below their usual quarterback situation.",
       "note_source": "ai"
     },
     {
@@ -1428,11 +1428,11 @@
       "color2": "#FFB612",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
       "tier": "D",
-      "rating": -2.47,
-      "rating_change": -0.59,
+      "rating": -2.64,
+      "rating_change": -0.75,
       "range": [
-        -7.2,
-        2.3
+        -7.4,
+        2.1
       ],
       "healthy_rating": -2.47,
       "starter": "Mason Rudolph",
@@ -1442,7 +1442,7 @@
         "special_teams": 0.03,
         "scoring": 0.31,
         "quarterback": -1.96,
-        "injuries": -0.0
+        "injuries": -0.17
       },
       "preseason_rating": -1.38,
       "offseason": {
@@ -1477,181 +1477,25 @@
       "remaining_schedule": -3.09,
       "remaining_schedule_rank": 31,
       "chance_best": 0.0,
-      "chance_top5": 0.012,
+      "chance_top5": 0.015,
       "odds": {
         "projected_wins": 10.1,
-        "make_playoffs": 0.73,
-        "win_division": 0.121,
+        "make_playoffs": 0.747,
+        "win_division": 0.126,
         "top_seed": 0.0,
-        "win_conference": 0.022,
+        "win_conference": 0.021,
         "win_super_bowl": 0.007
       },
       "vegas_rating": 0.11,
-      "vegas_difference": -2.59,
-      "note_hash": "1688c26b3269988b",
-      "note": "Pittsburgh lost 27-9 at Jacksonville and slips to No. 19, with the rating down 0.6 points. Mason Rudolph costs them 2.0 points, and the offense is -1.2.",
+      "vegas_difference": -2.75,
+      "note_hash": "ebc757b0854e2573",
+      "note": "Pittsburgh fell 27-9 at Jacksonville and slid to #19. The offense at -1.2 points is the weak spot, and the starter costs them 2.0 points.",
       "note_source": "ai"
     },
     {
       "rank": 20,
-      "previous_rank": 22,
-      "rank_change": 2,
-      "team": "BAL",
-      "abbr": "BAL",
-      "name": "Baltimore Ravens",
-      "nickname": "Ravens",
-      "conference": "AFC",
-      "division": "AFC North",
-      "color": "#241773",
-      "color2": "#9E7C0C",
-      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
-      "tier": "D",
-      "rating": -2.8,
-      "rating_change": 1.43,
-      "range": [
-        -7.6,
-        2.0
-      ],
-      "healthy_rating": -2.8,
-      "starter": "Jacoby Brissett",
-      "breakdown": {
-        "offense": 0.53,
-        "defense": -0.57,
-        "special_teams": -0.26,
-        "scoring": -1.29,
-        "quarterback": -1.21,
-        "injuries": -0.0
-      },
-      "preseason_rating": 1.2,
-      "offseason": {
-        "qb_changed": false,
-        "veteran_qb": false,
-        "coach_changed": true
-      },
-      "wins": 4,
-      "losses": 9,
-      "ties": 0,
-      "point_diff": -56,
-      "strength_of_record": 0.998,
-      "strength_of_record_rank": 24,
-      "best_win": {
-        "opponent": "DAL",
-        "opponent_abbr": "DAL",
-        "opponent_name": "Cowboys",
-        "opponent_starter": "Dak Prescott",
-        "score": "34-31",
-        "week": 3,
-        "opponent_rating": -1.4
-      },
-      "worst_loss": {
-        "opponent": "NO",
-        "opponent_abbr": "NO",
-        "opponent_name": "Saints",
-        "opponent_starter": "Tyler Shough",
-        "score": "24-17",
-        "week": 2,
-        "opponent_rating": -5.0
-      },
-      "remaining_schedule": -1.5,
-      "remaining_schedule_rank": 23,
-      "chance_best": 0.0,
-      "chance_top5": 0.008,
-      "odds": {
-        "projected_wins": 5.9,
-        "make_playoffs": 0.003,
-        "win_division": 0.0,
-        "top_seed": 0.0,
-        "win_conference": 0.0,
-        "win_super_bowl": 0.0
-      },
-      "vegas_rating": -0.57,
-      "vegas_difference": -2.22,
-      "note_hash": "78c7dae6e83df0a7",
-      "note": "Baltimore has lost 8 straight, the latest a 33-32 heartbreaker to Tampa Bay, but still climbed two spots to 20th. This week's starter puts them 1.2 points below their usual quarterback situation, and the defense (-0.6 points) is the weak spot.",
-      "note_source": "ai"
-    },
-    {
-      "rank": 21,
-      "previous_rank": 20,
-      "rank_change": -1,
-      "team": "NYG",
-      "abbr": "NYG",
-      "name": "New York Giants",
-      "nickname": "Giants",
-      "conference": "NFC",
-      "division": "NFC East",
-      "color": "#0B2265",
-      "color2": "#A71930",
-      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
-      "tier": "D",
-      "rating": -2.92,
-      "rating_change": -0.51,
-      "range": [
-        -7.7,
-        1.8
-      ],
-      "healthy_rating": -2.92,
-      "starter": "J.J. McCarthy",
-      "breakdown": {
-        "offense": -0.59,
-        "defense": -0.63,
-        "special_teams": 0.04,
-        "scoring": -1.1,
-        "quarterback": -0.63,
-        "injuries": -0.0
-      },
-      "preseason_rating": -3.17,
-      "offseason": {
-        "qb_changed": false,
-        "veteran_qb": false,
-        "coach_changed": true
-      },
-      "wins": 7,
-      "losses": 5,
-      "ties": 1,
-      "point_diff": -22,
-      "strength_of_record": 0.706,
-      "strength_of_record_rank": 10,
-      "best_win": {
-        "opponent": "JAX",
-        "opponent_abbr": "JAX",
-        "opponent_name": "Jaguars",
-        "opponent_starter": "Trevor Lawrence",
-        "score": "23-18",
-        "week": 11,
-        "opponent_rating": 5.5
-      },
-      "worst_loss": {
-        "opponent": "NO",
-        "opponent_abbr": "NO",
-        "opponent_name": "Saints",
-        "opponent_starter": "Tyler Shough",
-        "score": "34-27",
-        "week": 6,
-        "opponent_rating": -5.6
-      },
-      "remaining_schedule": -1.63,
-      "remaining_schedule_rank": 24,
-      "chance_best": 0.0,
-      "chance_top5": 0.009,
-      "odds": {
-        "projected_wins": 9.4,
-        "make_playoffs": 0.637,
-        "win_division": 0.63,
-        "top_seed": 0.0,
-        "win_conference": 0.02,
-        "win_super_bowl": 0.007
-      },
-      "vegas_rating": -1.32,
-      "vegas_difference": -1.59,
-      "note_hash": "25458594c8153b47",
-      "note": "New York lost 38-10 at Seattle and drops a spot to No. 21. At 7-5-1 they still have a 63 percent chance of winning the division, though the point differential is -22.",
-      "note_source": "ai"
-    },
-    {
-      "rank": 22,
       "previous_rank": 21,
-      "rank_change": -1,
+      "rank_change": 1,
       "team": "NYJ",
       "abbr": "NYJ",
       "name": "New York Jets",
@@ -1709,183 +1553,105 @@
         "opponent_rating": -6.4
       },
       "remaining_schedule": 0.66,
-      "remaining_schedule_rank": 10,
-      "chance_best": 0.0,
-      "chance_top5": 0.005,
+      "remaining_schedule_rank": 9,
+      "chance_best": 0.001,
+      "chance_top5": 0.008,
       "odds": {
-        "projected_wins": 5.6,
-        "make_playoffs": 0.001,
+        "projected_wins": 5.5,
+        "make_playoffs": 0.002,
         "win_division": 0.0,
         "top_seed": 0.0,
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -1.97,
-      "vegas_difference": -1.6,
-      "note_hash": "da2d4c1ea2f979b5",
-      "note": "The Jets lost 24-22 to Denver and fall a spot to No. 22 at 4-9. The offense is the weak point at -1.2 points, while special teams are the best unit at +0.6.",
+      "vegas_rating": -1.93,
+      "vegas_difference": -1.64,
+      "note_hash": "c3b4731b0ecab155",
+      "note": "The Jets lost 24-22 to Denver but still gain a spot to #20 at 4-9. Special teams, at +0.6 points, is the best unit, and the offense is -1.2.",
       "note_source": "ai"
     },
     {
-      "rank": 23,
-      "previous_rank": 24,
-      "rank_change": 1,
-      "team": "CLE",
-      "abbr": "CLE",
-      "name": "Cleveland Browns",
-      "nickname": "Browns",
-      "conference": "AFC",
-      "division": "AFC North",
-      "color": "#FF3C00",
-      "color2": "#311D00",
-      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+      "rank": 21,
+      "previous_rank": 20,
+      "rank_change": -1,
+      "team": "NYG",
+      "abbr": "NYG",
+      "name": "New York Giants",
+      "nickname": "Giants",
+      "conference": "NFC",
+      "division": "NFC East",
+      "color": "#0B2265",
+      "color2": "#A71930",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
       "tier": "E",
-      "rating": -4.09,
-      "rating_change": 1.29,
+      "rating": -3.97,
+      "rating_change": -1.57,
       "range": [
-        -8.8,
-        0.7
+        -8.7,
+        0.8
       ],
-      "healthy_rating": -4.09,
-      "starter": "Shedeur Sanders",
+      "healthy_rating": -2.92,
+      "starter": "J.J. McCarthy",
       "breakdown": {
-        "offense": -1.91,
-        "defense": 0.49,
-        "special_teams": -0.38,
-        "scoring": -1.21,
-        "quarterback": -1.09,
-        "injuries": -0.0
-      },
-      "preseason_rating": -4.89,
-      "offseason": {
-        "qb_changed": true,
-        "veteran_qb": true,
-        "coach_changed": true
-      },
-      "wins": 8,
-      "losses": 5,
-      "ties": 0,
-      "point_diff": -4,
-      "strength_of_record": 0.804,
-      "strength_of_record_rank": 14,
-      "best_win": {
-        "opponent": "CIN",
-        "opponent_abbr": "CIN",
-        "opponent_name": "Bengals",
-        "opponent_starter": "Joe Burrow",
-        "score": "27-10",
-        "week": 13,
-        "opponent_rating": 2.4
-      },
-      "worst_loss": {
-        "opponent": "LV",
-        "opponent_abbr": "LV",
-        "opponent_name": "Raiders",
-        "opponent_starter": "Fernando Mendoza",
-        "score": "16-13",
-        "week": 12,
-        "opponent_rating": -8.2
-      },
-      "remaining_schedule": -0.69,
-      "remaining_schedule_rank": 16,
-      "chance_best": 0.0,
-      "chance_top5": 0.004,
-      "odds": {
-        "projected_wins": 9.7,
-        "make_playoffs": 0.661,
-        "win_division": 0.146,
-        "top_seed": 0.0,
-        "win_conference": 0.012,
-        "win_super_bowl": 0.004
-      },
-      "vegas_rating": -2.56,
-      "vegas_difference": -1.53,
-      "note_hash": "f1c27c889cdddaf5",
-      "note": "Cleveland beat Atlanta 27-13 and moves up to No. 23 at 8-5, with a 66 percent playoff chance. The offense is still -1.9 points, and the point differential is -4.",
-      "note_source": "ai"
-    },
-    {
-      "rank": 24,
-      "previous_rank": 25,
-      "rank_change": 1,
-      "team": "IND",
-      "abbr": "IND",
-      "name": "Indianapolis Colts",
-      "nickname": "Colts",
-      "conference": "AFC",
-      "division": "AFC South",
-      "color": "#002C5F",
-      "color2": "#a5acaf",
-      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
-      "tier": "E",
-      "rating": -4.14,
-      "rating_change": 1.79,
-      "range": [
-        -8.9,
-        0.6
-      ],
-      "healthy_rating": -4.14,
-      "starter": "Anthony Richardson",
-      "breakdown": {
-        "offense": -1.55,
-        "defense": -0.37,
-        "special_teams": 0.0,
+        "offense": -0.59,
+        "defense": -0.63,
+        "special_teams": 0.04,
         "scoring": -1.1,
-        "quarterback": -1.12,
-        "injuries": -0.0
+        "quarterback": -0.63,
+        "injuries": -1.05
       },
-      "preseason_rating": 1.82,
+      "preseason_rating": -3.17,
       "offseason": {
         "qb_changed": false,
         "veteran_qb": false,
-        "coach_changed": false
+        "coach_changed": true
       },
-      "wins": 4,
-      "losses": 9,
-      "ties": 0,
-      "point_diff": -63,
-      "strength_of_record": 0.999,
-      "strength_of_record_rank": 27,
+      "wins": 7,
+      "losses": 5,
+      "ties": 1,
+      "point_diff": -22,
+      "strength_of_record": 0.706,
+      "strength_of_record_rank": 10,
       "best_win": {
-        "opponent": "HOU",
-        "opponent_abbr": "HOU",
-        "opponent_name": "Texans",
-        "opponent_starter": "C.J. Stroud",
-        "score": "19-17",
-        "week": 3,
-        "opponent_rating": 0.4
+        "opponent": "JAX",
+        "opponent_abbr": "JAX",
+        "opponent_name": "Jaguars",
+        "opponent_starter": "Trevor Lawrence",
+        "score": "23-18",
+        "week": 11,
+        "opponent_rating": 5.5
       },
       "worst_loss": {
-        "opponent": "TEN",
-        "opponent_abbr": "TEN",
-        "opponent_name": "Titans",
-        "opponent_starter": "Cam Ward",
-        "score": "26-20",
+        "opponent": "NO",
+        "opponent_abbr": "NO",
+        "opponent_name": "Saints",
+        "opponent_starter": "Tyler Shough",
+        "score": "34-27",
         "week": 6,
-        "opponent_rating": -7.5
+        "opponent_rating": -5.6
       },
-      "remaining_schedule": -0.38,
-      "remaining_schedule_rank": 15,
+      "remaining_schedule": -1.63,
+      "remaining_schedule_rank": 24,
       "chance_best": 0.0,
-      "chance_top5": 0.004,
+      "chance_top5": 0.006,
       "odds": {
-        "projected_wins": 5.6,
-        "make_playoffs": 0.001,
-        "win_division": 0.0,
+        "projected_wins": 9.3,
+        "make_playoffs": 0.634,
+        "win_division": 0.629,
         "top_seed": 0.0,
-        "win_conference": 0.0,
-        "win_super_bowl": 0.0
+        "win_conference": 0.021,
+        "win_super_bowl": 0.007
       },
-      "vegas_rating": -4.91,
-      "vegas_difference": 0.77,
-      "note_hash": "bd92ce38784ad3ef",
-      "note": "Indianapolis won 27-0 in Philadelphia and gained 1.8 points of rating, the biggest jump of any team here outside Houston's. At 4-9 they are up to No. 24.",
+      "vegas_rating": -1.4,
+      "vegas_difference": -2.57,
+      "note_hash": "7af48351a474c44a",
+      "note": "The Giants lost 38-10 at Seattle, and their rating fell 1.6 points, with injuries accounting for 1.1. They are 7-5-1 yet ranked #21.",
       "note_source": "ai"
     },
     {
-      "rank": 25,
+      "rank": 22,
       "previous_rank": 23,
-      "rank_change": -2,
+      "rank_change": 1,
       "team": "ATL",
       "abbr": "ATL",
       "name": "Atlanta Falcons",
@@ -1896,11 +1662,11 @@
       "color2": "#000000",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
       "tier": "E",
-      "rating": -4.29,
-      "rating_change": 0.59,
+      "rating": -4.38,
+      "rating_change": 0.5,
       "range": [
-        -9.0,
-        0.5
+        -9.1,
+        0.4
       ],
       "healthy_rating": -4.29,
       "starter": "Andy Dalton",
@@ -1910,7 +1676,7 @@
         "special_teams": -0.53,
         "scoring": -2.1,
         "quarterback": 0.65,
-        "injuries": -0.0
+        "injuries": -0.08
       },
       "preseason_rating": -3.18,
       "offseason": {
@@ -1945,25 +1711,103 @@
       "remaining_schedule": -1.19,
       "remaining_schedule_rank": 19,
       "chance_best": 0.0,
-      "chance_top5": 0.004,
+      "chance_top5": 0.005,
       "odds": {
         "projected_wins": 4.7,
-        "make_playoffs": 0.002,
-        "win_division": 0.002,
+        "make_playoffs": 0.003,
+        "win_division": 0.003,
         "top_seed": 0.0,
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -3.6,
-      "vegas_difference": -0.7,
-      "note_hash": "565efdff93bd6017",
-      "note": "Atlanta has lost 6 straight, the latest 27-13 to Cleveland, and drops two spots to No. 25. At 3-10 the offense is -2.1 points and the point differential is -93.",
+      "vegas_rating": -3.57,
+      "vegas_difference": -0.81,
+      "note_hash": "3e5f1349fd50f1c4",
+      "note": "Atlanta has lost 6 straight, falling 27-13 at Cleveland, but still edges up to #22. The offense at -2.1 points is the main problem.",
       "note_source": "ai"
     },
     {
-      "rank": 26,
+      "rank": 23,
+      "previous_rank": 22,
+      "rank_change": -1,
+      "team": "BAL",
+      "abbr": "BAL",
+      "name": "Baltimore Ravens",
+      "nickname": "Ravens",
+      "conference": "AFC",
+      "division": "AFC North",
+      "color": "#241773",
+      "color2": "#9E7C0C",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+      "tier": "E",
+      "rating": -4.44,
+      "rating_change": -0.21,
+      "range": [
+        -9.2,
+        0.3
+      ],
+      "healthy_rating": -2.8,
+      "starter": "Jacoby Brissett",
+      "breakdown": {
+        "offense": 0.53,
+        "defense": -0.57,
+        "special_teams": -0.26,
+        "scoring": -1.29,
+        "quarterback": -1.21,
+        "injuries": -1.64
+      },
+      "preseason_rating": 1.2,
+      "offseason": {
+        "qb_changed": false,
+        "veteran_qb": false,
+        "coach_changed": true
+      },
+      "wins": 4,
+      "losses": 9,
+      "ties": 0,
+      "point_diff": -56,
+      "strength_of_record": 0.998,
+      "strength_of_record_rank": 24,
+      "best_win": {
+        "opponent": "DAL",
+        "opponent_abbr": "DAL",
+        "opponent_name": "Cowboys",
+        "opponent_starter": "Dak Prescott",
+        "score": "34-31",
+        "week": 3,
+        "opponent_rating": -1.4
+      },
+      "worst_loss": {
+        "opponent": "NO",
+        "opponent_abbr": "NO",
+        "opponent_name": "Saints",
+        "opponent_starter": "Tyler Shough",
+        "score": "24-17",
+        "week": 2,
+        "opponent_rating": -5.0
+      },
+      "remaining_schedule": -1.5,
+      "remaining_schedule_rank": 23,
+      "chance_best": 0.0,
+      "chance_top5": 0.004,
+      "odds": {
+        "projected_wins": 5.8,
+        "make_playoffs": 0.003,
+        "win_division": 0.0,
+        "top_seed": 0.0,
+        "win_conference": 0.0,
+        "win_super_bowl": 0.0
+      },
+      "vegas_rating": -0.5,
+      "vegas_difference": -3.93,
+      "note_hash": "109bdf1ee7837ef7",
+      "note": "Baltimore has lost 8 straight, the latest a 33-32 home loss to Tampa Bay. Injuries cost them 1.6 points this week, and they are now #23.",
+      "note_source": "ai"
+    },
+    {
+      "rank": 24,
       "previous_rank": 26,
-      "rank_change": 0,
+      "rank_change": 2,
       "team": "LAC",
       "abbr": "LAC",
       "name": "Los Angeles Chargers",
@@ -2020,22 +1864,178 @@
         "week": 1,
         "opponent_rating": -7.0
       },
-      "remaining_schedule": 1.72,
-      "remaining_schedule_rank": 7,
+      "remaining_schedule": 0.25,
+      "remaining_schedule_rank": 11,
       "chance_best": 0.0,
       "chance_top5": 0.003,
       "odds": {
-        "projected_wins": 3.4,
+        "projected_wins": 3.1,
         "make_playoffs": 0.0,
         "win_division": 0.0,
         "top_seed": 0.0,
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -4.52,
-      "vegas_difference": -0.03,
-      "note_hash": "d296ca0d61bea18a",
-      "note": "The Chargers are 2-11 but beat the Raiders 41-18 and gained 1.4 points of rating. They stay at No. 26, with a visit from the 49ers next.",
+      "vegas_rating": -4.26,
+      "vegas_difference": -0.29,
+      "note_hash": "508d85b2b3bc9c01",
+      "note": "The Chargers are 2-11 but jump two spots to #24 after a 41-18 win at Las Vegas. Their rating rose 1.4 points, though the offense is still -2.3.",
+      "note_source": "ai"
+    },
+    {
+      "rank": 25,
+      "previous_rank": 24,
+      "rank_change": -1,
+      "team": "CLE",
+      "abbr": "CLE",
+      "name": "Cleveland Browns",
+      "nickname": "Browns",
+      "conference": "AFC",
+      "division": "AFC North",
+      "color": "#FF3C00",
+      "color2": "#311D00",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+      "tier": "E",
+      "rating": -4.64,
+      "rating_change": 0.75,
+      "range": [
+        -9.4,
+        0.1
+      ],
+      "healthy_rating": -4.09,
+      "starter": "Shedeur Sanders",
+      "breakdown": {
+        "offense": -1.91,
+        "defense": 0.49,
+        "special_teams": -0.38,
+        "scoring": -1.21,
+        "quarterback": -1.09,
+        "injuries": -0.54
+      },
+      "preseason_rating": -4.89,
+      "offseason": {
+        "qb_changed": true,
+        "veteran_qb": true,
+        "coach_changed": true
+      },
+      "wins": 8,
+      "losses": 5,
+      "ties": 0,
+      "point_diff": -4,
+      "strength_of_record": 0.804,
+      "strength_of_record_rank": 14,
+      "best_win": {
+        "opponent": "CIN",
+        "opponent_abbr": "CIN",
+        "opponent_name": "Bengals",
+        "opponent_starter": "Joe Burrow",
+        "score": "27-10",
+        "week": 13,
+        "opponent_rating": 2.4
+      },
+      "worst_loss": {
+        "opponent": "LV",
+        "opponent_abbr": "LV",
+        "opponent_name": "Raiders",
+        "opponent_starter": "Fernando Mendoza",
+        "score": "16-13",
+        "week": 12,
+        "opponent_rating": -8.2
+      },
+      "remaining_schedule": -0.69,
+      "remaining_schedule_rank": 16,
+      "chance_best": 0.0,
+      "chance_top5": 0.004,
+      "odds": {
+        "projected_wins": 9.7,
+        "make_playoffs": 0.657,
+        "win_division": 0.135,
+        "top_seed": 0.0,
+        "win_conference": 0.013,
+        "win_super_bowl": 0.004
+      },
+      "vegas_rating": -2.55,
+      "vegas_difference": -2.08,
+      "note_hash": "282343dfe882a7ab",
+      "note": "Cleveland beat Atlanta 27-13 and is 8-5, but the model has them at #25. The offense at -1.9 points is the issue, and the Giants are next.",
+      "note_source": "ai"
+    },
+    {
+      "rank": 26,
+      "previous_rank": 25,
+      "rank_change": -1,
+      "team": "IND",
+      "abbr": "IND",
+      "name": "Indianapolis Colts",
+      "nickname": "Colts",
+      "conference": "AFC",
+      "division": "AFC South",
+      "color": "#002C5F",
+      "color2": "#a5acaf",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+      "tier": "E",
+      "rating": -4.72,
+      "rating_change": 1.2,
+      "range": [
+        -9.5,
+        0.0
+      ],
+      "healthy_rating": -4.14,
+      "starter": "Anthony Richardson",
+      "breakdown": {
+        "offense": -1.55,
+        "defense": -0.37,
+        "special_teams": 0.0,
+        "scoring": -1.1,
+        "quarterback": -1.12,
+        "injuries": -0.58
+      },
+      "preseason_rating": 1.82,
+      "offseason": {
+        "qb_changed": false,
+        "veteran_qb": false,
+        "coach_changed": false
+      },
+      "wins": 4,
+      "losses": 9,
+      "ties": 0,
+      "point_diff": -63,
+      "strength_of_record": 0.999,
+      "strength_of_record_rank": 27,
+      "best_win": {
+        "opponent": "HOU",
+        "opponent_abbr": "HOU",
+        "opponent_name": "Texans",
+        "opponent_starter": "C.J. Stroud",
+        "score": "19-17",
+        "week": 3,
+        "opponent_rating": 0.4
+      },
+      "worst_loss": {
+        "opponent": "TEN",
+        "opponent_abbr": "TEN",
+        "opponent_name": "Titans",
+        "opponent_starter": "Cam Ward",
+        "score": "26-20",
+        "week": 6,
+        "opponent_rating": -7.5
+      },
+      "remaining_schedule": -0.38,
+      "remaining_schedule_rank": 15,
+      "chance_best": 0.0,
+      "chance_top5": 0.004,
+      "odds": {
+        "projected_wins": 5.6,
+        "make_playoffs": 0.001,
+        "win_division": 0.0,
+        "top_seed": 0.0,
+        "win_conference": 0.0,
+        "win_super_bowl": 0.0
+      },
+      "vegas_rating": -4.91,
+      "vegas_difference": 0.19,
+      "note_hash": "23751371805e2e52",
+      "note": "Indianapolis shut out the Eagles 27-0 on the road, yet drops a spot to #26. Their rating rose 1.2 points, and the Titans are next, a 0.0-point toss-up.",
       "note_source": "ai"
     },
     {
@@ -2052,11 +2052,11 @@
       "color2": "#D50A0A",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png",
       "tier": "F",
-      "rating": -6.63,
-      "rating_change": 0.96,
+      "rating": -6.71,
+      "rating_change": 0.88,
       "range": [
-        -11.4,
-        -1.9
+        -11.5,
+        -2.0
       ],
       "healthy_rating": -6.63,
       "starter": "Cam Ward",
@@ -2066,7 +2066,7 @@
         "special_teams": -0.29,
         "scoring": -3.16,
         "quarterback": 0.0,
-        "injuries": -0.0
+        "injuries": -0.08
       },
       "preseason_rating": -4.63,
       "offseason": {
@@ -2103,17 +2103,17 @@
       "chance_best": 0.0,
       "chance_top5": 0.001,
       "odds": {
-        "projected_wins": 3.6,
+        "projected_wins": 3.7,
         "make_playoffs": 0.0,
         "win_division": 0.0,
         "top_seed": 0.0,
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -6.79,
-      "vegas_difference": 0.15,
-      "note_hash": "2193f2dcb07fb59c",
-      "note": "Tennessee jumps three spots to No. 27 despite a 31-24 loss to Detroit. The rating rose 1.0 points, and the defense is the weakest unit at -1.8.",
+      "vegas_rating": -6.84,
+      "vegas_difference": 0.13,
+      "note_hash": "b0137a86773b4611",
+      "note": "Tennessee rises three spots to #27 despite a 31-24 loss to Detroit. The defense at -1.8 points is the weak spot, and the Colts visit in a pick-em.",
       "note_source": "ai"
     },
     {
@@ -2130,11 +2130,11 @@
       "color2": "#000000",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
       "tier": "F",
-      "rating": -6.75,
-      "rating_change": 0.33,
+      "rating": -7.27,
+      "rating_change": -0.19,
       "range": [
-        -11.5,
-        -2.0
+        -12.0,
+        -2.5
       ],
       "healthy_rating": -5.04,
       "starter": "Spencer Rattler",
@@ -2144,7 +2144,7 @@
         "special_teams": -0.4,
         "scoring": -2.36,
         "quarterback": -1.57,
-        "injuries": -0.0
+        "injuries": -0.52
       },
       "preseason_rating": -2.62,
       "offseason": {
@@ -2188,94 +2188,16 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -4.61,
-      "vegas_difference": -2.14,
-      "note_hash": "e48fb8173305f53d",
-      "note": "New Orleans gave up 52 in a 35-point loss at Carolina, its fifth straight defeat, and stays at 28th. The offense (-1.5 points) is the weakest unit, and the model has them as 9.6-point underdogs at Tampa Bay.",
+      "vegas_rating": -4.57,
+      "vegas_difference": -2.7,
+      "note_hash": "0c129adb9d602d74",
+      "note": "New Orleans has lost 5 straight, the latest a 52-35 loss at Carolina. At #28 with a -7.3 rating, they are underdogs by 9.5 at Tampa Bay.",
       "note_source": "ai"
     },
     {
       "rank": 29,
-      "previous_rank": 29,
-      "rank_change": 0,
-      "team": "PHI",
-      "abbr": "PHI",
-      "name": "Philadelphia Eagles",
-      "nickname": "Eagles",
-      "conference": "NFC",
-      "division": "NFC East",
-      "color": "#004C54",
-      "color2": "#A5ACAF",
-      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
-      "tier": "F",
-      "rating": -7.05,
-      "rating_change": 0.49,
-      "range": [
-        -11.8,
-        -2.3
-      ],
-      "healthy_rating": -7.05,
-      "starter": "Joe Milton III",
-      "breakdown": {
-        "offense": -2.14,
-        "defense": 0.18,
-        "special_teams": 0.03,
-        "scoring": -2.14,
-        "quarterback": -2.98,
-        "injuries": -0.0
-      },
-      "preseason_rating": 2.68,
-      "offseason": {
-        "qb_changed": false,
-        "veteran_qb": false,
-        "coach_changed": false
-      },
-      "wins": 4,
-      "losses": 9,
-      "ties": 0,
-      "point_diff": -97,
-      "strength_of_record": 0.999,
-      "strength_of_record_rank": 26,
-      "best_win": {
-        "opponent": "PIT",
-        "opponent_abbr": "PIT",
-        "opponent_name": "Steelers",
-        "opponent_starter": "Aaron Rodgers",
-        "score": "19-16",
-        "week": 11,
-        "opponent_rating": -0.3
-      },
-      "worst_loss": {
-        "opponent": "ARI",
-        "opponent_abbr": "ARI",
-        "opponent_name": "Cardinals",
-        "opponent_starter": "Kedon Slovis",
-        "score": "39-38",
-        "week": 13,
-        "opponent_rating": -8.6
-      },
-      "remaining_schedule": 3.39,
-      "remaining_schedule_rank": 3,
-      "chance_best": 0.0,
-      "chance_top5": 0.0,
-      "odds": {
-        "projected_wins": 5.0,
-        "make_playoffs": 0.0,
-        "win_division": 0.0,
-        "top_seed": 0.0,
-        "win_conference": 0.0,
-        "win_super_bowl": 0.0
-      },
-      "vegas_rating": -4.36,
-      "vegas_difference": -2.69,
-      "note_hash": "a34c2d589dbe270a",
-      "note": "Philadelphia was shut out 27-0 by the Colts at home and holds at 29th. The offense rates -2.1 points, and this week's starter puts them 3.0 points below their usual quarterback situation before a visit from Seattle.",
-      "note_source": "ai"
-    },
-    {
-      "rank": 30,
       "previous_rank": 27,
-      "rank_change": -3,
+      "rank_change": -2,
       "team": "LV",
       "abbr": "LV",
       "name": "Las Vegas Raiders",
@@ -2338,22 +2260,22 @@
       "chance_top5": 0.0,
       "odds": {
         "projected_wins": 6.5,
-        "make_playoffs": 0.005,
+        "make_playoffs": 0.007,
         "win_division": 0.0,
         "top_seed": 0.0,
-        "win_conference": 0.0,
+        "win_conference": 0.001,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -3.87,
-      "vegas_difference": -3.46,
-      "note_hash": "a7514baf079db8ab",
-      "note": "Las Vegas fell three spots to 30th after a 41-18 home loss to the Chargers. The offense (-1.3 points) is the weakest unit, and this week's starter puts them 2.4 points below their usual quarterback situation.",
+      "vegas_rating": -3.82,
+      "vegas_difference": -3.51,
+      "note_hash": "fdce502c542d9bcd",
+      "note": "Las Vegas falls two spots to #29 after a 41-18 home loss to the Chargers. The starter puts them 2.4 points below their usual quarterback situation.",
       "note_source": "ai"
     },
     {
-      "rank": 31,
+      "rank": 30,
       "previous_rank": 31,
-      "rank_change": 0,
+      "rank_change": 1,
       "team": "ARI",
       "abbr": "ARI",
       "name": "Arizona Cardinals",
@@ -2422,10 +2344,88 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -7.24,
-      "vegas_difference": -0.89,
-      "note_hash": "cd76c7f40e8e62c6",
-      "note": "Arizona had a bye and stays at No. 31. The point differential of -141 is tied for the worst in the league here, and Kedon Slovis costs them 2.2 points.",
+      "vegas_rating": -7.27,
+      "vegas_difference": -0.86,
+      "note_hash": "47431dd430e30c75",
+      "note": "Arizona rested during the bye and gains a spot to #30. Their point differential is -141, and the Jets visit next with Arizona as 2.5-point underdogs.",
+      "note_source": "ai"
+    },
+    {
+      "rank": 31,
+      "previous_rank": 29,
+      "rank_change": -2,
+      "team": "PHI",
+      "abbr": "PHI",
+      "name": "Philadelphia Eagles",
+      "nickname": "Eagles",
+      "conference": "NFC",
+      "division": "NFC East",
+      "color": "#004C54",
+      "color2": "#A5ACAF",
+      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
+      "tier": "F",
+      "rating": -8.41,
+      "rating_change": -0.87,
+      "range": [
+        -13.2,
+        -3.7
+      ],
+      "healthy_rating": -7.05,
+      "starter": "Joe Milton III",
+      "breakdown": {
+        "offense": -2.14,
+        "defense": 0.18,
+        "special_teams": 0.03,
+        "scoring": -2.14,
+        "quarterback": -2.98,
+        "injuries": -1.36
+      },
+      "preseason_rating": 2.68,
+      "offseason": {
+        "qb_changed": false,
+        "veteran_qb": false,
+        "coach_changed": false
+      },
+      "wins": 4,
+      "losses": 9,
+      "ties": 0,
+      "point_diff": -97,
+      "strength_of_record": 0.999,
+      "strength_of_record_rank": 26,
+      "best_win": {
+        "opponent": "PIT",
+        "opponent_abbr": "PIT",
+        "opponent_name": "Steelers",
+        "opponent_starter": "Aaron Rodgers",
+        "score": "19-16",
+        "week": 11,
+        "opponent_rating": -0.3
+      },
+      "worst_loss": {
+        "opponent": "ARI",
+        "opponent_abbr": "ARI",
+        "opponent_name": "Cardinals",
+        "opponent_starter": "Kedon Slovis",
+        "score": "39-38",
+        "week": 13,
+        "opponent_rating": -8.6
+      },
+      "remaining_schedule": 3.39,
+      "remaining_schedule_rank": 3,
+      "chance_best": 0.0,
+      "chance_top5": 0.0,
+      "odds": {
+        "projected_wins": 5.0,
+        "make_playoffs": 0.0,
+        "win_division": 0.0,
+        "top_seed": 0.0,
+        "win_conference": 0.0,
+        "win_super_bowl": 0.0
+      },
+      "vegas_rating": -4.42,
+      "vegas_difference": -4.0,
+      "note_hash": "0ee65d8f306ca2c2",
+      "note": "Philadelphia was shut out 27-0 by the Colts at home and falls two spots to #31. The offense is -2.1 points, and Seattle comes next as 12.1-point favorites.",
       "note_source": "ai"
     },
     {
@@ -2442,11 +2442,11 @@
       "color2": "#F58220",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
       "tier": "F",
-      "rating": -8.31,
-      "rating_change": 1.42,
+      "rating": -8.7,
+      "rating_change": 1.03,
       "range": [
-        -13.1,
-        -3.6
+        -13.5,
+        -4.0
       ],
       "healthy_rating": -8.31,
       "starter": "Kyle McCord",
@@ -2456,7 +2456,7 @@
         "special_teams": -0.59,
         "scoring": -3.09,
         "quarterback": -1.49,
-        "injuries": -0.0
+        "injuries": -0.39
       },
       "preseason_rating": -3.22,
       "offseason": {
@@ -2489,21 +2489,21 @@
         "opponent_rating": -4.8
       },
       "remaining_schedule": 1.26,
-      "remaining_schedule_rank": 8,
+      "remaining_schedule_rank": 7,
       "chance_best": 0.0,
       "chance_top5": 0.0,
       "odds": {
-        "projected_wins": 2.0,
+        "projected_wins": 2.1,
         "make_playoffs": 0.0,
         "win_division": 0.0,
         "top_seed": 0.0,
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -9.86,
-      "vegas_difference": 1.55,
-      "note_hash": "6575ff77030b549b",
-      "note": "Miami has lost 7 straight, the latest 29-23 to Chicago, and is 1-12 at No. 32. The offense is -2.4 points, and Green Bay is a 12.0-point favorite next.",
+      "vegas_rating": -9.85,
+      "vegas_difference": 1.15,
+      "note_hash": "abb061bbd1ee5634",
+      "note": "Miami has lost 7 straight and is 1-12, last at #32, after a 29-23 loss to Chicago. The offense is -2.4 points, and Green Bay is next.",
       "note_source": "ai"
     }
   ],
@@ -2515,13 +2515,13 @@
       "gameday": "2026-12-17",
       "home_starter": "Justin Herbert",
       "away_starter": "Brock Purdy",
-      "model_line": -10.7,
-      "home_win_probability": 0.214,
-      "market_line": -10.5,
-      "model_total": 48.7,
+      "model_line": -10.1,
+      "home_win_probability": 0.226,
+      "market_line": -9.5,
+      "model_total": 49.2,
       "market_total": 50.5,
       "projected_score": {
-        "home": 19.0,
+        "home": 19.6,
         "away": 29.7
       }
     },
@@ -2532,14 +2532,14 @@
       "gameday": "2026-12-19",
       "home_starter": "Joe Milton III",
       "away_starter": "Sam Darnold",
-      "model_line": -12.0,
-      "home_win_probability": 0.185,
+      "model_line": -12.1,
+      "home_win_probability": 0.184,
       "market_line": -11.5,
-      "model_total": 37.3,
+      "model_total": 39.0,
       "market_total": 39.5,
       "projected_score": {
-        "home": 12.6,
-        "away": 24.7
+        "home": 13.5,
+        "away": 25.5
       }
     },
     {
@@ -2549,14 +2549,14 @@
       "gameday": "2026-12-19",
       "home_starter": "Josh Allen",
       "away_starter": "Caleb Williams",
-      "model_line": 2.7,
-      "home_win_probability": 0.579,
+      "model_line": 4.0,
+      "home_win_probability": 0.616,
       "market_line": 3.0,
-      "model_total": 50.8,
+      "model_total": 51.8,
       "market_total": 56.5,
       "projected_score": {
-        "home": 26.7,
-        "away": 24.1
+        "home": 27.9,
+        "away": 23.9
       }
     },
     {
@@ -2566,14 +2566,14 @@
       "gameday": "2026-12-20",
       "home_starter": "Jayden Daniels",
       "away_starter": "Andy Dalton",
-      "model_line": 6.0,
-      "home_win_probability": 0.671,
+      "model_line": 5.5,
+      "home_win_probability": 0.659,
       "market_line": 5.5,
-      "model_total": 43.0,
+      "model_total": 43.4,
       "market_total": 41.5,
       "projected_score": {
         "home": 24.5,
-        "away": 18.5
+        "away": 19.0
       }
     },
     {
@@ -2583,14 +2583,14 @@
       "gameday": "2026-12-20",
       "home_starter": "Mason Rudolph",
       "away_starter": "Jacoby Brissett",
-      "model_line": 2.3,
-      "home_win_probability": 0.569,
+      "model_line": 3.8,
+      "home_win_probability": 0.612,
       "market_line": 2.5,
-      "model_total": 39.7,
+      "model_total": 40.8,
       "market_total": 39.5,
       "projected_score": {
-        "home": 21.0,
-        "away": 18.7
+        "home": 22.3,
+        "away": 18.5
       }
     },
     {
@@ -2600,14 +2600,14 @@
       "gameday": "2026-12-20",
       "home_starter": "Bryce Young",
       "away_starter": "Joe Burrow",
-      "model_line": -1.2,
-      "home_win_probability": 0.465,
+      "model_line": -2.4,
+      "home_win_probability": 0.43,
       "market_line": -3.5,
-      "model_total": 51.2,
+      "model_total": 52.0,
       "market_total": 55.5,
       "projected_score": {
-        "home": 25.0,
-        "away": 26.2
+        "home": 24.8,
+        "away": 27.2
       }
     },
     {
@@ -2617,14 +2617,14 @@
       "gameday": "2026-12-20",
       "home_starter": "J.J. McCarthy",
       "away_starter": "Shedeur Sanders",
-      "model_line": 3.2,
-      "home_win_probability": 0.594,
+      "model_line": 2.7,
+      "home_win_probability": 0.579,
       "market_line": 3.0,
-      "model_total": 40.0,
+      "model_total": 41.0,
       "market_total": 41.5,
       "projected_score": {
-        "home": 21.6,
-        "away": 18.4
+        "home": 21.8,
+        "away": 19.1
       }
     },
     {
@@ -2634,13 +2634,13 @@
       "gameday": "2026-12-20",
       "home_starter": "Cam Ward",
       "away_starter": "Anthony Richardson",
-      "model_line": -0.5,
-      "home_win_probability": 0.486,
+      "model_line": 0.0,
+      "home_win_probability": 0.501,
       "market_line": -1.5,
-      "model_total": 42.3,
+      "model_total": 42.7,
       "market_total": 48.5,
       "projected_score": {
-        "home": 20.9,
+        "home": 21.4,
         "away": 21.4
       }
     },
@@ -2651,14 +2651,14 @@
       "gameday": "2026-12-20",
       "home_starter": "C.J. Stroud",
       "away_starter": "Trevor Lawrence",
-      "model_line": -2.8,
-      "home_win_probability": 0.418,
-      "market_line": 3.0,
-      "model_total": 43.9,
-      "market_total": 42.5,
+      "model_line": -3.7,
+      "home_win_probability": 0.393,
+      "market_line": 4.5,
+      "model_total": 44.5,
+      "market_total": 39.5,
       "projected_score": {
-        "home": 20.6,
-        "away": 23.4
+        "home": 20.4,
+        "away": 24.1
       }
     },
     {
@@ -2668,14 +2668,14 @@
       "gameday": "2026-12-20",
       "home_starter": "Jordan Love",
       "away_starter": "Kyle McCord",
-      "model_line": 12.0,
-      "home_win_probability": 0.815,
+      "model_line": 11.6,
+      "home_win_probability": 0.805,
       "market_line": 13.5,
-      "model_total": 41.6,
+      "model_total": 42.3,
       "market_total": 42.5,
       "projected_score": {
-        "home": 26.8,
-        "away": 14.8
+        "home": 27.0,
+        "away": 15.4
       }
     },
     {
@@ -2685,14 +2685,14 @@
       "gameday": "2026-12-20",
       "home_starter": "Baker Mayfield",
       "away_starter": "Spencer Rattler",
-      "model_line": 9.6,
-      "home_win_probability": 0.762,
+      "model_line": 9.5,
+      "home_win_probability": 0.76,
       "market_line": 6.5,
-      "model_total": 42.4,
+      "model_total": 43.1,
       "market_total": 42.5,
       "projected_score": {
-        "home": 26.0,
-        "away": 16.4
+        "home": 26.3,
+        "away": 16.8
       }
     },
     {
@@ -2719,14 +2719,14 @@
       "gameday": "2026-12-20",
       "home_starter": "Matthew Stafford",
       "away_starter": "Dak Prescott",
-      "model_line": 8.2,
-      "home_win_probability": 0.728,
+      "model_line": 7.4,
+      "home_win_probability": 0.71,
       "market_line": 3.5,
-      "model_total": 54.9,
+      "model_total": 55.4,
       "market_total": 51.5,
       "projected_score": {
-        "home": 31.5,
-        "away": 23.4
+        "home": 31.4,
+        "away": 24.0
       }
     },
     {
@@ -2736,14 +2736,14 @@
       "gameday": "2026-12-20",
       "home_starter": "Fernando Mendoza",
       "away_starter": "Bo Nix",
-      "model_line": -7.7,
-      "home_win_probability": 0.284,
+      "model_line": -7.3,
+      "home_win_probability": 0.294,
       "market_line": -7.0,
-      "model_total": 46.3,
+      "model_total": 46.6,
       "market_total": 45.5,
       "projected_score": {
-        "home": 19.3,
-        "away": 27.0
+        "home": 19.6,
+        "away": 26.9
       }
     },
     {
@@ -2753,14 +2753,14 @@
       "gameday": "2026-12-20",
       "home_starter": "Kirk Cousins",
       "away_starter": "Jared Goff",
-      "model_line": 0.0,
-      "home_win_probability": 0.5,
+      "model_line": 1.4,
+      "home_win_probability": 0.541,
       "market_line": 4.5,
-      "model_total": 46.6,
+      "model_total": 47.4,
       "market_total": 44.5,
       "projected_score": {
-        "home": 23.3,
-        "away": 23.3
+        "home": 24.4,
+        "away": 23.0
       }
     },
     {
@@ -2782,8 +2782,8 @@
     }
   ],
   "note_counts": {
-    "reused": 26,
-    "ai": 6,
+    "reused": 0,
+    "ai": 32,
     "template": 0
   }
 }
