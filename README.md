@@ -49,6 +49,11 @@ nflverse's weekly rosters; if he isn't active, it projects the active QB with
 the most starts for that team this season, and a main QB on injured reserve
 no longer counts toward the "healthy" rating.
 
+Team cards show the starter's rating from the
+[QB rankings site](https://devz0r.github.io/QBrankings/), read live in the
+browser. It is context only: in testing, using CQR in the model predicted
+games no better than the QB rating it already has.
+
 ## Track record and checks
 
 `site/history.json` keeps every prediction as last published before kickoff

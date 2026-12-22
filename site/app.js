@@ -14,7 +14,10 @@ const TIER_NAMES = {
 };
 const $ = (sel, root = document) => root.querySelector(sel);
 
-const state = { data: null, sort: "rank", asc: true, notes: true, mode: "week", history: [], week: null };
+const state = { data: null, sort: "rank", asc: true, notes: true, mode: "week", history: [], week: null, qbs: {} };
+// The QB rankings site lives on the same domain; its ratings are shown for
+// context only.
+const QB_SITE = "/QBrankings/";
 // Teams closer than this (in points) are shown as tied.
 const NEAR_TIE = 0.5;
 
@@ -241,6 +244,7 @@ function showDetail(t) {
         stat(fmt.pct(t.chance_best), "chance truly #1"),
       ),
       el("div", {}, el("h3", { text: "Where the rating comes from" }), el("div", { class: "bars" }, ...bars)),
+      cqrSection(t),
       el("div", {}, el("h3", { text: "Résumé (not part of the rank)" }),
         kv([
           ["Strength of record", `#${t.strength_of_record_rank} (${fmt.pct(t.strength_of_record)} of a playoff team would match it)`],
@@ -267,6 +271,18 @@ function showDetail(t) {
     ),
   );
   d.showModal();
+}
+
+// This week's starter on the CQR quarterback site, or null if they aren't rated.
+function cqrSection(t) {
+  const q = state.qbs[t.starter];
+  if (!q) return null;
+  const rows = [["CQR this season", `${q.cqr.toFixed(1)}${q.rank ? ` (#${q.rank} QB)` : " (too few dropbacks to rank)"}`]];
+  if (q.range) rows.push(["Margin of error", `${Math.round(q.range[0])} to ${Math.round(q.range[1])}`]);
+  return el("div", {},
+    el("h3", { text: `${t.starter} (not part of the rank)` }),
+    el("div", { class: "kv" }, ...rows.map(([a, b]) => el("div", {}, el("span", { text: a }), el("span", { text: b })))),
+    el("p", { class: "note" }, "CQR runs from 0 to 100, and 50 is an average quarterback. See the ", el("a", { href: QB_SITE, text: "full QB rankings" }), "."));
 }
 
 function stat(value, label) {
@@ -446,6 +462,11 @@ function init(data) {
 fetch("rankings.json", { cache: "no-cache" })
   .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
   .then(async (data) => {
+    // Optional: team cards simply leave CQR out if the QB site can't be read.
+    fetch(`${QB_SITE}data/${data.season}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d) state.qbs = Object.fromEntries(d.qbs.filter((q) => q.cqr != null).map((q) => [q.name, q])); })
+      .catch(() => {});
     // The track record is extra: the page works without it.
     try {
       const r = await fetch("history.json", { cache: "no-cache" });

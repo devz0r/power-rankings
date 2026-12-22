@@ -33,6 +33,10 @@ COLUMNS = [
 ]
 
 TABLES = ("team_games", "qb_games")
+# nflverse sometimes revises finished seasons (e.g. its expected-points model in
+# November 2026), so their copies are renewed monthly to keep every season on
+# the same version.
+FINISHED_MAX_AGE_DAYS = 30
 
 
 def _cache_path(table: str, season: int) -> Path:
@@ -114,20 +118,24 @@ def aggregate_qbs(plays: pl.DataFrame) -> pl.DataFrame:
 
 def load_season(season: int, refresh: bool = False, table: str = "team_games") -> pl.DataFrame:
     paths = {t: _cache_path(t, season) for t in TABLES}
-    stale = any(
-        not path.exists()
-        or (
-            season >= time.localtime().tm_year - 1
-            and time.time() - path.stat().st_mtime > CACHE_MAX_AGE_HOURS * 3600
-        )
-        for path in paths.values()
-    )
+    cached = all(path.exists() for path in paths.values())
+    finished = season < time.localtime().tm_year - 1
+    max_age = FINISHED_MAX_AGE_DAYS * 86400 if finished else CACHE_MAX_AGE_HOURS * 3600
+    stale = not cached or any(time.time() - path.stat().st_mtime > max_age for path in paths.values())
     if not stale and not refresh:
         return pl.read_parquet(paths[table])
 
     import nflreadpy
 
-    plays = nflreadpy.load_pbp([season])
+    try:
+        plays = nflreadpy.load_pbp([season])
+    except Exception as exc:
+        # A failed monthly renewal shouldn't stop the rankings: the old copy of
+        # a finished season still works, and the next run tries again.
+        if not (cached and finished):
+            raise
+        print(f"keeping the saved {season} play-by-play ({type(exc).__name__})")
+        return pl.read_parquet(paths[table])
     tables = {"team_games": aggregate(plays), "qb_games": aggregate_qbs(plays)}
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     for t, df in tables.items():
@@ -136,7 +144,7 @@ def load_season(season: int, refresh: bool = False, table: str = "team_games") -
 
 
 def load_team_games(seasons: range, refresh: bool = False, table: str = "team_games") -> pl.DataFrame:
-    """`refresh` re-downloads only the latest season; finished seasons don't change."""
+    """`refresh` re-downloads only the latest season; finished ones renew monthly."""
     latest = seasons.stop - 1
     return pl.concat([load_season(s, refresh=refresh and s == latest, table=table) for s in seasons])
 
