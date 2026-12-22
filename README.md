@@ -49,6 +49,16 @@ nflverse's weekly rosters; if he isn't active, it projects the active QB with
 the most starts for that team this season, and a main QB on injured reserve
 no longer counts toward the "healthy" rating.
 
+## Track record and checks
+
+`site/history.json` keeps every prediction as last published before kickoff
+(`powerrank/track.py`), then adds the final score and closing lines. The Track
+record tab grades it. Published predictions start in week 7 of 2026.
+
+`rank` flags a game (`starter_warning`) when a QB adjustment pulls the line 3+
+points from Vegas, or the two are 6+ apart: usually a wrong or late-changing
+starter. The flag never changes a rating.
+
 ## Rankings output
 
 `python -m powerrank rank` writes `site/rankings.json`. For each team:

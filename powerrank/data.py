@@ -39,6 +39,8 @@ class Game:
     away_qb_name: str | None = None
     # "dome", "closed", "open" or "outdoors"; and the market's over/under.
     roof: str | None = None
+    # Kickoff, Eastern time ("13:00").
+    gametime: str | None = None
     total_line: float | None = None
 
     @property
@@ -93,6 +95,7 @@ def to_games(df: pl.DataFrame) -> list[Game]:
             home_qb_name=r.get("home_qb_name"),
             away_qb_name=r.get("away_qb_name"),
             roof=r.get("roof"),
+            gametime=r.get("gametime"),
             total_line=r.get("total_line"),
         )
         for r in df.iter_rows(named=True)

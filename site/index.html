@@ -18,6 +18,7 @@
       <button role="tab" data-view="tiers" aria-selected="false">Tier list</button>
       <button role="tab" data-view="units" aria-selected="false">Units</button>
       <button role="tab" data-view="games" aria-selected="false">Games</button>
+      <button role="tab" data-view="record" aria-selected="false">Track record</button>
       <button role="tab" data-view="method" aria-selected="false">How it works</button>
     </nav>
   </div>
@@ -27,7 +28,13 @@
   <p class="error" id="error" hidden></p>
 
   <section id="view-rankings" class="view">
-    <label class="toggle"><input type="checkbox" id="show-notes" checked> Show notes</label>
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="Which strength to rank by">
+        <button data-mode="week" aria-pressed="true">This week</button>
+        <button data-mode="healthy" aria-pressed="false" title="Everyone's main QB, nobody ruled out">Healthy</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="show-notes" checked> Show notes</label>
+    </div>
     <div class="table-scroll">
       <table id="rank-table">
         <thead>
@@ -47,7 +54,8 @@
         <tbody></tbody>
       </table>
     </div>
-    <p class="note">Rating is points better than an average team on a neutral field. Click a team for details. Résumé, playoff odds and the Vegas column are shown beside the ranking and never feed into it.</p>
+    <p class="note" id="healthy-note" hidden>Healthy ranks every team with its main quarterback and nobody ruled out. A quarterback on injured reserve doesn't count as the main one.</p>
+    <p class="note">A T before a rank means a near-tie: those teams are within half a point, too close to call. Rating is points better than an average team on a neutral field. Click a team for details. Résumé, playoff odds and the Vegas column are shown beside the ranking and never feed into it.</p>
   </section>
 
   <section id="view-tiers" class="view" hidden>
@@ -87,6 +95,24 @@
     </div>
     <p class="note">Lines are the home team's expected margin; a negative number means the road team is favored. Gap is the model minus Vegas. Projected scores combine the model's margin with its own total-points projection; historically the totals miss by about 0.2 points more per game than the Vegas over/under.</p>
   </section>
+
+  <section id="view-record" class="view" hidden>
+    <div id="record-summary" class="stats"></div>
+    <div class="table-scroll">
+      <table id="record-weeks">
+        <thead><tr><th>Week</th><th class="num">Games</th><th class="num">Winners</th><th class="num">Vegas</th><th class="num" title="Average miss on the final margin, in points">Avg miss</th><th class="num">Vegas</th><th class="num" title="Record when taking the model's side of the closing spread">Vs spread</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h2 class="record-title" id="record-title"></h2>
+    <div class="table-scroll">
+      <table id="record-games">
+        <thead><tr><th>Final</th><th class="num">Model</th><th class="num">Vegas</th><th class="num">Actual</th><th class="num">Closer</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Every prediction is the last one published before kickoff, graded against the closing Vegas line. Click a week to see its games. Lines are the home team's margin. Published predictions start in week 7.</p>
+  </section>
 </main>
 
 <section id="view-method" class="view wrap method" hidden>
@@ -112,11 +138,15 @@
   <h3>How sure it is</h3>
   <p>A rating is uncertain by about ±4 points, measured from history, because teams keep changing during a season. The ranges, the chance a team is truly #1, and the playoff odds (10,000 simulated seasons) all use that uncertainty. Tiers split where the gaps between ratings are biggest.</p>
 
+  <p>Teams within half a point of each other share a rank, shown with a T: a gap that small is too close to call. The Healthy view ranks teams with their main quarterback and nobody ruled out.</p>
+
   <h3>Projected scores</h3>
   <p>A separate model predicts total points from scoring level, pace, efficiency, quarterbacks and roof type. The projected score splits that total by the margin.</p>
 
   <h3>Track record</h3>
-  <p>Tested on 2016–2025 games it never saw while being tuned, the model misses the final margin by about 10.1 points on average, versus 9.8 for the Vegas closing line, and its totals trail the over/under by about 0.2 points. It's a good estimate of how strong teams are, not a way to beat the betting market.</p>
+  <p>Tested on 2016–2025 games it never saw while being tuned, the model misses the final margin by about 10.1 points on average, versus 9.8 for the Vegas closing line, and its totals trail the over/under by about 0.2 points. It's a good estimate of how strong teams are, not a way to beat the betting market. The Track record tab grades every prediction published this season.</p>
+
+  <p>A ⚠ on the Games tab means the model and Vegas split in a way that suggests a wrong or late-changing starter. It is only a flag; Vegas never changes a rating.</p>
 
   <h3>Updates</h3>
   <p>Every Tuesday after Monday Night Football, and again Saturday with final injury reports and projected starters. Team notes are written by Claude from facts the model computes; every number in a note is checked against those facts.</p>

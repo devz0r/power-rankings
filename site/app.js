@@ -14,7 +14,9 @@ const TIER_NAMES = {
 };
 const $ = (sel, root = document) => root.querySelector(sel);
 
-const state = { data: null, sort: "rank", asc: true, notes: true };
+const state = { data: null, sort: "rank", asc: true, notes: true, mode: "week", history: [], week: null };
+// Teams closer than this (in points) are shown as tied.
+const NEAR_TIE = 0.5;
 
 const fmt = {
   pts: (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1),
@@ -57,6 +59,19 @@ function change(t) {
   return el("span", { class: "flat", text: "–" });
 }
 
+// Rank labels, with near-ties sharing the first team's rank ("T22").
+function rankLabels(teams, value) {
+  const order = [...teams].sort((a, b) => value(b) - value(a) || a.rank - b.rank);
+  const labels = {};
+  for (let i = 0; i < order.length; ) {
+    let j = i + 1;
+    while (j < order.length && value(order[i]) - value(order[j]) < NEAR_TIE) j++;
+    for (let k = i; k < j; k++) labels[order[k].team] = { rank: k + 1, text: (j - i > 1 ? "T" : "") + (i + 1) };
+    i = j;
+  }
+  return labels;
+}
+
 function rangeBar(t, lo, hi) {
   const span = hi - lo;
   const pos = (v) => ((v - lo) / span) * 100;
@@ -82,7 +97,17 @@ const sorters = {
 };
 
 function renderRankings() {
-  const { teams } = state.data;
+  const healthy = state.mode === "healthy";
+  const value = (t) => (healthy ? t.healthy_rating : t.rating);
+  const labels = rankLabels(state.data.teams, value);
+  // In healthy mode show each team at its healthy strength, same uncertainty.
+  const teams = state.data.teams.map((t) => {
+    const shift = value(t) - t.rating;
+    return { ...t, full: t, rank: labels[t.team].rank, rating: value(t), range: t.range.map((r) => r + shift) };
+  });
+  const showNotes = state.notes && !healthy;
+  $("#healthy-note").hidden = !healthy;
+  $("#show-notes").disabled = healthy;
   const lo = Math.min(...teams.map((t) => t.range[0]));
   const hi = Math.max(...teams.map((t) => t.range[1]));
   const key = sorters[state.sort];
@@ -102,13 +127,13 @@ function renderRankings() {
   const body = $("#rank-table tbody");
   body.replaceChildren(
     ...rows.flatMap((t) => {
-      const vd = t.vegas_difference;
-      const tr = el("tr", { class: "row" + (state.notes && t.note ? " has-note" : ""), tabindex: "0" });
+      const vd = healthy ? null : t.vegas_difference; // Vegas prices this week's lineup
+      const tr = el("tr", { class: "row" + (showNotes && t.note ? " has-note" : ""), tabindex: "0" });
       tr.append(
-        el("td", { class: "num", text: t.rank }),
-        el("td", { class: "chg" }, change(t)),
-        el("td", {}, el("div", { class: "team" }, logo(t), el("div", {}, t.name, el("small", {}, t.starter ?? "")))),
-        el("td", { class: "num" }, el("span", { class: `tier-chip tier-${t.tier}`, text: t.tier, title: TIER_NAMES[t.tier] }), el("span", { class: "rating", text: fmt.pts(t.rating) })),
+        el("td", { class: "num", text: labels[t.team].text }),
+        el("td", { class: "chg" }, healthy ? null : change(t)),
+        el("td", {}, el("div", { class: "team" }, logo(t), el("div", {}, t.name, el("small", {}, healthy ? "" : t.starter ?? "")))),
+        el("td", { class: "num" }, healthy ? null : el("span", { class: `tier-chip tier-${t.tier}`, text: t.tier, title: TIER_NAMES[t.tier] }), el("span", { class: "rating", text: fmt.pts(t.rating) })),
         el("td", { class: "range-col" }, rangeBar(t, lo, hi)),
         el("td", { class: "num", text: fmt.record(t) }),
         el("td", { class: "num hide-sm", text: t.strength_of_record_rank }),
@@ -116,10 +141,10 @@ function renderRankings() {
         el("td", { class: "num hide-sm", text: fmt.pct(t.odds.win_super_bowl) }),
         el("td", { class: "num hide-md " + (vd > 1 ? "up" : vd < -1 ? "down" : "flat"), text: vd == null ? "–" : fmt.pts(vd) }),
       );
-      const open = () => showDetail(t);
+      const open = () => showDetail(t.full);
       tr.addEventListener("click", open);
       tr.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), open()));
-      if (!state.notes || !t.note) return [tr];
+      if (!showNotes || !t.note) return [tr];
       const noteRow = el("tr", { class: "note-row" }, el("td", { colspan: "10", text: t.note }));
       noteRow.addEventListener("click", open);
       return [tr, noteRow];
@@ -166,7 +191,7 @@ function renderGames() {
       return el(
         "tr",
         {},
-        el("td", {}, el("div", { class: "team" }, logo(away), `${away.abbr} @ ${home.abbr}`, logo(home))),
+        el("td", {}, el("div", { class: "team" }, logo(away), `${away.abbr} @ ${home.abbr}`, logo(home), g.starter_warning ? el("span", { class: "warn", role: "img", title: g.starter_warning, "aria-label": g.starter_warning, text: "⚠" }) : null)),
         el("td", { class: "num", text: projected }),
         el("td", { class: "num", text: fmt.pts(g.model_line) }),
         el("td", { class: "num", text: g.market_line == null ? "–" : fmt.pts(g.market_line) }),
@@ -291,6 +316,72 @@ function renderUnits() {
   );
 }
 
+function grade(games) {
+  const out = { n: games.length, model: 0, vegas: 0, decided: 0, missM: 0, missV: 0, w: 0, l: 0, p: 0 };
+  for (const g of games) {
+    const actual = g.home_score - g.away_score;
+    out.missM += Math.abs(g.model_line - actual) / games.length;
+    out.missV += Math.abs(g.market_line - actual) / games.length;
+    if (actual !== 0) {
+      out.decided++;
+      out.model += g.model_line * actual > 0;
+      out.vegas += g.market_line * actual > 0;
+    }
+    const side = (g.model_line - g.market_line) * (actual - g.market_line);
+    if (side > 0) out.w++; else if (side < 0) out.l++; else out.p++;
+  }
+  return out;
+}
+
+const spreadRecord = (r) => `${r.w}-${r.l}${r.p ? "-" + r.p : ""}`;
+
+function renderRecord() {
+  const games = state.history.filter((g) => g.season === state.data.season && g.home_score != null && g.market_line != null);
+  const summary = $("#record-summary");
+  if (!games.length) {
+    summary.replaceChildren(el("p", { class: "note", text: "No graded predictions yet this season." }));
+    return;
+  }
+  const weeks = [...new Set(games.map((g) => g.week))].sort((a, b) => b - a);
+  state.week ??= weeks[0];
+  const share = (k, n) => Math.round((100 * k) / n) + "%";
+  const all = grade(games);
+  summary.replaceChildren(
+    stat(`${share(all.model, all.decided)} vs ${share(all.vegas, all.decided)}`, "winners picked, model vs Vegas"),
+    stat(`${all.missM.toFixed(2)} vs ${all.missV.toFixed(2)}`, "average miss in points"),
+    stat(spreadRecord(all), "against the closing spread"),
+    stat(String(all.n), "games graded"),
+  );
+  $("#record-weeks tbody").replaceChildren(
+    ...weeks.map((week) => {
+      const r = grade(games.filter((g) => g.week === week));
+      const cell = (text, cls = "") => el("td", { class: "num " + cls, text });
+      const tr = el("tr", { class: "row" + (week === state.week ? " picked" : ""), tabindex: "0" },
+        el("td", { text: "Week " + week }), cell(r.n),
+        cell(`${r.model}/${r.decided}`), cell(`${r.vegas}/${r.decided}`),
+        cell(r.missM.toFixed(1), r.missM < r.missV ? "up" : ""), cell(r.missV.toFixed(1)), cell(spreadRecord(r)));
+      const pick = () => { state.week = week; renderRecord(); };
+      tr.addEventListener("click", pick);
+      tr.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), pick()));
+      return tr;
+    }),
+  );
+  const abbr = Object.fromEntries(state.data.teams.map((t) => [t.team, t.abbr]));
+  $("#record-title").textContent = `Week ${state.week} games`;
+  $("#record-games tbody").replaceChildren(
+    ...games.filter((g) => g.week === state.week).map((g) => {
+      const actual = g.home_score - g.away_score;
+      const m = Math.abs(g.model_line - actual), v = Math.abs(g.market_line - actual);
+      return el("tr", {},
+        el("td", { text: `${abbr[g.away]} ${g.away_score}, ${abbr[g.home]} ${g.home_score}` }),
+        el("td", { class: "num", text: fmt.pts(g.model_line) }),
+        el("td", { class: "num", text: fmt.pts(g.market_line) }),
+        el("td", { class: "num", text: fmt.pts(actual) }),
+        el("td", { class: "num " + (m < v ? "up" : ""), text: m < v ? "Model" : v < m ? "Vegas" : "Even" }));
+    }),
+  );
+}
+
 function setView(view) {
   document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
   document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "view-" + view));
@@ -306,6 +397,12 @@ function init(data) {
   renderTiers();
   renderGames();
   renderUnits();
+  renderRecord();
+  document.querySelectorAll(".segmented button").forEach((b) => b.addEventListener("click", () => {
+    state.mode = b.dataset.mode;
+    document.querySelectorAll(".segmented button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderRankings();
+  }));
   document.querySelectorAll("#units-table th[data-unit]").forEach((th) => {
     const sort = () => {
       // Numbers start best-first, names A-Z; clicking again flips.
@@ -343,12 +440,19 @@ function init(data) {
   let saved = null;
   try { saved = localStorage.getItem("view"); } catch (e) { /* ignore */ }
   const wanted = location.hash.slice(1) || saved;
-  setView(["rankings", "tiers", "units", "games", "method"].includes(wanted) ? wanted : "rankings");
+  setView(["rankings", "tiers", "units", "games", "record", "method"].includes(wanted) ? wanted : "rankings");
 }
 
 fetch("rankings.json", { cache: "no-cache" })
   .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-  .then(init)
+  .then(async (data) => {
+    // The track record is extra: the page works without it.
+    try {
+      const r = await fetch("history.json", { cache: "no-cache" });
+      if (r.ok) state.history = (await r.json()).games;
+    } catch (e) { /* leave it empty */ }
+    init(data);
+  })
   .catch((err) => {
     $("#subtitle").textContent = "";
     const box = $("#error");

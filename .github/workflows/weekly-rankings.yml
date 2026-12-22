@@ -58,19 +58,19 @@ jobs:
 
       - name: Commit if the rankings changed
         run: |
-          if git diff --quiet -I '"generated":' -- site/rankings.json; then
+          if git diff --quiet -I '"generated":' -- site/rankings.json site/history.json; then
             echo "No change."
             exit 0
           fi
           week=$(python -c "import json; print(json.load(open('site/rankings.json'))['through_week'])")
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add site/rankings.json
+          git add site/rankings.json site/history.json
           if [ "$(date -u +%u)" = "6" ]; then
             git commit -m "Rankings through week ${week}, updated with injury reports"
           else
             git commit -m "Rankings through week ${week}"
           fi
-          # Code may have been pushed while this ran; only the rankings file is ours.
+          # Code may have been pushed while this ran; only the data files are ours.
           git pull --rebase origin main
           git push

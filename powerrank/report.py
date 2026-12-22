@@ -19,6 +19,9 @@ RANGE_Z = 1.2816
 # rating of the top 14.
 SOR_REFERENCE_TEAMS = 14
 N_DRAWS = 10_000
+# Points of disagreement with Vegas that make a projected starter suspect:
+# QB_GAP when a QB adjustment of QB_PULL+ points the same way, else BIG_GAP.
+QB_GAP, QB_PULL, BIG_GAP = 3.0, 2.0, 6.0
 
 
 def this_week(
@@ -57,6 +60,23 @@ def this_week(
         "qb_points": with_qb - model.ratings()[team],
         "injury_points": injury,
     }
+
+
+def starter_warning(line: float, market_line: float | None, home_qb: float, away_qb: float) -> str | None:
+    """Why a game's projected starters deserve a second look, or None. A line
+    far from Vegas's often means one side has the wrong quarterback: either the
+    model marked a team down for a backup and Vegas didn't, or the split is so
+    big that Vegas probably knows about a change the model doesn't. Only a
+    flag: it never changes a rating."""
+    if market_line is None:
+        return None
+    gap = line - market_line
+    pull = home_qb - away_qb
+    if abs(gap) >= QB_GAP and abs(pull) >= QB_PULL and gap * pull > 0:
+        return "The model's quarterback adjustment pulls this line away from Vegas. Check who is starting."
+    if abs(gap) >= BIG_GAP:
+        return "The model and Vegas are far apart here. Vegas may know about a lineup change the model doesn't."
+    return None
 
 
 def ranks(values: dict[str, float], reverse: bool = True) -> dict[str, int]:
@@ -263,6 +283,7 @@ def build(
             "model_line": round(line, 1),
             "home_win_probability": round(win_probability(line, calibration["game_sd"]), 3),
             "market_line": g.spread_line,
+            "starter_warning": starter_warning(line, g.spread_line, now[g.home]["qb_points"], now[g.away]["qb_points"]),
             **projection,
         })
 

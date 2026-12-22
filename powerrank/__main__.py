@@ -11,7 +11,7 @@ from pathlib import Path
 
 import polars as pl
 
-from powerrank import backtest, injuries, notes, preseason, report, rosters, uncertainty
+from powerrank import backtest, injuries, notes, preseason, report, rosters, track, uncertainty
 from powerrank.data import Game, load_games
 from powerrank.models import MODELS, RatingModel
 from powerrank.models.epa import (
@@ -257,9 +257,13 @@ def cmd_rank(args: argparse.Namespace, games: list[Game]) -> None:
                 line += (f"   projected {m['away']} {ps['away']:.0f}, {m['home']} {ps['home']:.0f}"
                          f"  (total {m['model_total']:.1f}, market {vegas_total})")
             print(line)
+            if m["starter_warning"]:
+                print(f"       ^ {m['starter_warning']}")
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(data, indent=2) + "\n")
+    history = args.out.with_name("history.json")
+    track.save(history, track.update(track.load(history), data, games))
     counts = data["note_counts"]
     print(f"\nnotes: {counts['ai']} written by Claude, {counts['template']} from templates, {counts['reused']} reused")
     print(f"wrote {args.out}")
