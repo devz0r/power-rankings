@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T11:32:29+00:00",
+  "generated": "2026-12-22T11:59:32+00:00",
   "season": 2026,
   "through_week": 15,
   "next_week": 16,
@@ -851,7 +851,7 @@
         "opponent_rating": -3.2
       },
       "remaining_schedule": 0.63,
-      "remaining_schedule_rank": 11,
+      "remaining_schedule_rank": 10,
       "chance_best": 0.015,
       "chance_top5": 0.152,
       "odds": {
@@ -2411,7 +2411,7 @@
         "opponent_rating": -5.1
       },
       "remaining_schedule": 0.63,
-      "remaining_schedule_rank": 10,
+      "remaining_schedule_rank": 11,
       "chance_best": 0.0,
       "chance_top5": 0.0,
       "odds": {
@@ -2518,6 +2518,7 @@
       "model_line": -5.6,
       "home_win_probability": 0.34,
       "market_line": -7.0,
+      "starter_warning": null,
       "model_total": 39.6,
       "market_total": 36.5,
       "projected_score": {
@@ -2535,6 +2536,7 @@
       "model_line": 4.7,
       "home_win_probability": 0.636,
       "market_line": 3.5,
+      "starter_warning": null,
       "model_total": 48.4,
       "market_total": 49.5,
       "projected_score": {
@@ -2552,6 +2554,7 @@
       "model_line": -1.8,
       "home_win_probability": 0.447,
       "market_line": -3.0,
+      "starter_warning": null,
       "model_total": 49.0,
       "market_total": 51.5,
       "projected_score": {
@@ -2569,6 +2572,7 @@
       "model_line": 3.4,
       "home_win_probability": 0.601,
       "market_line": 3.5,
+      "starter_warning": null,
       "model_total": 42.3,
       "market_total": 40.5,
       "projected_score": {
@@ -2586,6 +2590,7 @@
       "model_line": -4.7,
       "home_win_probability": 0.363,
       "market_line": -7.0,
+      "starter_warning": null,
       "model_total": 45.7,
       "market_total": 53.5,
       "projected_score": {
@@ -2603,6 +2608,7 @@
       "model_line": 5.6,
       "home_win_probability": 0.662,
       "market_line": 7.0,
+      "starter_warning": null,
       "model_total": 42.1,
       "market_total": 41.5,
       "projected_score": {
@@ -2620,6 +2626,7 @@
       "model_line": 5.4,
       "home_win_probability": 0.655,
       "market_line": 6.5,
+      "starter_warning": null,
       "model_total": 45.0,
       "market_total": 44.5,
       "projected_score": {
@@ -2637,6 +2644,7 @@
       "model_line": -3.1,
       "home_win_probability": 0.409,
       "market_line": -3.0,
+      "starter_warning": null,
       "model_total": 42.2,
       "market_total": 42.5,
       "projected_score": {
@@ -2654,6 +2662,7 @@
       "model_line": 3.5,
       "home_win_probability": 0.603,
       "market_line": 3.0,
+      "starter_warning": null,
       "model_total": 39.5,
       "market_total": 40.5,
       "projected_score": {
@@ -2671,6 +2680,7 @@
       "model_line": -2.2,
       "home_win_probability": 0.436,
       "market_line": -4.5,
+      "starter_warning": null,
       "model_total": 37.2,
       "market_total": 41.5,
       "projected_score": {
@@ -2688,6 +2698,7 @@
       "model_line": 0.6,
       "home_win_probability": 0.518,
       "market_line": 1.5,
+      "starter_warning": null,
       "model_total": 40.9,
       "market_total": 40.5,
       "projected_score": {
@@ -2705,6 +2716,7 @@
       "model_line": -1.9,
       "home_win_probability": 0.443,
       "market_line": -3.0,
+      "starter_warning": null,
       "model_total": 40.8,
       "market_total": 42.5,
       "projected_score": {
@@ -2722,6 +2734,7 @@
       "model_line": 1.7,
       "home_win_probability": 0.552,
       "market_line": 2.5,
+      "starter_warning": null,
       "model_total": 47.3,
       "market_total": 51.5,
       "projected_score": {
@@ -2739,6 +2752,7 @@
       "model_line": -2.0,
       "home_win_probability": 0.44,
       "market_line": -3.0,
+      "starter_warning": null,
       "model_total": 47.9,
       "market_total": 47.5,
       "projected_score": {
@@ -2756,6 +2770,7 @@
       "model_line": -4.9,
       "home_win_probability": 0.358,
       "market_line": -3.5,
+      "starter_warning": null,
       "model_total": 51.1,
       "market_total": 53.5,
       "projected_score": {
@@ -2773,6 +2788,7 @@
       "model_line": 9.6,
       "home_win_probability": 0.761,
       "market_line": 6.0,
+      "starter_warning": null,
       "model_total": 51.9,
       "market_total": 49.5,
       "projected_score": {
@@ -2782,8 +2798,8 @@
     }
   ],
   "note_counts": {
-    "reused": 9,
-    "ai": 23,
+    "reused": 32,
+    "ai": 0,
     "template": 0
   }
 }
