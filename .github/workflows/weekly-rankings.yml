@@ -12,6 +12,9 @@ name: Weekly rankings
 # A run with nothing new commits nothing.
 on:
   schedule:
+    # Early and off the hour: GitHub starts busy-time jobs hours late.
+    - cron: "17 10 * * 2"
+    - cron: "47 12 * * 2"
     - cron: "0 15 * * 2"
     - cron: "0 21 * * 2"
     - cron: "0 15 * * 3"

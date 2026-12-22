@@ -211,7 +211,11 @@ def cmd_rank(args: argparse.Namespace, games: list[Game]) -> None:
             pass
     client = None if args.no_ai else notes.make_client()
     try:
-        available = rosters.QbAvailability(rosters.load_rosters(season, refresh=args.refresh))
+        plays = {
+            (team, qb): n for team, qb, n in inputs.qb_games.filter(pl.col("season") == season)
+            .group_by("team", "qb").agg(pl.col("plays").sum()).iter_rows()
+        }
+        available = rosters.QbAvailability(rosters.load_rosters(season, refresh=args.refresh), plays)
     except Exception as exc:  # rosters only refine projections; rank without them
         print(f"rosters unavailable ({type(exc).__name__}: {exc}); using schedule's projected starters")
         available = None

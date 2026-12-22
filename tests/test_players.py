@@ -141,3 +141,21 @@ def test_later_weeks_use_the_latest_published_roster():
     available = roster([(2026, 7, "PHI", "hurts", "Jalen Hurts", "RES")])
     assert available.is_out(2026, 9, "PHI", "hurts")
     assert not available.is_out(2026, 9, "PHI", None)
+
+
+def test_game_day_inactive_does_not_carry_into_the_next_week():
+    available = roster([
+        (2026, 15, "JAX", "lawrence", "Trevor Lawrence", "INA"),
+        (2026, 15, "JAX", "ewers", "Quinn Ewers", "ACT"),
+    ])
+    assert available.is_out(2026, 15, "JAX", "lawrence")
+    assert not available.is_out(2026, 16, "JAX", "lawrence")
+
+
+def test_replacement_without_starts_is_the_qb_who_has_played():
+    available = roster([
+        (2026, 16, "JAX", "bradley", "Carter Bradley", "ACT"),
+        (2026, 16, "JAX", "ewers", "Quinn Ewers", "ACT"),
+    ])
+    available.plays = {("JAX", "ewers"): 25}
+    assert available.replacement(2026, 16, "JAX", []) == "ewers"

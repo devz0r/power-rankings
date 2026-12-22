@@ -3,7 +3,10 @@
 The schedule's projected starter can lag behind the news: a QB placed on
 injured reserve can stay listed for the next game. nflverse's weekly rosters
 carry each player's status, so a projected starter who isn't active that week
-is replaced by the active QB with the most starts for the team this season.
+is replaced by the active QB with the most starts for the team this season
+(then the most plays). Until the coming week's roster is published the latest
+one is used; a game-day "inactive" from it applied to that game only, while
+injured reserve carries over.
 Past games keep their real starters.
 """
 
@@ -18,6 +21,8 @@ import polars as pl
 from powerrank.data import CACHE_DIR, CACHE_MAX_AGE_HOURS, TEAM_ALIASES, Game
 
 ACTIVE = "ACT"
+# Inactive for one game: says nothing about the next one.
+GAME_DAY_INACTIVE = "INA"
 
 
 def load_rosters(season: int, refresh: bool = False) -> pl.DataFrame:
@@ -40,7 +45,9 @@ def load_rosters(season: int, refresh: bool = False) -> pl.DataFrame:
 
 
 class QbAvailability:
-    def __init__(self, rosters: pl.DataFrame):
+    def __init__(self, rosters: pl.DataFrame, plays: dict[tuple[str, str], int] | None = None):
+        # (team, qb) -> plays this season, to choose among QBs without a listed start.
+        self.plays = plays or {}
         self.status: dict[tuple[int, int, str, str], str] = {}
         self.names: dict[str, str] = {}
         self.latest_week: dict[tuple[int, str], int] = {}
@@ -62,13 +69,17 @@ class QbAvailability:
         w = self._week(season, week, team)
         if w is None or qb is None:
             return False
-        return self.status.get((season, w, team, qb)) != ACTIVE
+        return not self._available(self.status.get((season, w, team, qb)), w, week)
+
+    @staticmethod
+    def _available(status: str | None, roster_week: int, week: int) -> bool:
+        return status == ACTIVE or (status == GAME_DAY_INACTIVE and roster_week < week)
 
     def active(self, season: int, week: int, team: str) -> list[str]:
         w = self._week(season, week, team)
         if w is None:
             return []
-        return [q for (s, wk, t, q), st in self.status.items() if (s, wk, t) == (season, w, team) and st == ACTIVE]
+        return [q for (s, wk, t, q), st in self.status.items() if (s, wk, t) == (season, w, team) and self._available(st, w, week)]
 
     def replacement(self, season: int, week: int, team: str, played: list[Game]) -> str | None:
         """The active QB with the most starts for the team this season (most recent breaks ties)."""
@@ -82,7 +93,7 @@ class QbAvailability:
                     last_start[qb] = g.week
         if starts:
             return max(starts, key=lambda q: (starts[q], last_start[q]))
-        return sorted(active)[0] if active else None
+        return max(sorted(active), key=lambda q: self.plays.get((team, q), 0)) if active else None
 
 
 def correct_starters(games: list[Game], available: QbAvailability) -> list[Game]:
