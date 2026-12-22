@@ -1,4 +1,5 @@
 import itertools
+from dataclasses import replace
 
 import pytest
 
@@ -28,6 +29,26 @@ def test_tracker_recovers_points_scored_and_allowed():
     for team in OFFENSE:
         assert tracker.ratings[team]["off_pts"] == pytest.approx(OFFENSE[team] - sum(OFFENSE.values()) / 4, abs=0.6)
         assert tracker.ratings[team]["def_pts"] == pytest.approx(DEFENSE[team] - sum(DEFENSE.values()) / 4, abs=0.6)
+
+
+def test_ratings_carry_over_to_the_right_teams_when_the_league_grows():
+    tracker = T.ScoringTracker(prior_games=0.01, carryover=0.5)
+    T.replay(tracker, season())
+    before = {t: r["off_pts"] for t, r in tracker.ratings.items()}
+    tracker.update_week(season()[:1])  # leaves the ratings unsolved
+    tracker.start_season(2021, {*OFFENSE, "AAB"})
+    assert tracker.ratings["AAB"]["off_pts"] == pytest.approx(0.0, abs=0.1)
+    for team in OFFENSE:
+        assert tracker.ratings[team]["off_pts"] == pytest.approx(before[team] / 2, abs=0.2)
+
+
+def test_level_uses_only_the_latest_games():
+    tracker = T.ScoringTracker(window=60)
+    old = [replace(g, home_score=50, away_score=50) for g in season() * 5]
+    new = [replace(g, home_score=20, away_score=10) for g in season() * 5]
+    T.replay(tracker, old)
+    tracker.update_week(new)
+    assert tracker.level == 30.0
 
 
 def test_level_follows_recent_scoring():

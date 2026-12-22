@@ -15,6 +15,7 @@ one combined measure is used. Injury reports start in 2009 and snap counts in
 from __future__ import annotations
 
 import time
+from bisect import bisect_left
 from collections import defaultdict
 
 import polars as pl
@@ -67,25 +68,33 @@ def load_raw(seasons: range, refresh: bool = False) -> tuple[pl.DataFrame, pl.Da
 def build_index(injuries: pl.DataFrame, snaps: pl.DataFrame, players: pl.DataFrame) -> dict[tuple[int, int, str], float]:
     """(season, week, team) -> total recent snap share of players ruled out."""
     gsis_to_pfr = dict(players.iter_rows())
-    share: dict[tuple[str, int, int], dict[str, tuple[float, float]]] = defaultdict(dict)
-    for season, week, team, pfr, off, dfn in snaps.iter_rows():
-        share[(TEAM_ALIASES.get(team, team), season, week)][pfr] = (off or 0.0, dfn or 0.0)
+    out = [
+        (season, week, TEAM_ALIASES.get(team, team), gsis_to_pfr[gsis], position)
+        for season, week, team, gsis, position, _status in injuries.filter(
+            pl.col("report_status").is_in(UNAVAILABLE) & pl.col("position").is_in(OFFENSE + DEFENSE)
+        ).iter_rows()
+        if gsis in gsis_to_pfr
+    ]
+    snaps = snaps.with_columns(pl.col("team").replace(TEAM_ALIASES))
     team_games: dict[str, list[tuple[int, int]]] = defaultdict(list)
-    for team, season, week in sorted(share):
+    for team, season, week in snaps.select("team", "season", "week").unique().sort("team", "season", "week").iter_rows():
         team_games[team].append((season, week))
+    # Most snap rows belong to players who were never ruled out; skip them.
+    share = {
+        (team, season, week, pfr): (off or 0.0, dfn or 0.0)
+        for season, week, team, pfr, off, dfn in snaps.filter(
+            pl.col("pfr_player_id").is_in(list({pfr for *_, pfr, _ in out}))
+        ).iter_rows()
+    }
 
     index: dict[tuple[int, int, str], float] = defaultdict(float)
-    out = injuries.filter(pl.col("report_status").is_in(UNAVAILABLE))
-    for season, week, team, gsis, position, _status in out.iter_rows():
-        pfr = gsis_to_pfr.get(gsis)
-        team = TEAM_ALIASES.get(team, team)
-        if position not in OFFENSE + DEFENSE or pfr is None:
-            continue
-        recent = [g for g in team_games[team] if g < (season, week)][-RECENT_GAMES:]
+    for season, week, team, pfr, position in out:
+        before = bisect_left(team_games[team], (season, week))
+        recent = team_games[team][max(0, before - RECENT_GAMES) : before]
         if not recent:
             continue
         side = 0 if position in OFFENSE else 1
-        index[(season, week, team)] += sum(share[(team, *g)].get(pfr, (0.0, 0.0))[side] for g in recent) / len(recent)
+        index[(season, week, team)] += sum(share.get((team, *g, pfr), (0.0, 0.0))[side] for g in recent) / len(recent)
     return dict(index)
 
 

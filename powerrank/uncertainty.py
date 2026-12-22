@@ -28,13 +28,11 @@ def calibrate(model: RatingModel, games: list[Game], seasons: range) -> dict:
     """Replay `games` with `model` and return game noise and rating sd by week."""
     played = [g for g in games if g.played and g.game_type == "REG" and g.season < seasons.stop]
     snapshots: dict[tuple[int, int], tuple[dict[str, float], float]] = {}
-    current = None
-    for season, week, week_games in backtest.group_weeks(played):
-        if season != current:
-            model.start_season(season, {t for g in played if g.season == season for t in (g.home, g.away)})
-            current = season
-        snapshots[(season, week)] = (model.ratings(), model.hfa.value)
-        model.update_week(week_games)
+    for season, teams, weeks in backtest.group_seasons(played):
+        model.start_season(season, teams)
+        for week, week_games in weeks:
+            snapshots[(season, week)] = (model.ratings(), model.hfa.value)
+            model.update_week(week_games)
 
     by_season: dict[int, list[Game]] = {}
     for g in played:

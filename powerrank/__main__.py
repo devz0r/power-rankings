@@ -24,7 +24,7 @@ from powerrank.models.epa import (
 )
 from powerrank.models import totals
 from powerrank.models.qb import QbTracker
-from powerrank.pbp import FIRST_SEASON, load_qb_games, load_team_games
+from powerrank.pbp import FIRST_SEASON, load_tables
 from powerrank.teams import load_teams
 
 DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "site" / "rankings.json"
@@ -53,10 +53,10 @@ class Inputs:
 
 def load_inputs(games: list[Game], refresh: bool) -> Inputs:
     last = max(g.season for g in games if g.played)
-    seasons = range(FIRST_SEASON, last + 1)
+    tables = load_tables(range(FIRST_SEASON, last + 1), refresh=refresh)
     return Inputs(
-        stats=TeamGameStats(load_team_games(seasons, refresh=refresh)),
-        qb_games=load_qb_games(seasons, refresh=refresh),
+        stats=TeamGameStats(tables["team_games"]),
+        qb_games=tables["qb_games"],
         injuries=injuries.load_index(last, refresh=refresh),
     )
 

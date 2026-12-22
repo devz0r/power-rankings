@@ -80,7 +80,9 @@ def starter_warning(line: float, market_line: float | None, home_qb: float, away
 
 
 def ranks(values: dict[str, float], reverse: bool = True) -> dict[str, int]:
-    order = sorted(values, key=values.get, reverse=reverse)
+    # Exact ties (e.g. identical remaining schedules) go alphabetically instead
+    # of to floating-point dust.
+    order = sorted(sorted(values), key=lambda t: round(values[t], 9), reverse=reverse)
     return {t: i + 1 for i, t in enumerate(order)}
 
 

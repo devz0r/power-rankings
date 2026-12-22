@@ -40,6 +40,7 @@ import polars as pl
 
 from powerrank.data import Game
 from powerrank.models.base import RatingModel
+from powerrank.models.normal_equations import OffenseDefenseRidge
 from powerrank.models.ridge import RidgeMarginModel
 
 WEIGHTS_PATH = Path(__file__).with_name("epa_weights.json")
@@ -132,10 +133,10 @@ class EpaModel(RatingModel):
             neutralize_fumbles if neutralize_fumbles is not None else params.get("neutralize_fumbles", True)
         )
         if stats is None:
-            from powerrank.pbp import FIRST_SEASON, load_team_games
+            from powerrank.pbp import FIRST_SEASON, load_tables
             from datetime import date
 
-            stats = TeamGameStats(load_team_games(range(FIRST_SEASON, date.today().year + 1)))
+            stats = TeamGameStats(load_tables(range(FIRST_SEASON, date.today().year + 1))["team_games"])
         self.stats = stats
         # A powerrank.preseason.Preseason. When set, it supplies each team's
         # starting point and how strongly to hold it, replacing `carryover`,
@@ -157,8 +158,9 @@ class EpaModel(RatingModel):
         self._teams: list[str] = []
         self._season = 0
         self._fumble_epa = -2.0
-        self._obs: dict[str, list[tuple[str, str, int, float, float, int]]] = {}
-        self._week_index = 0
+        # (offense, defense, side, EPA per play, plays) for every game this season.
+        self._obs: dict[str, list[tuple[str, str, int, float, float]]] = {}
+        self._ridge: dict[str, OffenseDefenseRidge] = {}
         self._st: dict[str, dict[str, list[float]]] = {}
         self.missing_games: list[str] = []
 
@@ -170,7 +172,6 @@ class EpaModel(RatingModel):
         self._fumble_epa = self.stats.fumble_epa(season)
         self._teams = sorted(teams)
         self._obs = {c: [] for c in PLAY_COMPONENTS}
-        self._week_index = 0
         self._st = {t: {c: [] for c in GAME_COMPONENTS} for t in self._teams}
         self._team_qbs = {t: {} for t in self._teams}
         self._qb_prior = {}
@@ -179,6 +180,7 @@ class EpaModel(RatingModel):
             self._prior = projected
             self._strength = dict(self.preseason.strengths)
             self.margin.set_prior({t: projected[t]["margin"] for t in self._teams}, self._strength["margin"])
+            self._start_ridges()
             self._fit()
             return
 
@@ -201,28 +203,37 @@ class EpaModel(RatingModel):
                 self._strength[f] = self.prior_plays * self.prior_scale.get(f, 1.0)
         for comp in GAME_COMPONENTS:
             self._strength[comp] = self.st_prior_games
+        self._start_ridges()
         self._fit()
 
     def update_week(self, games: list[Game]) -> None:
         if self.qbs is not None:
             self._update_qbs(games)
         self.margin.update_week(games)
+        seen = {c: len(obs) for c, obs in self._obs.items()}
         for g in games:
             rows = self.stats.by_game.get(g.game_id)
             if not rows:
                 self.missing_games.append(g.game_id)
                 continue
             self._absorb(g, rows)
-        self._week_index += 1
+        for comp, ridge in self._ridge.items():
+            if self.half_life:
+                ridge.fade(0.5 ** (1 / self.half_life))
+            ridge.add(self._obs[comp][seen[comp] :])
         self._fit()
 
     def ratings(self) -> dict[str, float]:
         """Strength with the mix of QBs the team has actually played."""
-        return {t: sum(self.weights.get(f, 0.0) * v for f, v in fs.items()) for t, fs in self._features.items()}
+        return {t: self.rating(t) for t in self._features}
+
+    def rating(self, team: str) -> float:
+        return sum(self.weights.get(f, 0.0) * v for f, v in self._features.get(team, {}).items())
 
     def predict(self, game: Game) -> float:
         adjustments = self.game_adjustments(game)
-        return super().predict(game) + sum(self.weights.get(k, 0.0) * v for k, v in adjustments.items())
+        margin = self.rating(game.home) - self.rating(game.away) + self.home_field(game)
+        return margin + sum(self.weights.get(k, 0.0) * v for k, v in adjustments.items())
 
     def game_adjustments(self, game: Game) -> dict[str, float]:
         """Home minus away for each game-specific adjustment."""
@@ -258,7 +269,7 @@ class EpaModel(RatingModel):
 
     def rating_with(self, team: str, qb: str | None) -> float:
         """Team strength in points with this QB starting."""
-        return self.ratings()[team] + self.weights.get("qb", 0.0) * self.qb_adjustment(team, qb)
+        return self.rating(team) + self.weights.get("qb", 0.0) * self.qb_adjustment(team, qb)
 
     def primary_qb(self, team: str) -> str | None:
         """The QB with the most plays for this team this season."""
@@ -323,53 +334,35 @@ class EpaModel(RatingModel):
             if plays <= 0 or offense not in self._st or defense not in self._st:
                 continue
             side = 0 if game.neutral else (1 if offense == game.home else -1)
-            self._obs[kind].append((offense, defense, side, epa / plays, plays, self._week_index))
+            self._obs[kind].append((offense, defense, side, epa / plays, plays))
             if kind == "pass":
-                self._obs["int"].append((offense, defense, side, int_epa / plays, plays, self._week_index))
+                self._obs["int"].append((offense, defense, side, int_epa / plays, plays))
 
         for team in (game.home, game.away):
             if team in self._st:
                 self._st[team]["st_kick"].append(kick.get(team, 0.0))
                 self._st[team]["st_return"].append(ret.get(team, 0.0))
 
+    def _start_ridges(self) -> None:
+        self._ridge = {
+            comp: OffenseDefenseRidge(
+                self._teams,
+                [self._prior[t][f"off_{comp}"] for t in self._teams],
+                [self._prior[t][f"def_{comp}"] for t in self._teams],
+                self._strength[f"off_{comp}"],
+                self._strength[f"def_{comp}"],
+            )
+            for comp in PLAY_COMPONENTS
+        }
+
     def _fit(self) -> None:
         teams = self._teams
-        n = len(teams)
-        index = {t: i for i, t in enumerate(teams)}
         features: dict[str, dict[str, float]] = {t: {} for t in teams}
 
-        for comp in PLAY_COMPONENTS:
-            obs = self._obs[comp]
-            prior_off = np.array([self._prior[t][f"off_{comp}"] for t in teams])
-            prior_def = np.array([self._prior[t][f"def_{comp}"] for t in teams])
-            # Unknowns: [mean, home edge, offense x n, defense x n].
-            k = 2 + 2 * n
-            penalty = np.empty(k)
-            penalty[:2] = 1e-6
-            penalty[2 : 2 + n] = self._strength[f"off_{comp}"]
-            penalty[2 + n :] = self._strength[f"def_{comp}"]
-            target = np.concatenate([[0.0, 0.0], prior_off, prior_def])
-            a = np.diag(penalty)
-            b = penalty * target
-            if obs:
-                x = np.zeros((len(obs), k))
-                y = np.empty(len(obs))
-                w = np.empty(len(obs))
-                for row, (offense, defense, side, value, plays, week) in enumerate(obs):
-                    x[row, 0] = 1.0
-                    x[row, 1] = side
-                    x[row, 2 + index[offense]] = 1.0
-                    x[row, 2 + n + index[defense]] = 1.0
-                    y[row] = value
-                    w[row] = plays * self._decay(week)
-                a = a + x.T @ (x * w[:, None])
-                b = b + x.T @ (w * y)
-            solution = np.linalg.solve(a, b)
-            off = solution[2 : 2 + n] - solution[2 : 2 + n].mean()
-            dfn = solution[2 + n :] - solution[2 + n :].mean()
-            for t in teams:
-                features[t][f"off_{comp}"] = float(off[index[t]])
-                features[t][f"def_{comp}"] = float(dfn[index[t]])
+        for comp, ridge in self._ridge.items():
+            for t, (off, dfn) in ridge.solve().items():
+                features[t][f"off_{comp}"] = off
+                features[t][f"def_{comp}"] = dfn
 
         for comp in GAME_COMPONENTS:
             strength = self._strength[comp]
@@ -378,7 +371,7 @@ class EpaModel(RatingModel):
                 / (len(self._st[t][comp]) + strength)
                 for t in teams
             }
-            mean = sum(values.values()) / n
+            mean = sum(values.values()) / len(teams)
             for t in teams:
                 features[t][comp] = values[t] - mean
 
@@ -386,12 +379,6 @@ class EpaModel(RatingModel):
         for t in teams:
             features[t]["margin"] = margin.get(t, 0.0)
         self._features = features
-
-
-    def _decay(self, week_index: int) -> float:
-        if not self.half_life:
-            return 1.0
-        return 0.5 ** ((self._week_index - 1 - week_index) / self.half_life)
 
 
 def fit_weights(model: EpaModel, games: list[Game], seasons: range) -> tuple[dict[str, float], list[tuple]]:

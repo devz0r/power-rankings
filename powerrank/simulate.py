@@ -15,7 +15,6 @@ already played use their real results.
 
 from __future__ import annotations
 
-from collections import defaultdict
 from dataclasses import dataclass
 
 import numpy as np
@@ -58,28 +57,24 @@ def simulate(
     delta = rng.normal(0.0, rating_sd, (n_sims, n))
 
     # Results: wins (ties count half) overall, in division and in conference,
-    # and head-to-head wins between every pair.
-    wins = np.zeros((n_sims, n))
-    games_played = np.zeros(n)
-    div_wins, div_games = np.zeros((n_sims, n)), np.zeros(n)
-    conf_wins, conf_games = np.zeros((n_sims, n)), np.zeros(n)
-    h2h = np.zeros((n_sims, n, n))
+    # and head-to-head wins between every pair. The last axis is simulations.
+    wins, games_played = np.zeros((n, n_sims)), np.zeros(n)
+    div_wins, div_games = np.zeros((n, n_sims)), np.zeros(n)
+    conf_wins, conf_games = np.zeros((n, n_sims)), np.zeros(n)
+    h2h = np.zeros((n, n, n_sims))
 
     def add(h: int, a: int, home_result: np.ndarray | float) -> None:
-        away_result = 1.0 - home_result
-        wins[:, h] += home_result
-        wins[:, a] += away_result
-        games_played[[h, a]] += 1
-        h2h[:, h, a] += home_result
-        h2h[:, a, h] += away_result
+        tallies = [(wins, games_played)]
         if div[h] == div[a]:
-            div_wins[:, h] += home_result
-            div_wins[:, a] += away_result
-            div_games[[h, a]] += 1
+            tallies.append((div_wins, div_games))
         if conf[h] == conf[a]:
-            conf_wins[:, h] += home_result
-            conf_wins[:, a] += away_result
-            conf_games[[h, a]] += 1
+            tallies.append((conf_wins, conf_games))
+        for won, games in tallies:
+            won[h] += home_result
+            won[a] += 1.0 - home_result
+            games[[h, a]] += 1
+        h2h[h, a] += home_result
+        h2h[a, h] += 1.0 - home_result
 
     for g in played:
         if g.game_type == "REG":
@@ -89,79 +84,107 @@ def simulate(
         margin = mean + delta[:, h] - delta[:, a] + rng.normal(0.0, game_sd, n_sims)
         add(h, a, (margin > 0).astype(float))
 
-    pct = wins / np.maximum(games_played, 1)
-    div_pct = div_wins / np.maximum(div_games, 1)
-    conf_pct = conf_wins / np.maximum(conf_games, 1)
+    def pct(won: np.ndarray, games: np.ndarray) -> np.ndarray:
+        return (won / np.maximum(games, 1)[:, None]).T
+
+    win_pct, div_pct, conf_pct = pct(wins, games_played), pct(div_wins, div_games), pct(conf_wins, conf_games)
     coin = rng.random((n_sims, n))
-    base = np.array([strength[t] for t in abbrs])
-    actual = {frozenset((g.home, g.away)): (g.home if g.home_margin > 0 else g.away)
-              for g in played if g.game_type != "REG"}
+    # Playoff games already played: decided[i, j] is the winner, or -1.
+    decided = np.full((n, n), -1)
+    for g in played:
+        if g.game_type != "REG":
+            h, a = idx[g.home], idx[g.away]
+            decided[h, a] = decided[a, h] = h if g.home_margin > 0 else a
+    playoffs = _Playoffs(np.array([strength[t] for t in abbrs]) + delta, hfa, decided)
 
     counts = {k: np.zeros(n) for k in ("playoffs", "division", "bye", "conference", "super_bowl")}
-    for s in range(n_sims):
-        champions = []
-        for c in sorted(set(conf)):
-            seeds = _seed_conference(
-                [i for i in range(n) if conf[i] == c], div, pct[s], div_pct[s], conf_pct[s], h2h[s], coin[s]
-            )
-            for rank, i in enumerate(seeds):
-                counts["playoffs"][i] += 1
-                if rank < 4:
-                    counts["division"][i] += 1
-            counts["bye"][seeds[0]] += 1
-            winner = _play_conference(seeds, base + delta[s], hfa, game_sd, rng, actual, abbrs)
-            counts["conference"][winner] += 1
-            champions.append(winner)
-        sb = _play(champions[0], champions[1], base + delta[s], 0.0, game_sd, rng, actual, abbrs)
-        counts["super_bowl"][sb] += 1
+
+    def count(what: str, who: np.ndarray) -> None:
+        counts[what] += np.bincount(who.ravel(), minlength=n)
+
+    # Each season's playoff games in order: 6 per conference, then the Super Bowl.
+    noise = rng.normal(0.0, game_sd, (n_sims, 13))
+    champions = []
+    for c, conference in enumerate(sorted(set(conf))):
+        members = np.flatnonzero(conf == conference)
+        seeds = _seed_conference(members, div, win_pct, div_pct, conf_pct, h2h, coin)
+        count("playoffs", seeds)
+        count("division", seeds[:, :4])
+        count("bye", seeds[:, 0])
+        champions.append(playoffs.conference(seeds, noise[:, 6 * c : 6 * c + 6]))
+        count("conference", champions[-1])
+    count("super_bowl", playoffs.play(*champions, noise[:, 12], neutral=True))
 
     as_dict = lambda arr: {t: float(arr[idx[t]]) for t in abbrs}
     return SeasonOdds(
-        mean_wins=as_dict(wins.mean(axis=0)),
+        mean_wins=as_dict(wins.mean(axis=1)),
         **{k: as_dict(v / n_sims) for k, v in counts.items()},
     )
 
 
-def _rank(members: list[int], pct, secondary, h2h, coin) -> list[int]:
-    """Order teams: win pct, head-to-head among teams tied on win pct,
-    then `secondary` (division or conference record), then a coin flip."""
-    groups: dict[float, list[int]] = defaultdict(list)
-    for i in members:
-        groups[round(float(pct[i]), 6)].append(i)
-    h2h_pct = {}
-    for group in groups.values():
-        for i in group:
-            others = [j for j in group if j != i]
-            played = sum(h2h[i, j] + h2h[j, i] for j in others)
-            h2h_pct[i] = sum(h2h[i, j] for j in others) / played if played else 0.5
-    return sorted(members, key=lambda i: (pct[i], h2h_pct[i], secondary[i], coin[i]), reverse=True)
+def _rank(members: np.ndarray, pct, secondary, h2h, coin) -> np.ndarray:
+    """Order teams in every simulation: win pct, head-to-head among teams tied
+    on win pct, then `secondary` (division or conference record), then a coin
+    flip. `members` has one row of team indices per simulation."""
+    take = lambda values: np.take_along_axis(values, members, axis=1)
+    own_pct = take(pct)
+    size = members.shape[1]
+    won, met = np.zeros(members.shape), np.zeros(members.shape)
+    sims = np.arange(len(members))
+    for i in range(size):
+        for j in range(i + 1, size):
+            tied = np.flatnonzero(np.abs(own_pct[:, i] - own_pct[:, j]) < 1e-6)
+            if not len(tied):
+                continue
+            a, b, s = members[tied, i], members[tied, j], sims[tied]
+            a_won, b_won = h2h[a, b, s], h2h[b, a, s]
+            won[tied, i] += a_won
+            won[tied, j] += b_won
+            met[tied, i] += a_won + b_won
+            met[tied, j] += a_won + b_won
+    h2h_pct = np.divide(won, met, out=np.full(members.shape, 0.5), where=met > 0)
+    # lexsort sorts ascending with the last key first in importance.
+    order = np.lexsort((-take(coin), -take(secondary), -h2h_pct, -own_pct), axis=1)
+    return np.take_along_axis(members, order, axis=1)
 
 
-def _seed_conference(members, div, pct, div_pct, conf_pct, h2h, coin) -> list[int]:
-    winners = [
-        _rank([i for i in members if div[i] == d], pct, div_pct, h2h, coin)[0]
-        for d in sorted({div[i] for i in members})
+def _seed_conference(members, div, pct, div_pct, conf_pct, h2h, coin) -> np.ndarray:
+    """Seeds 1-7 per simulation: division winners, then three wild cards."""
+    ranked = [
+        _rank(np.tile(members[div[members] == d], (len(pct), 1)), pct, div_pct, h2h, coin)
+        for d in sorted(set(div[members]))
     ]
-    others = [i for i in members if i not in winners]
-    return _rank(winners, pct, conf_pct, h2h, coin) + _rank(others, pct, conf_pct, h2h, coin)[:3]
+    winners = np.column_stack([r[:, 0] for r in ranked])
+    others = np.column_stack([r[:, 1:] for r in ranked])
+    return np.column_stack(
+        [_rank(winners, pct, conf_pct, h2h, coin), _rank(others, pct, conf_pct, h2h, coin)[:, :3]]
+    )
 
 
-def _play(home: int, away: int, strength, hfa, game_sd, rng, actual, abbrs) -> int:
-    result = actual.get(frozenset((abbrs[home], abbrs[away])))
-    if result is not None:
-        return home if result == abbrs[home] else away
-    margin = strength[home] - strength[away] + hfa + rng.normal(0.0, game_sd)
-    return home if margin > 0 else away
+class _Playoffs:
+    """Plays one game per simulation at a time; every argument is an array
+    with one entry per simulation."""
 
+    def __init__(self, strength: np.ndarray, hfa: float, decided: np.ndarray):
+        self.strength, self.hfa, self.decided = strength, hfa, decided
+        self.sims = np.arange(len(strength))
 
-def _play_conference(seeds: list[int], strength, hfa, game_sd, rng, actual, abbrs) -> int:
-    seed_of = {team: rank for rank, team in enumerate(seeds)}
-    alive = [seeds[0]] + [
-        _play(seeds[hi], seeds[lo], strength, hfa, game_sd, rng, actual, abbrs) for hi, lo in ((1, 6), (2, 5), (3, 4))
-    ]
-    while len(alive) > 1:
-        alive.sort(key=seed_of.get)
-        # Best remaining seed hosts the worst; the middle two meet.
-        pairs = [(alive[0], alive[-1])] + ([(alive[1], alive[2])] if len(alive) == 4 else [])
-        alive = [_play(h, a, strength, hfa, game_sd, rng, actual, abbrs) for h, a in pairs]
-    return alive[0]
+    def play(self, home, away, noise, neutral: bool = False) -> np.ndarray:
+        margin = self.strength[self.sims, home] - self.strength[self.sims, away] + (0.0 if neutral else self.hfa) + noise
+        known = self.decided[home, away]
+        return np.where(known >= 0, known, np.where(margin > 0, home, away))
+
+    def conference(self, seeds: np.ndarray, noise: np.ndarray) -> np.ndarray:
+        """The conference champion. Teams are tracked by seed, since the best
+        remaining seed always hosts the worst."""
+
+        def game(high, low, draw):
+            home, away = seeds[self.sims, high], seeds[self.sims, low]
+            return np.where(self.play(home, away, noise[:, draw]) == home, high, low)
+
+        seed = lambda k: np.full(len(seeds), k)
+        alive = np.sort(np.column_stack(
+            [seed(0)] + [game(seed(hi), seed(lo), draw) for draw, (hi, lo) in enumerate(((1, 6), (2, 5), (3, 4)))]
+        ), axis=1)
+        last_two = np.sort(np.column_stack([game(alive[:, 0], alive[:, 3], 3), game(alive[:, 1], alive[:, 2], 4)]), axis=1)
+        return seeds[self.sims, game(last_two[:, 0], last_two[:, 1], 5)]

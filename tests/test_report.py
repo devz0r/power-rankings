@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import itertools
 
 import pytest
@@ -123,3 +125,30 @@ def test_simulation_respects_played_results():
     assert odds.division["AE0"] == 1.0
     assert odds.bye["AE0"] == 1.0
     assert odds.mean_wins["AE0"] == len(afc)
+
+
+def test_simulation_breaks_ties_head_to_head():
+    teams = league()
+    # AE1 and AE2 finish 1-1 with the best records in the division; AE2 won
+    # their game, so it wins the division every time.
+    played = [
+        game(0, "AE2", "AE1", week=1, margin=3), game(1, "NE0", "AE2", week=2, margin=3),
+        game(2, "AE1", "NE1", week=2, margin=3), game(3, "NE2", "AE0", week=2, margin=3),
+        game(4, "NE3", "AE3", week=2, margin=3),
+    ]
+    odds = simulate(teams, played, [], dict.fromkeys(teams, 0.0), 3.0, 13.5, 2.0, n_sims=200)
+    assert odds.division["AE2"] == 1.0
+
+
+def test_simulation_keeps_played_playoff_results():
+    teams = league()
+    strength = dict.fromkeys(teams, 0.0) | {"AE0": 300.0}
+    afc = [t for t in sorted(teams) if teams[t].conference == "AFC" and t != "AE0"]
+    played = [game(i, "AE0", t, week=i + 1, margin=10) for i, t in enumerate(afc)]
+    title = simulate(teams, played, [], strength, 3.0, 13.5, 2.0, n_sims=200).super_bowl["AE0"]
+    assert title == 1.0
+    # Every possible playoff opponent has already knocked it out.
+    upsets = [replace(game(100 + i, "AE0", t, week=20, margin=-7), game_type="DIV") for i, t in enumerate(afc)]
+    odds = simulate(teams, played + upsets, [], strength, 3.0, 13.5, 2.0, n_sims=200)
+    assert odds.bye["AE0"] == 1.0
+    assert odds.conference["AE0"] == 0.0

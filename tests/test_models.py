@@ -2,13 +2,15 @@ import itertools
 import random
 from dataclasses import replace
 
+import numpy as np
 import polars as pl
 import pytest
 
 from powerrank import backtest
 from powerrank.data import Game, to_games
 from powerrank.models import EloModel, RidgeMarginModel
-from powerrank.models.base import win_probability
+from powerrank.models.base import HomeFieldEstimator, win_probability
+from powerrank.models.normal_equations import FREE_PENALTY, OffenseDefenseRidge
 
 TRUE_RATINGS = {"AAA": 7.0, "BBB": 3.0, "CCC": -1.0, "DDD": -9.0}
 
@@ -126,3 +128,34 @@ def test_relocated_teams_use_current_abbreviation():
 def test_scores_for_perfect_predictions():
     s = backtest.score([(7.0, 7), (-3.0, -3)])
     assert s.mae == 0 and s.rmse == 0 and s.accuracy == 1
+
+
+def test_weekly_ridge_matches_solving_the_season_at_once():
+    teams = ["AAA", "BBB", "CCC"]
+    rng = random.Random(4)
+    weeks = [
+        [(o, d, rng.choice((-1, 0, 1)), rng.gauss(0, 1), rng.randint(5, 40)) for o, d in itertools.permutations(teams, 2)]
+        for _ in range(4)
+    ]
+    ridge = OffenseDefenseRidge(teams, [1.0, 0.0, -1.0], [0.5, 0.0, -0.5], 10.0, 20.0)
+    for week in weeks:
+        ridge.fade(0.8)
+        ridge.add(week)
+
+    rows = [(o, d, side, value, plays * 0.8 ** (3 - w)) for w, week in enumerate(weeks) for o, d, side, value, plays in week]
+    x = np.array([[1, side, *(t == o for t in teams), *(t == d for t in teams)] for o, d, side, _, _ in rows], dtype=float)
+    value, weight = np.array([r[3] for r in rows]), np.array([r[4] for r in rows])
+    penalty = np.array([FREE_PENALTY] * 2 + [10.0] * 3 + [20.0] * 3)
+    target = np.array([0, 0, 1.0, 0.0, -1.0, 0.5, 0.0, -0.5])
+    direct = np.linalg.solve(x.T @ (x * weight[:, None]) + np.diag(penalty), x.T @ (weight * value) + penalty * target)
+    off, dfn = direct[2:5] - direct[2:5].mean(), direct[5:] - direct[5:].mean()
+    for i, (o, d) in enumerate(ridge.solve().values()):
+        assert (o, d) == pytest.approx((off[i], dfn[i]))
+
+
+def test_home_field_averages_the_latest_window():
+    hfa = HomeFieldEstimator(window=100)
+    games = make_season(2020, TRUE_RATINGS, noise=9, seed=5) * 12
+    for g in games:
+        hfa.update(g)
+    assert hfa.value == pytest.approx(np.mean([g.home_margin for g in games[-100:]]))

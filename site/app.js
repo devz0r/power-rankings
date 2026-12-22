@@ -409,11 +409,9 @@ function init(data) {
   state.data = data;
   const when = new Date(data.generated).toLocaleDateString(undefined, { month: "long", day: "numeric" });
   $("#subtitle").textContent = `${data.season} season through week ${data.through_week} · updated ${when} · ratings are points vs. an average team, ±${data.rating_sd.toFixed(1)}`;
-  renderRankings();
   renderTiers();
   renderGames();
   renderUnits();
-  renderRecord();
   document.querySelectorAll(".segmented button").forEach((b) => b.addEventListener("click", () => {
     state.mode = b.dataset.mode;
     document.querySelectorAll(".segmented button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -459,20 +457,22 @@ function init(data) {
   setView(["rankings", "tiers", "units", "games", "record", "method"].includes(wanted) ? wanted : "rankings");
 }
 
-fetch("rankings.json", { cache: "no-cache" })
-  .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-  .then(async (data) => {
-    // Optional: team cards simply leave CQR out if the QB site can't be read.
-    fetch(`${QB_SITE}data/${data.season}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d) state.qbs = Object.fromEntries(d.qbs.filter((q) => q.cqr != null).map((q) => [q.name, q])); })
-      .catch(() => {});
-    // The track record is extra: the page works without it.
-    try {
-      const r = await fetch("history.json", { cache: "no-cache" });
-      if (r.ok) state.history = (await r.json()).games;
-    } catch (e) { /* leave it empty */ }
+const json = (r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)));
+
+siteData.rankings
+  .then(json)
+  .then((data) => {
     init(data);
+    // Extras fill in when they arrive; the page works without them.
+    siteData.history
+      .then(json)
+      .then((d) => { state.history = d.games; })
+      .catch(() => {})
+      .then(renderRecord);
+    fetch(`${QB_SITE}data/${data.season}.json`)
+      .then(json)
+      .then((d) => { state.qbs = Object.fromEntries(d.qbs.filter((q) => q.cqr != null).map((q) => [q.name, q])); })
+      .catch(() => {});
   })
   .catch((err) => {
     $("#subtitle").textContent = "";

@@ -35,17 +35,22 @@ class HomeFieldEstimator:
 
     def __init__(self, window: int = 800, initial: float = 2.5):
         self.margins: deque[int] = deque(maxlen=window)
+        self._total = 0
         self.initial = initial
 
     @property
     def value(self) -> float:
         if len(self.margins) < 100:
             return self.initial
-        return sum(self.margins) / len(self.margins)
+        return self._total / len(self.margins)
 
     def update(self, game: Game) -> None:
-        if not game.neutral:
-            self.margins.append(game.home_margin)
+        if game.neutral:
+            return
+        if len(self.margins) == self.margins.maxlen:
+            self._total -= self.margins[0]
+        self.margins.append(game.home_margin)
+        self._total += game.home_margin
 
 
 class RatingModel(ABC):

@@ -116,14 +116,15 @@ def aggregate_qbs(plays: pl.DataFrame) -> pl.DataFrame:
     )
 
 
-def load_season(season: int, refresh: bool = False, table: str = "team_games") -> pl.DataFrame:
+def load_season(season: int, refresh: bool = False) -> dict[str, pl.DataFrame]:
+    """Both tables for one season, from the cache if it is fresh enough."""
     paths = {t: _cache_path(t, season) for t in TABLES}
     cached = all(path.exists() for path in paths.values())
     finished = season < time.localtime().tm_year - 1
     max_age = FINISHED_MAX_AGE_DAYS * 86400 if finished else CACHE_MAX_AGE_HOURS * 3600
     stale = not cached or any(time.time() - path.stat().st_mtime > max_age for path in paths.values())
     if not stale and not refresh:
-        return pl.read_parquet(paths[table])
+        return {t: pl.read_parquet(path) for t, path in paths.items()}
 
     import nflreadpy
 
@@ -135,19 +136,16 @@ def load_season(season: int, refresh: bool = False, table: str = "team_games") -
         if not (cached and finished):
             raise
         print(f"keeping the saved {season} play-by-play ({type(exc).__name__})")
-        return pl.read_parquet(paths[table])
+        return {t: pl.read_parquet(path) for t, path in paths.items()}
     tables = {"team_games": aggregate(plays), "qb_games": aggregate_qbs(plays)}
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     for t, df in tables.items():
         df.write_parquet(paths[t])
-    return tables[table]
+    return tables
 
 
-def load_team_games(seasons: range, refresh: bool = False, table: str = "team_games") -> pl.DataFrame:
-    """`refresh` re-downloads only the latest season; finished ones renew monthly."""
-    latest = seasons.stop - 1
-    return pl.concat([load_season(s, refresh=refresh and s == latest, table=table) for s in seasons])
-
-
-def load_qb_games(seasons: range, refresh: bool = False) -> pl.DataFrame:
-    return load_team_games(seasons, refresh=refresh, table="qb_games")
+def load_tables(seasons: range, refresh: bool = False) -> dict[str, pl.DataFrame]:
+    """Both tables across `seasons`. `refresh` re-downloads only the latest
+    season; finished ones renew monthly."""
+    loaded = [load_season(s, refresh=refresh and s == seasons.stop - 1) for s in seasons]
+    return {t: pl.concat([season[t] for season in loaded]) for t in TABLES}

@@ -21,6 +21,7 @@ Vegas so its disagreement with the market means something.
 
 from __future__ import annotations
 
+import itertools
 import math
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -164,12 +165,11 @@ def season_estimates(stats: TeamGameStats, games: list[Game]) -> SeasonEstimates
     noise_sums: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
     sampling: dict[str, list[float]] = defaultdict(list)
 
-    played = [g for g in games if g.played]
-    for season in sorted({g.season for g in played}):
-        season_games = [g for g in played if g.season == season]
+    for season, season_games in itertools.groupby((g for g in games if g.played), key=lambda g: g.season):
+        season_games = list(season_games)
         model.start_season(season, {t for g in season_games for t in (g.home, g.away)})
-        for _season, _week, week_games in backtest.group_weeks(season_games):
-            model.update_week(week_games)
+        # Only the full-season fit matters here, so absorb it all at once.
+        model.update_week(season_games)
         features = model.features()
         values[season] = features
         _accumulate_noise(model, features, season_games, noise_sums, sampling)
@@ -187,9 +187,9 @@ def _accumulate_noise(model: EpaModel, features, season_games, noise_sums, sampl
         obs = model._obs[comp]
         if not obs:
             continue
-        resid = np.array([v - features[o][f"off_{comp}"] - features[d][f"def_{comp}"] for o, d, _, v, _, _ in obs])
-        side = np.array([s for _, _, s, _, _, _ in obs], dtype=float)
-        plays = np.array([p for _, _, _, _, p, _ in obs])
+        resid = np.array([v - features[o][f"off_{comp}"] - features[d][f"def_{comp}"] for o, d, _, v, _ in obs])
+        side = np.array([s for _, _, s, _, _ in obs], dtype=float)
+        plays = np.array([p for *_, p in obs])
         design = np.column_stack([np.ones_like(side), side]) * np.sqrt(plays)[:, None]
         coef, *_ = np.linalg.lstsq(design, resid * np.sqrt(plays), rcond=None)
         resid = resid - coef[0] - coef[1] * side
@@ -197,7 +197,7 @@ def _accumulate_noise(model: EpaModel, features, season_games, noise_sums, sampl
             noise_sums[f][0] += float(np.sum(plays * resid**2))
             noise_sums[f][1] += len(obs)
             per_team = defaultdict(float)
-            for (o, d, _, _, p, _) in obs:
+            for o, d, _, _, p in obs:
                 per_team[o if f.startswith("off") else d] += p
             sampling[f].extend(1.0 / p for p in per_team.values())
     for comp in GAME_COMPONENTS:

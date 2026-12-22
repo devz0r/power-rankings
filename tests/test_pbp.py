@@ -33,15 +33,15 @@ def source(monkeypatch, fail=False):
 def test_finished_seasons_renew_monthly(cache, monkeypatch):
     source(monkeypatch)
     cache(2010, days=5)
-    assert pbp.load_season(2010)["copy"][0] == "old"
+    assert pbp.load_season(2010)["team_games"]["copy"][0] == "old"
     cache(2010, days=40)
-    assert pbp.load_season(2010)["copy"][0] == "new"
+    assert pbp.load_season(2010)["team_games"]["copy"][0] == "new"
 
 
 def test_failed_renewal_keeps_the_saved_copy_of_a_finished_season_only(cache, monkeypatch):
     source(monkeypatch, fail=True)
     cache(2010, days=40)
-    assert pbp.load_season(2010)["copy"][0] == "old"
+    assert pbp.load_season(2010)["team_games"]["copy"][0] == "old"
     current = time.localtime().tm_year
     cache(current, days=1)
     with pytest.raises(ValueError):

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import itertools
 import math
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 
 from powerrank.data import Game
@@ -28,10 +28,15 @@ class Prediction:
 
 
 def group_weeks(games: Iterable[Game]) -> list[tuple[int, int, list[Game]]]:
-    weeks: list[tuple[int, int, list[Game]]] = []
-    for (season, week), group in itertools.groupby(games, key=lambda g: (g.season, g.week)):
-        weeks.append((season, week, list(group)))
-    return weeks
+    return [(s, w, list(group)) for (s, w), group in itertools.groupby(games, key=lambda g: (g.season, g.week))]
+
+
+def group_seasons(games: Iterable[Game]) -> Iterator[tuple[int, set[str], list[tuple[int, list[Game]]]]]:
+    """(season, its teams, [(week, games), ...]) for games in order."""
+    for season, group in itertools.groupby(games, key=lambda g: g.season):
+        season_games = list(group)
+        teams = {t for g in season_games for t in (g.home, g.away)}
+        yield season, teams, [(week, week_games) for _, week, week_games in group_weeks(season_games)]
 
 
 def run(
@@ -47,17 +52,14 @@ def run(
     """
     played = [g for g in games if g.played and (through_season is None or g.season <= through_season)]
     predictions: list[Prediction] = []
-    current_season = None
-    for season, _week, week_games in group_weeks(played):
-        if season != current_season:
-            teams = {t for g in played if g.season == season for t in (g.home, g.away)}
-            model.start_season(season, teams)
-            current_season = season
-        for g in week_games:
-            predictions.append(Prediction(g, model.predict(g)))
-            if observe:
-                observe(g)
-        model.update_week(week_games)
+    for season, teams, weeks in group_seasons(played):
+        model.start_season(season, teams)
+        for _week, week_games in weeks:
+            for g in week_games:
+                predictions.append(Prediction(g, model.predict(g)))
+                if observe:
+                    observe(g)
+            model.update_week(week_games)
     return predictions
 
 

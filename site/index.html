@@ -7,6 +7,11 @@
 <meta name="description" content="Predictive NFL power rankings: each team's strength in points, adjusted for opponent, quarterback and injuries.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23121212%27/%3E%3Cpath d=%27M7 24V8h5l8 10V8h5v16h-5L12 14v10z%27 fill=%27%230a99ff%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Start downloading the data while the rest of the page loads.
+  const siteData = Object.fromEntries(
+    ["rankings", "history"].map((name) => [name, fetch(`${name}.json`, { cache: "no-cache" })]));
+</script>
 </head>
 <body>
 <header class="top">

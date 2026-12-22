@@ -24,12 +24,13 @@ features over the training seasons, like the margin model's weights.
 from __future__ import annotations
 
 import json
-from collections import deque
+from collections import defaultdict, deque
 from pathlib import Path
 
 import numpy as np
 
 from powerrank.data import Game
+from powerrank.models.normal_equations import OffenseDefenseRidge
 
 WEIGHTS_PATH = Path(__file__).with_name("totals_weights.json")
 FEATURES = (
@@ -38,6 +39,7 @@ FEATURES = (
 )
 INDOOR = {"dome", "closed"}
 LATE_WEEK = 13
+PAIRS = (("off_pts", "def_pts"), ("off_pace", "def_pace"))
 
 
 class ScoringTracker:
@@ -49,38 +51,51 @@ class ScoringTracker:
         self.stats = stats
         self.prior_games = prior_games
         self.carryover = carryover
-        self.totals: deque[float] = deque(maxlen=window)
-        self.ratings: dict[str, dict[str, float]] = {}
-        self._prior: dict[str, dict[str, float]] = {}
-        self._obs: list[tuple[str, str, float, float | None]] = []
-        self._teams: list[str] = []
+        self.totals: deque[int] = deque(maxlen=window)
+        self._total = 0
+        self._ridge: tuple[OffenseDefenseRidge, ...] = ()
+        # Solved only when asked for; None means games were added since.
+        self._ratings: dict[str, dict[str, float]] | None = {}
 
     @property
     def level(self) -> float:
-        return float(np.mean(self.totals)) if len(self.totals) >= 50 else 42.0
+        return self._total / len(self.totals) if len(self.totals) >= 50 else 42.0
 
     def start_season(self, season: int, teams: set[str]) -> None:
-        self._teams = sorted(teams)
-        prior = {t: {k: self.carryover * self.ratings.get(t, {}).get(k, 0.0)
-                     for k in ("off_pts", "def_pts", "off_pace", "def_pace")} for t in self._teams}
-        for k in ("off_pts", "def_pts", "off_pace", "def_pace"):
+        last = self.ratings
+        names = sorted(teams)
+        prior = {t: {k: self.carryover * last.get(t, {}).get(k, 0.0)
+                     for pair in PAIRS for k in pair} for t in names}
+        for k in (k for pair in PAIRS for k in pair):
             mean = sum(p[k] for p in prior.values()) / len(prior)
             for p in prior.values():
                 p[k] -= mean
-        self._prior = prior
-        self._obs = []
-        self._fit()
+        self._ridge = tuple(
+            OffenseDefenseRidge(
+                names, [prior[t][off] for t in names], [prior[t][dfn] for t in names],
+                self.prior_games, self.prior_games,
+            )
+            for off, dfn in PAIRS
+        )
+        self._ratings = None
 
     def update_week(self, games: list[Game]) -> None:
+        points, pace = [], []
         for g in games:
             if not g.played:
                 continue
+            if len(self.totals) == self.totals.maxlen:
+                self._total -= self.totals[0]
             self.totals.append(g.home_score + g.away_score)
+            self._total += self.totals[-1]
             plays = self._plays(g)
             for off, dfn, pts in ((g.home, g.away, g.home_score), (g.away, g.home, g.away_score)):
-                if off in self._prior and dfn in self._prior:
-                    self._obs.append((off, dfn, float(pts), plays.get(off)))
-        self._fit()
+                points.append((off, dfn, 0.0, float(pts), 1.0))
+                if off in plays:
+                    pace.append((off, dfn, 0.0, plays[off], 1.0))
+        for ridge, rows in zip(self._ridge, (points, pace)):
+            ridge.add(rows)
+        self._ratings = None
 
     def _plays(self, g: Game) -> dict[str, float]:
         if self.stats is None:
@@ -91,36 +106,15 @@ class ScoringTracker:
                 out[r["offense"]] = out.get(r["offense"], 0.0) + r["plays"]
         return out
 
-    def _fit(self) -> None:
-        teams = self._teams
-        n = len(teams)
-        index = {t: i for i, t in enumerate(teams)}
-        fitted = {t: {} for t in teams}
-        for value_idx, (off_key, def_key) in ((2, ("off_pts", "def_pts")), (3, ("off_pace", "def_pace"))):
-            obs = [o for o in self._obs if o[value_idx] is not None]
-            k = 1 + 2 * n
-            penalty = np.full(k, float(self.prior_games))
-            penalty[0] = 1e-6
-            target = np.concatenate([[0.0], [self._prior[t][off_key] for t in teams], [self._prior[t][def_key] for t in teams]])
-            a = np.diag(penalty)
-            b = penalty * target
-            if obs:
-                x = np.zeros((len(obs), k))
-                y = np.empty(len(obs))
-                for row, o in enumerate(obs):
-                    x[row, 0] = 1.0
-                    x[row, 1 + index[o[0]]] = 1.0
-                    x[row, 1 + n + index[o[1]]] = 1.0
-                    y[row] = o[value_idx]
-                a = a + x.T @ x
-                b = b + x.T @ y
-            sol = np.linalg.solve(a, b)
-            off = sol[1 : 1 + n] - sol[1 : 1 + n].mean()
-            dfn = sol[1 + n :] - sol[1 + n :].mean()
-            for t in teams:
-                fitted[t][off_key] = float(off[index[t]])
-                fitted[t][def_key] = float(dfn[index[t]])
-        self.ratings = fitted
+    @property
+    def ratings(self) -> dict[str, dict[str, float]]:
+        if self._ratings is None:
+            fitted: dict[str, dict[str, float]] = defaultdict(dict)
+            for (off_key, def_key), ridge in zip(PAIRS, self._ridge):
+                for t, (off, dfn) in ridge.solve().items():
+                    fitted[t][off_key], fitted[t][def_key] = off, dfn
+            self._ratings = dict(fitted)
+        return self._ratings
 
 
 def features(game: Game, tracker: ScoringTracker, epa) -> dict[str, float]:
@@ -160,17 +154,14 @@ def collect(epa, tracker: ScoringTracker, games: list[Game], seasons: range) -> 
 
     rows = []
     played = [g for g in games if g.played and g.season < seasons.stop]
-    current = None
-    for season, _week, week_games in backtest.group_weeks(played):
-        if season != current:
-            teams = {t for g in played if g.season == season for t in (g.home, g.away)}
-            epa.start_season(season, teams)
-            tracker.start_season(season, teams)
-            current = season
-        if season in seasons:
-            rows += [(season, features(g, tracker, epa), g.home_score + g.away_score, g) for g in week_games]
-        epa.update_week(week_games)
-        tracker.update_week(week_games)
+    for season, teams, weeks in backtest.group_seasons(played):
+        epa.start_season(season, teams)
+        tracker.start_season(season, teams)
+        for _week, week_games in weeks:
+            if season in seasons:
+                rows += [(season, features(g, tracker, epa), g.home_score + g.away_score, g) for g in week_games]
+            epa.update_week(week_games)
+            tracker.update_week(week_games)
     return rows
 
 
@@ -178,13 +169,10 @@ def replay(tracker: ScoringTracker, games: list[Game]) -> None:
     """Run the tracker through every played game, leaving its current state."""
     from powerrank import backtest
 
-    played = [g for g in games if g.played]
-    current = None
-    for season, _week, week_games in backtest.group_weeks(played):
-        if season != current:
-            tracker.start_season(season, {t for g in played if g.season == season for t in (g.home, g.away)})
-            current = season
-        tracker.update_week(week_games)
+    for season, teams, weeks in backtest.group_seasons([g for g in games if g.played]):
+        tracker.start_season(season, teams)
+        for _week, week_games in weeks:
+            tracker.update_week(week_games)
 
 
 def market_comparison(rows: list[tuple], weights: dict[str, float]) -> dict:

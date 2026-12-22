@@ -33,18 +33,22 @@ class RidgeMarginModel(RatingModel):
         self.half_life = half_life
         self._ratings: dict[str, float] = {}
         self._prior: dict[str, float] = {}
-        self._season_games: list[Game] = []
-        self._game_weeks: list[int] = []
-        self._week_index = 0
+        self._start_equations()
 
     def start_season(self, season: int, teams: set[str]) -> None:
         prior = {t: self.carryover * self._ratings.get(t, 0.0) for t in teams}
         mean = sum(prior.values()) / len(prior)
         self._prior = {t: p - mean for t, p in prior.items()}
         self._ratings = dict(self._prior)
-        self._season_games = []
-        self._game_weeks = []
-        self._week_index = 0
+        self._start_equations()
+
+    def _start_equations(self) -> None:
+        """Sums over the season's games that the fit needs. Home games are kept
+        apart from margins because the home-field estimate moves every week and
+        applies to all of the season's games."""
+        self._index = {t: i for i, t in enumerate(sorted(self._prior))}
+        n = len(self._index)
+        self._xx, self._x_margin, self._x_home = np.zeros((n, n)), np.zeros(n), np.zeros(n)
 
     def set_prior(self, prior: dict[str, float], prior_games: float) -> None:
         """Replace the start-of-season prior (call right after start_season)."""
@@ -56,34 +60,30 @@ class RidgeMarginModel(RatingModel):
     def update_week(self, games: list[Game]) -> None:
         for g in games:
             self.hfa.update(g)
-        self._season_games.extend(games)
-        self._game_weeks.extend([self._week_index] * len(games))
-        self._week_index += 1
+        if self.half_life:
+            fade = 0.5 ** (1 / self.half_life)
+            self._xx, self._x_margin, self._x_home = self._xx * fade, self._x_margin * fade, self._x_home * fade
+        for g in games:
+            h, a = self._index[g.home], self._index[g.away]
+            self._xx[[h, a], [h, a]] += 1.0
+            self._xx[[h, a], [a, h]] -= 1.0
+            margin = max(-self.margin_cap, min(self.margin_cap, g.home_margin))
+            self._x_margin[h] += margin
+            self._x_margin[a] -= margin
+            if not g.neutral:
+                self._x_home[h] += 1.0
+                self._x_home[a] -= 1.0
         self._fit()
 
     def ratings(self) -> dict[str, float]:
         return dict(self._ratings)
 
     def _fit(self) -> None:
-        teams = sorted(self._prior)
-        index = {t: i for i, t in enumerate(teams)}
-        n, m = len(teams), len(self._season_games)
-        x = np.zeros((m, n))
-        y = np.zeros(m)
-        for row, g in enumerate(self._season_games):
-            x[row, index[g.home]] = 1.0
-            x[row, index[g.away]] = -1.0
-            margin = np.clip(g.home_margin, -self.margin_cap, self.margin_cap)
-            y[row] = margin - self.home_field(g)
-        if self.half_life:
-            ages = self._week_index - 1 - np.array(self._game_weeks)
-            w = 0.5 ** (ages / self.half_life)
-            x, y = x * np.sqrt(w)[:, None], y * np.sqrt(w)
-
         # Each team's prior counts as `prior_games` games of evidence; a game's
         # weight in the normal equations is 1 per team involved.
         lam = self.prior_games
-        prior = np.array([self._prior[t] for t in teams])
-        solution = np.linalg.solve(x.T @ x + lam * np.eye(n), x.T @ y + lam * prior)
+        prior = np.array([self._prior[t] for t in self._index])
+        xy = self._x_margin - self.hfa.value * self._x_home
+        solution = np.linalg.solve(self._xx + lam * np.eye(len(prior)), xy + lam * prior)
         solution -= solution.mean()
-        self._ratings = dict(zip(teams, solution.tolist()))
+        self._ratings = dict(zip(self._index, solution.tolist()))
