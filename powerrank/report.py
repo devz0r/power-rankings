@@ -185,7 +185,9 @@ def build(
     chance_top5 = dict(zip(order, (place < 5).mean(axis=0).tolist()))
 
     # Rest of the season: next week's games with projected starters and
-    # injuries, later games with each team at full health.
+    # injuries, later games with each team at full health. Games already
+    # finished in the week under way (e.g. Thursday's, on a Saturday run) don't
+    # move the ratings yet, but their results count in the standings.
     sim_games = []
     for g in upcoming:
         if g.game_type != "REG":
@@ -193,8 +195,9 @@ def build(
         mean = model.predict(g) if g.week == next_week else healthy[g.home] - healthy[g.away] + (0 if g.neutral else hfa)
         sim_games.append((g, mean))
     odds = simulate.simulate(
-        {t: teams[t] for t in season_teams}, played, sim_games, healthy, sd, calibration["game_sd"], hfa,
+        {t: teams[t] for t in season_teams}, [g for g in season_games if g.played], sim_games, healthy, sd, calibration["game_sd"], hfa,
         seed=season * 100 + through,
+        scheduled_playoffs=[g for g in upcoming if g.game_type != "REG"],
     )
 
     vegas, vegas_hfa = market.implied_ratings(season_games, next_week or through)
