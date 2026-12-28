@@ -87,8 +87,9 @@ def ranks(values: dict[str, float], reverse: bool = True) -> dict[str, int]:
 
 
 def team_context(team: str, played: list[Game], upcoming: list[Game], rank: dict[str, int],
-                 teams: dict[str, Team], model: EpaModel, through: int) -> dict:
-    """Last game, streak and next game, for the team's weekly note."""
+                 teams: dict[str, Team], model: EpaModel, through: int, playoff_chance: float) -> dict:
+    """Last game (or why there wasn't one), streak and next game, for the
+    team's weekly note."""
     mine = [g for g in played if team in (g.home, g.away)]
     ctx: dict = {}
     if mine and mine[-1].week == through:
@@ -99,6 +100,13 @@ def team_context(team: str, played: list[Game], upcoming: list[Game], rank: dict
         word = "win over" if margin > 0 else "loss to" if margin < 0 else "tie with"
         place = "at home" if g.home == team and not g.neutral else "on the road" if g.away == team else "on a neutral field"
         ctx["last_game"] = f"a {score} {word} the {teams[opp].nickname} (ranked #{rank[opp]}) {place}"
+    elif all(g.game_type == "REG" for g in played if g.week == through):
+        ctx["idle"] = "bye week"
+    elif mine and mine[-1].game_type != "REG":
+        # Byes come only in the first round, so sitting out later means a loss.
+        ctx["idle"] = "out of the playoffs"
+    else:
+        ctx["idle"] = "first-round bye" if playoff_chance > 0.5 else "missed the playoffs"
     results = ["W" if (g.home_margin if g.home == team else -g.home_margin) > 0 else
                "L" if (g.home_margin if g.home == team else -g.home_margin) < 0 else "T" for g in mine]
     if results:
@@ -257,7 +265,7 @@ def build(
         })
 
     contexts = {
-        t: team_context(t, played, upcoming, rank, teams, model, through) | {"previous_breakdown": previous_breakdown[t]}
+        t: team_context(t, played, upcoming, rank, teams, model, through, odds.playoffs[t]) | {"previous_breakdown": previous_breakdown[t]}
         for t in season_teams
     }
     note_counts = notes.attach(entries, contexts, previous_notes or {}, client)
