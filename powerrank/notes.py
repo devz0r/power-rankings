@@ -31,6 +31,13 @@ UNIT_LABELS = {
     "quarterback": "the quarterback situation",
     "injuries": "injuries",
 }
+# How the template mentions a week without a game.
+IDLE_PHRASES = {
+    "bye week": " after the bye week",
+    "first-round bye": " after a first-round bye",
+    "missed the playoffs": " with the season over",
+    "out of the playoffs": " with the season over",
+}
 CORE_UNITS = ("offense", "defense", "special_teams")
 
 SYSTEM_PROMPT = """You write the one-to-two sentence blurb under each team in a weekly NFL power ranking. The reader is a football fan who wants to know why the team is where it is and what changed this week.
@@ -39,7 +46,7 @@ You get a JSON object of verified facts per team. Use only those facts. Do not a
 
 Voice: a knowledgeable friend, plain and specific, not a press release. Lead with whatever is most interesting about that team this week, which is not always the rank change. Vary sentence shapes and openings across the 32 notes; if two notes would start alike, change one. Avoid cliches ("rolls on", "statement win", "keep an eye on"), exclamation marks, emoji and hedging filler.
 
-The "quarterback" fact is who is expected to start this team's next game; it does not say who played last week, so don't claim who started a past game. "next_game" names its week; if it is more than a week away, the team is on a bye.
+The "quarterback" fact is who is expected to start this team's next game; it does not say who played last week, so don't claim who started a past game. "next_game" names its week; if it is more than a week away, the team is on a bye. When "last_game" says the team missed or is out of the playoffs, its season is over: don't mention a bye or an upcoming game.
 
 Numbers: every number you write must appear in that team's facts, copied the same way (rank, scores, points, percentages). Do not do arithmetic or round differently. Rating points are "points" better or worse than an average team. Keep each note under 45 words."""
 
@@ -94,7 +101,7 @@ def team_facts(entry: dict, ctx: dict) -> dict:
     if ctx.get("last_game"):
         facts["last_game"] = ctx["last_game"]
     else:
-        facts["last_game"] = "bye week"
+        facts["last_game"] = ctx.get("idle", "bye week")
     if ctx.get("streak"):
         facts["streak"] = ctx["streak"]
     if ctx.get("next_game"):
@@ -140,7 +147,7 @@ def template_note(facts: dict) -> str:
     else:
         move = f"Falls {-n} spots to #{rank}"
     last = facts["last_game"]
-    after = " after the bye week" if last == "bye week" else f" after {last}"
+    after = IDLE_PHRASES.get(last, f" after {last}")
     first = move + after + "."
 
     moved = list(facts["what_moved_since_last_week"].items())

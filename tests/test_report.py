@@ -230,3 +230,26 @@ def test_games_finished_midweek_count_in_the_odds(monkeypatch):
     assert by_team[pairs[0][0]]["odds"]["projected_wins"] == 1.0
     # The record shown still covers completed weeks only.
     assert by_team[pairs[0][1]]["wins"] == 0
+
+
+def test_idle_teams_in_the_playoffs_are_not_on_a_bye_week():
+    teams = league()
+    rank = {t: i for i, t in enumerate(sorted(teams), 1)}
+    names = ["bye", "winner", "loser", "watching"]
+    bye, winner, loser, watching = sorted(teams)[:4]
+    regular = [game(1, bye, winner, week=18, margin=3), game(2, loser, watching, week=18, margin=3)]
+    wild_card = replace(game(3, winner, loser, week=19, margin=3), game_type="WC")
+    divisional = replace(game(4, bye, winner, week=20, margin=3), game_type="DIV")
+
+    def idle(played, through):
+        chance = {watching: 0.0}
+        return {
+            name: report.team_context(t, played, [], rank, teams, None, through, chance.get(t, 1.0)).get("idle")
+            for name, t in zip(names, (bye, winner, loser, watching))
+        }
+
+    assert idle(regular[:1], 18)["loser"] == "bye week"
+    assert idle(regular + [wild_card], 19) == {
+        "bye": "first-round bye", "winner": None, "loser": None, "watching": "missed the playoffs"}
+    assert idle(regular + [wild_card, divisional], 20) == {
+        "bye": None, "winner": None, "loser": "out of the playoffs", "watching": "missed the playoffs"}

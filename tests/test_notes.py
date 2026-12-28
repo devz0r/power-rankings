@@ -131,3 +131,11 @@ def test_template_notes_are_replaced_once_claude_is_available():
     second = [entry()]
     counts = notes.attach(second, {"KC": CTX}, {"KC": first[0]}, fake_client({"KC": "Up two to #3 after a 16-6 win."}))
     assert counts["ai"] == 1
+
+
+def test_template_note_says_when_the_season_is_over():
+    for idle in ("missed the playoffs", "out of the playoffs"):
+        note = notes.template_note(notes.team_facts(entry(), {**CTX, "last_game": None, "idle": idle}))
+        assert "with the season over" in note and "bye" not in note
+    facts = notes.team_facts(entry(), {**CTX, "last_game": None, "idle": "first-round bye"})
+    assert "after a first-round bye" in notes.template_note(facts)
