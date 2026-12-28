@@ -1,10 +1,11 @@
 from dataclasses import replace
 
 import itertools
+from types import SimpleNamespace
 
 import pytest
 
-from powerrank import market, resume, tiers, uncertainty
+from powerrank import market, report, resume, tiers, uncertainty
 from powerrank.data import Game
 from powerrank.simulate import simulate
 from powerrank.teams import Team
@@ -152,3 +153,80 @@ def test_simulation_keeps_played_playoff_results():
     odds = simulate(teams, played + upsets, [], strength, 3.0, 13.5, 2.0, n_sims=200)
     assert odds.bye["AE0"] == 1.0
     assert odds.conference["AE0"] == 0.0
+
+
+def playoff_game(i: int, kind: str, home: str, away: str, margin: int | None = None) -> Game:
+    week = {"WC": 19, "DIV": 20, "CON": 21, "SB": 22}[kind]
+    return replace(game(i, home, away, week=week, margin=margin), game_type=kind)
+
+
+def tied_season() -> list[Game]:
+    """Every AFC team finishes 1-1 without a head-to-head, division or
+    conference edge, so simulated seeds are pure coin flips."""
+    games = []
+    for i, t in enumerate(sorted(t for t in league() if t.startswith("A"))):
+        games += [game(2 * i, t, "N" + t[1:], week=1, margin=3), game(2 * i + 1, "N" + t[1:], t, week=2, margin=3)]
+    return games
+
+
+AFC_WILD_CARD = [("AN0", "AE1"), ("AS0", "AE2"), ("AW0", "AN1")]
+
+
+def test_real_bracket_replaces_simulated_seeds():
+    teams = league()
+    wild_card = [playoff_game(100 + i, "WC", h, a) for i, (h, a) in enumerate(AFC_WILD_CARD)]
+    odds = simulate(teams, tied_season(), [], dict.fromkeys(teams, 0.0), 3.0, 13.5, 2.0, n_sims=500,
+                    scheduled_playoffs=wild_card)
+    field = {t for pair in AFC_WILD_CARD for t in pair}
+    # The three hosts and the bye team won their divisions. The bye goes to the
+    # division without a host, and never to a team playing this weekend.
+    assert {t for t in field if odds.playoffs[t] == 1.0} == field
+    assert odds.division["AN0"] == odds.division["AS0"] == odds.division["AW0"] == 1.0
+    assert odds.bye["AE0"] + odds.bye["AE3"] == pytest.approx(1)
+    assert all(odds.playoffs[t] == 0.0 for t in teams if t[0] == "A" and t not in field | {"AE0", "AE3"})
+
+
+def test_beaten_playoff_teams_have_no_title_odds():
+    teams = league()
+    zero = dict.fromkeys(teams, 0.0)
+    # Every host wins; all records are equal, so only the listed games say who meets whom.
+    played = tied_season() + [
+        playoff_game(100 + i, "WC", h, a, margin=7) for i, (h, a) in enumerate(AFC_WILD_CARD)
+    ]
+    odds = simulate(teams, played, [], zero, 3.0, 13.5, 2.0, n_sims=500)
+    assert all(odds.conference[a] == 0.0 for _, a in AFC_WILD_CARD)
+
+    divisional = [playoff_game(200, "DIV", "AE0", "AS0", margin=-3), playoff_game(201, "DIV", "AN0", "AW0", margin=3)]
+    odds = simulate(teams, played + divisional, [], zero, 3.0, 13.5, 2.0, n_sims=500)
+    assert odds.conference["AS0"] + odds.conference["AN0"] == pytest.approx(1)
+
+    final = playoff_game(300, "CON", "AN0", "AS0", margin=-3)
+    odds = simulate(teams, played + divisional + [final], [], zero, 3.0, 13.5, 2.0, n_sims=500)
+    assert odds.conference["AS0"] == 1.0
+
+
+def test_games_finished_midweek_count_in_the_odds(monkeypatch):
+    teams = league()
+    abbrs = sorted(teams)
+    pairs = list(zip(abbrs[::2], abbrs[1::2]))
+    games = [game(i, h, a, week=1, margin=3) for i, (h, a) in enumerate(pairs)]
+    # Week 2 is under way: its first game is over, the rest aren't.
+    games += [game(50 + i, a, h, week=2, margin=3 if i == 0 else None) for i, (h, a) in enumerate(pairs)]
+    model = SimpleNamespace(
+        name="stub", _season=2026, hfa=SimpleNamespace(value=2.0), preseason=None,
+        start_season=lambda *a: None, update_week=lambda *a: None, primary_qb=lambda t: None,
+        ratings=lambda: dict.fromkeys(teams, 0.0), rating_with=lambda t, qb: 0.0, injury_cost=lambda *a: 0.0,
+        breakdown=lambda t: dict.fromkeys(("offense", "defense", "special_teams", "scoring"), 0.0),
+        predict=lambda g: 0.0, preseason_rating=lambda t: 0.0,
+    )
+    monkeypatch.setattr(report.backtest, "run", lambda *a, **k: [])
+    monkeypatch.setattr(report.market, "implied_ratings", lambda *a: ({}, 0.0))
+    monkeypatch.setattr(report.notes, "attach", lambda *a: {})
+    data = report.build(model, games, 2026, 1, teams, {"rating_sd": [[1, 22, 3.7]], "game_sd": 13.5})
+    by_team = {t["team"]: t for t in data["teams"]}
+    # Every game has one winner, and the finished one has a known winner.
+    assert sum(t["odds"]["projected_wins"] for t in data["teams"]) == pytest.approx(32, abs=0.5)
+    assert by_team[pairs[0][1]]["odds"]["projected_wins"] == 1.0
+    assert by_team[pairs[0][0]]["odds"]["projected_wins"] == 1.0
+    # The record shown still covers completed weeks only.
+    assert by_team[pairs[0][1]]["wins"] == 0
