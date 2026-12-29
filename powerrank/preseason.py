@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 
@@ -35,6 +36,8 @@ from powerrank.models.epa import FEATURES, GAME_COMPONENTS, PLAY_COMPONENTS, Epa
 from powerrank.models.qb import QbTracker
 
 VETERAN_STARTS = 16
+# The saved draft picks are renewed this often, so each spring's draft gets in.
+DRAFT_MAX_AGE_DAYS = 30
 # Draft picks from Pro Football Reference use their own abbreviations.
 DRAFT_ALIASES = {
     "GNB": "GB", "KAN": "KC", "LAR": "LA", "LVR": "LV", "NOR": "NO", "NWE": "NE",
@@ -51,14 +54,23 @@ def pick_value(pick: int) -> float:
 
 def draft_values(refresh: bool = False) -> dict[tuple[int, str], float]:
     path = CACHE_DIR / "draft_picks.parquet"
-    if path.exists() and not refresh:
+    fresh = path.exists() and time.time() - path.stat().st_mtime < DRAFT_MAX_AGE_DAYS * 86400
+    if fresh and not refresh:
         df = pl.read_parquet(path)
     else:
         import nflreadpy
 
-        df = nflreadpy.load_draft_picks().select("season", "pick", "team")
-        CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        df.write_parquet(path)
+        try:
+            df = nflreadpy.load_draft_picks().select("season", "pick", "team")
+        except Exception as exc:
+            # The old copy still works, and the next run tries again.
+            if not path.exists():
+                raise
+            print(f"keeping the saved draft picks ({type(exc).__name__})")
+            df = pl.read_parquet(path)
+        else:
+            CACHE_DIR.mkdir(parents=True, exist_ok=True)
+            df.write_parquet(path)
     totals: dict[tuple[int, str], float] = defaultdict(float)
     for r in df.iter_rows(named=True):
         totals[(r["season"], DRAFT_ALIASES.get(r["team"], r["team"]))] += pick_value(r["pick"])

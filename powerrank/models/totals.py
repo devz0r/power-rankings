@@ -15,7 +15,9 @@ Inputs, all known before kickoff:
     margin model (a backup QB lowers his team's scoring)
   - roof: dome or closed roof, and outdoor games late in the season (a
     stand-in for cold and wind; actual weather is only recorded after games
-    and is missing for most recent ones, so it can't be used fairly)
+    and is missing for most recent ones, so it can't be used fairly).
+    Retractable roofs are listed only after the game, so until then they
+    count as closed as often as they have been lately
 
 The weights are fitted by regressing actual totals on these pre-game
 features over the training seasons, like the margin model's weights.
@@ -39,6 +41,8 @@ FEATURES = (
 )
 INDOOR = {"dome", "closed"}
 LATE_WEEK = 13
+# Home games to look back on for how often a retractable roof is closed.
+ROOF_WINDOW = 40
 PAIRS = (("off_pts", "def_pts"), ("off_pace", "def_pace"))
 
 
@@ -53,6 +57,8 @@ class ScoringTracker:
         self.carryover = carryover
         self.totals: deque[int] = deque(maxlen=window)
         self._total = 0
+        # Whether each team's recent home games were indoors.
+        self._roofs: dict[str, deque[bool]] = defaultdict(lambda: deque(maxlen=ROOF_WINDOW))
         self._ridge: tuple[OffenseDefenseRidge, ...] = ()
         # Solved only when asked for; None means games were added since.
         self._ratings: dict[str, dict[str, float]] | None = {}
@@ -60,6 +66,14 @@ class ScoringTracker:
     @property
     def level(self) -> float:
         return self._total / len(self.totals) if len(self.totals) >= 50 else 42.0
+
+    def indoor(self, game: Game) -> float:
+        """1 for a dome or closed roof, 0 for outdoors or an open one. If the
+        roof isn't listed yet, how often this team's home games are indoors."""
+        if game.roof is not None:
+            return 1.0 if game.roof in INDOOR else 0.0
+        seen = () if game.neutral else self._roofs.get(game.home, ())
+        return sum(seen) / len(seen) if seen else 0.0
 
     def start_season(self, season: int, teams: set[str]) -> None:
         last = self.ratings
@@ -88,6 +102,8 @@ class ScoringTracker:
                 self._total -= self.totals[0]
             self.totals.append(g.home_score + g.away_score)
             self._total += self.totals[-1]
+            if g.roof is not None and not g.neutral:
+                self._roofs[g.home].append(g.roof in INDOOR)
             plays = self._plays(g)
             for off, dfn, pts in ((g.home, g.away, g.home_score), (g.away, g.home, g.away_score)):
                 points.append((off, dfn, 0.0, float(pts), 1.0))
@@ -130,7 +146,7 @@ def features(game: Game, tracker: ScoringTracker, epa) -> dict[str, float]:
     def pair(key: str) -> float:
         return ef[h][key] + ef[a][key]
 
-    indoor = 1.0 if game.roof in INDOOR else 0.0
+    indoor = tracker.indoor(game)
     return {
         "level": tracker.level,
         "points": both("off_pts", "def_pts"),
@@ -140,7 +156,7 @@ def features(game: Game, tracker: ScoringTracker, epa) -> dict[str, float]:
         "def_pass": pair("def_pass"),
         "def_rush": pair("def_rush"),
         "indoor": indoor,
-        "late_outdoor": 1.0 if (not indoor and game.week >= LATE_WEEK) else 0.0,
+        "late_outdoor": 1.0 - indoor if game.week >= LATE_WEEK else 0.0,
         "qb": epa.qb_adjustment(h, game.home_qb) + epa.qb_adjustment(a, game.away_qb),
         "injuries": epa.missing(game.season, game.week, h) + epa.missing(game.season, game.week, a),
     }
