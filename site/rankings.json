@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-30T01:50:00+00:00",
+  "generated": "2026-12-30T21:07:23+00:00",
   "season": 2026,
   "through_week": 16,
   "next_week": 17,
   "model": "epa",
   "home_field": 1.92,
-  "vegas_home_field": 1.49,
+  "vegas_home_field": 1.55,
   "rating_sd": 3.71,
   "game_sd": 13.44,
   "strength_of_record_reference": 4.26,
@@ -82,8 +82,8 @@
         "win_conference": 0.358,
         "win_super_bowl": 0.198
       },
-      "vegas_rating": 7.45,
-      "vegas_difference": -0.18,
+      "vegas_rating": 7.47,
+      "vegas_difference": -0.2,
       "note_hash": "b1dbef550065687b",
       "note": "Still No. 1 at +7.3 points, even after a 20-9 loss at Kansas City. The offense (+3.7 points) remains the best unit, and the Eagles (ranked #30) come to town in week 17 as 16.3-point underdogs.",
       "note_source": "ai"
@@ -161,7 +161,7 @@
         "win_super_bowl": 0.081
       },
       "vegas_rating": 6.03,
-      "vegas_difference": 1.15,
+      "vegas_difference": 1.14,
       "note_hash": "b17cc66d081e1fe0",
       "note": "Four straight wins, the latest 20-13 over the Rams, move Seattle up to No. 2. The defense (+2.1 points) leads the way, and the Panthers are next on the road, with Seattle favored by 3.8.",
       "note_source": "ai"
@@ -235,11 +235,11 @@
         "make_playoffs": 1.0,
         "win_division": 1.0,
         "top_seed": 0.015,
-        "win_conference": 0.225,
-        "win_super_bowl": 0.115
+        "win_conference": 0.224,
+        "win_super_bowl": 0.116
       },
-      "vegas_rating": 3.71,
-      "vegas_difference": 2.56,
+      "vegas_rating": 3.68,
+      "vegas_difference": 2.58,
       "note_hash": "c92c213bea2fda15",
       "note": "Jacksonville has already locked up the playoffs and the division at 11-4, and the model likes them 2.6 points more than Vegas does. They won 3 straight, the latest 30-24 at Dallas, and the defense (+1.9 points) leads the way.",
       "note_source": "ai"
@@ -304,7 +304,7 @@
         "week": 13,
         "opponent_rating": -3.2
       },
-      "remaining_schedule": -4.15,
+      "remaining_schedule": -5.08,
       "remaining_schedule_rank": 28,
       "chance_best": 0.109,
       "chance_top5": 0.502,
@@ -313,11 +313,11 @@
         "make_playoffs": 1.0,
         "win_division": 1.0,
         "top_seed": 0.985,
-        "win_conference": 0.381,
+        "win_conference": 0.38,
         "win_super_bowl": 0.183
       },
-      "vegas_rating": 7.62,
-      "vegas_difference": -1.67,
+      "vegas_rating": 7.38,
+      "vegas_difference": -1.42,
       "note_hash": "7a58b6631c0c6384",
       "note": "Buffalo is 13-2 and holds the top strength of record rank at 1. A 24-20 win at Denver made it three straight, and the offense (+3.2 points) does the heavy lifting while the defense sits at -0.6 points.",
       "note_source": "ai"
@@ -394,8 +394,8 @@
         "win_conference": 0.161,
         "win_super_bowl": 0.086
       },
-      "vegas_rating": 2.42,
-      "vegas_difference": 2.82,
+      "vegas_rating": 2.47,
+      "vegas_difference": 2.78,
       "note_hash": "02fd8396bf6b9cd6",
       "note": "Detroit is 12-3 and has won 4 straight, the latest a 17-10 grind past the Giants. The offense (+2.8 points) carries them, and the model likes them 2.8 points more than Vegas does, even as underdogs at Chicago.",
       "note_source": "ai"
@@ -470,12 +470,12 @@
         "win_division": 0.549,
         "top_seed": 0.043,
         "win_conference": 0.161,
-        "win_super_bowl": 0.086
+        "win_super_bowl": 0.085
       },
-      "vegas_rating": 6.03,
-      "vegas_difference": -0.9,
-      "note_hash": "7e82d01456c75401",
-      "note": "A 21-19 win over the Packers lifts Chicago to No. 6 and 12-3. The Lions visit in week 17 for a game with the division in play, and the Bears are favored by 1.8.",
+      "vegas_rating": 6.0,
+      "vegas_difference": -0.88,
+      "note_hash": "83223775adbf009e",
+      "note": "Twelve wins and a 100 percent playoff chance, yet the Bears are a one-point favorite at home next week against the Lions (ranked #5). They edged the Packers 21-19 and moved up to #6, with the offense (+1.3 points) their best unit.",
       "note_source": "ai"
     },
     {
@@ -550,8 +550,8 @@
         "win_conference": 0.017,
         "win_super_bowl": 0.011
       },
-      "vegas_rating": 4.25,
-      "vegas_difference": 0.82,
+      "vegas_rating": 4.26,
+      "vegas_difference": 0.81,
       "note_hash": "1ffaf4f5c36ae6ec",
       "note": "The Rams fall two spots to No. 7 after a 20-13 loss in Seattle left them 8-7. Their playoff odds are down to 16 percent, and special teams (-0.4 points) is the weak spot.",
       "note_source": "ai"
@@ -628,8 +628,8 @@
         "win_conference": 0.122,
         "win_super_bowl": 0.058
       },
-      "vegas_rating": 5.52,
-      "vegas_difference": -0.81,
+      "vegas_rating": 5.57,
+      "vegas_difference": -0.86,
       "note_hash": "a130fc82e593ac96",
       "note": "Kansas City beat the top-ranked 49ers 20-9 at home and held at No. 8. The Chiefs are 10-5 with a +0.9 rating bump, and they are 7.2-point favorites at the Chargers.",
       "note_source": "ai"
@@ -706,10 +706,10 @@
         "win_conference": 0.091,
         "win_super_bowl": 0.039
       },
-      "vegas_rating": 5.13,
-      "vegas_difference": -2.44,
-      "note_hash": "87a865f3d937daca",
-      "note": "Cincinnati hung 41 on the Colts and climbed to 9th. At 10-5 with a 94% shot at the division, they're led by an offense at +2.1 points, though the defense (-0.9 points) is still the drag.",
+      "vegas_rating": 5.35,
+      "vegas_difference": -2.67,
+      "note_hash": "5c4134e188406b63",
+      "note": "Cincinnati hung 41-23 on the Colts away from home and climbed two spots to #9. The offense (+2.1 points) carries them, but the model rates them 2.7 points lower than the betting market does.",
       "note_source": "ai"
     },
     {
@@ -784,8 +784,8 @@
         "win_conference": 0.001,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": 3.78,
-      "vegas_difference": -1.31,
+      "vegas_rating": 3.76,
+      "vegas_difference": -1.29,
       "note_hash": "8242f7a035dfd27a",
       "note": "Green Bay stays at No. 10 but lost 21-19 in Chicago and is down to 1 percent for the playoffs. The offense (+1.1 points) is solid, and the Texans visit next.",
       "note_source": "ai"
@@ -862,8 +862,8 @@
         "win_conference": 0.062,
         "win_super_bowl": 0.03
       },
-      "vegas_rating": 3.83,
-      "vegas_difference": -1.46,
+      "vegas_rating": 3.86,
+      "vegas_difference": -1.49,
       "note_hash": "0645add3d299e6b7",
       "note": "Minnesota dropped two spots to No. 11 after a 17-10 home loss to Washington. At 10-5 they're 96 percent to make the playoffs, but the offense is -1.7 points and the Jets are next.",
       "note_source": "ai"
@@ -940,8 +940,8 @@
         "win_conference": 0.11,
         "win_super_bowl": 0.043
       },
-      "vegas_rating": 3.6,
-      "vegas_difference": -1.34,
+      "vegas_rating": 3.42,
+      "vegas_difference": -1.17,
       "note_hash": "6c1a6fac154d18ed",
       "note": "Denver stays at No. 12 after a 24-20 home loss to Buffalo, though they're still 11-4 with a 74 percent shot at the division. The offense rates -0.0 points, and the Patriots are next.",
       "note_source": "ai"
@@ -1018,8 +1018,8 @@
         "win_conference": 0.067,
         "win_super_bowl": 0.029
       },
-      "vegas_rating": 0.84,
-      "vegas_difference": 0.63,
+      "vegas_rating": 0.83,
+      "vegas_difference": 0.64,
       "note_hash": "efd617b5bb63f9d4",
       "note": "Carolina has won three straight, the latest 16-6 at Pittsburgh, and the Panthers are sitting at 100 percent for the division. Seattle visits in week 17, and the model has Carolina as 3.8-point underdogs.",
       "note_source": "ai"
@@ -1096,8 +1096,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": 2.85,
-      "vegas_difference": -1.84,
+      "vegas_rating": 2.86,
+      "vegas_difference": -1.85,
       "note_hash": "44af5af7e418f641",
       "note": "Houston gained two spots to No. 14 after a 17-13 win in Philadelphia, with injuries adding 2.0 points. At 6-9 they are out of the playoffs, and the defense (+0.8 points) is the best unit.",
       "note_source": "ai"
@@ -1252,8 +1252,8 @@
         "win_conference": 0.014,
         "win_super_bowl": 0.005
       },
-      "vegas_rating": -1.35,
-      "vegas_difference": 1.04,
+      "vegas_rating": -1.3,
+      "vegas_difference": 0.99,
       "note_hash": "c6b748d17db0e7eb",
       "note": "Washington climbed two spots to No. 16 with a 17-10 win at Minnesota. Injuries added 1.3 points, and the division odds are 22 percent heading to Jacksonville as 8.5-point underdogs.",
       "note_source": "ai"
@@ -1330,8 +1330,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": 0.36,
-      "vegas_difference": -0.97,
+      "vegas_rating": 0.21,
+      "vegas_difference": -0.83,
       "note_hash": "04f840b98b5e14cb",
       "note": "Dallas has lost four straight, the latest a 30-24 home loss to Jacksonville. The offense (+2.4 points) is fine, but the defense at -2.6 points is the problem, and the Cowboys are 5-10.",
       "note_source": "ai"
@@ -1402,7 +1402,7 @@
       "chance_top5": 0.026,
       "odds": {
         "projected_wins": 6.7,
-        "make_playoffs": 0.007,
+        "make_playoffs": 0.005,
         "win_division": 0.0,
         "top_seed": 0.0,
         "win_conference": 0.0,
@@ -1410,8 +1410,8 @@
       },
       "vegas_rating": -1.92,
       "vegas_difference": 0.58,
-      "note_hash": "403069776fe35c4c",
-      "note": "A 34-0 home win over the Patriots lifted the Jets one spot to No. 18, and their rating rose 2.0 points. Special teams (+0.7 points) is the best unit, and the Vikings visit next.",
+      "note_hash": "8d22f0a13a3069e2",
+      "note": "A 34-0 win over the Patriots lifted the Jets just one spot, to #18, and the rating still gained 2.0 points. They're out of the playoff picture at 6-9, with the Vikings (ranked #11) coming to town as a 1.8-point favorite.",
       "note_source": "ai"
     },
     {
@@ -1486,8 +1486,8 @@
         "win_conference": 0.024,
         "win_super_bowl": 0.009
       },
-      "vegas_rating": -2.04,
-      "vegas_difference": -0.42,
+      "vegas_rating": -1.88,
+      "vegas_difference": -0.58,
       "note_hash": "3f478505b01fa905",
       "note": "The Giants rose four spots to No. 19 despite a 17-10 loss in Detroit, helped by injuries (+2.6 points). They're 8-6-1 with a 78 percent division chance and visit Dallas next.",
       "note_source": "ai"
@@ -1552,22 +1552,22 @@
         "week": 16,
         "opponent_rating": -2.0
       },
-      "remaining_schedule": -4.27,
+      "remaining_schedule": -5.2,
       "remaining_schedule_rank": 29,
       "chance_best": 0.0,
       "chance_top5": 0.01,
       "odds": {
         "projected_wins": 9.2,
-        "make_playoffs": 0.823,
+        "make_playoffs": 0.841,
         "win_division": 0.0,
         "top_seed": 0.0,
-        "win_conference": 0.048,
+        "win_conference": 0.049,
         "win_super_bowl": 0.021
       },
-      "vegas_rating": -1.61,
-      "vegas_difference": -0.97,
-      "note_hash": "d1d2f97758b031ec",
-      "note": "New England fell three spots to No. 20 after a 34-0 loss to the Jets. Their quarterback situation sits 3.2 points below the usual, and they are 8-7 with 82 percent playoff odds.",
+      "vegas_rating": -1.52,
+      "vegas_difference": -1.06,
+      "note_hash": "9ee4066380f27064",
+      "note": "Getting shut out 34-0 by the Jets cost New England three spots, to #20. With Tommy DeVito starting, the model puts them 3.2 points below their usual quarterback situation, and the Broncos (ranked #12) visit next.",
       "note_source": "ai"
     },
     {
@@ -1642,8 +1642,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -1.99,
-      "vegas_difference": -0.67,
+      "vegas_rating": -2.17,
+      "vegas_difference": -0.48,
       "note_hash": "8131888641c2e861",
       "note": "Baltimore beat Cleveland 23-20 at home but fell a spot to No. 21 at 5-9-1. The quarterback situation is 1.0 points below usual, and the Ravens visit Cincinnati as 7.3-point underdogs.",
       "note_source": "ai"
@@ -1720,8 +1720,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -2.43,
-      "vegas_difference": -1.72,
+      "vegas_rating": -2.48,
+      "vegas_difference": -1.67,
       "note_hash": "bcdecaf3a067001f",
       "note": "New Orleans jumped five spots to 22nd by beating Arizona 41-16 at home. At 5-10 they're still a -4.2 team, and the offense (-0.8 points) is the weak spot heading to Atlanta.",
       "note_source": "ai"
@@ -1798,8 +1798,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -4.77,
-      "vegas_difference": 0.4,
+      "vegas_rating": -4.61,
+      "vegas_difference": 0.24,
       "note_hash": "d5e6238cdef9994a",
       "note": "Atlanta fell two spots after a 26-9 home loss to Tampa Bay. The quarterback situation cost them 0.9 points this week, and the offense (-2.1 points) is the biggest problem at 4-11.",
       "note_source": "ai"
@@ -1876,8 +1876,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -3.64,
-      "vegas_difference": -0.76,
+      "vegas_rating": -3.61,
+      "vegas_difference": -0.79,
       "note_hash": "81aca825212f29e5",
       "note": "The Chargers are 3-12 and at No. 24 after a 22-20 win over Miami. The offense is -2.2 points, and the Chiefs come to town as 7.2-point favorites.",
       "note_source": "ai"
@@ -1948,16 +1948,16 @@
       "chance_top5": 0.003,
       "odds": {
         "projected_wins": 8.8,
-        "make_playoffs": 0.365,
+        "make_playoffs": 0.354,
         "win_division": 0.041,
         "top_seed": 0.0,
-        "win_conference": 0.007,
-        "win_super_bowl": 0.002
+        "win_conference": 0.006,
+        "win_super_bowl": 0.001
       },
-      "vegas_rating": -2.9,
-      "vegas_difference": -1.61,
-      "note_hash": "39055369fb3cf45b",
-      "note": "Cleveland moved up a spot to No. 25 despite a 23-20 loss in Baltimore. The Browns are 8-7 with 36 percent playoff odds, and the offense (-1.9 points) holds them back.",
+      "vegas_rating": -2.65,
+      "vegas_difference": -1.85,
+      "note_hash": "5764b78da6cf3e82",
+      "note": "Cleveland lost 23-20 at Baltimore but still crept up to #25 at 8-7, with a 35 percent playoff chance. The offense (-1.9 points) is the drag, and Shedeur Sanders is projected to start against the Colts.",
       "note_source": "ai"
     },
     {
@@ -2032,8 +2032,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -5.98,
-      "vegas_difference": 1.07,
+      "vegas_rating": -6.15,
+      "vegas_difference": 1.25,
       "note_hash": "9ceadb066a3a3f97",
       "note": "Indianapolis lost 41-23 at home to Cincinnati and slid to No. 26 at 4-11. The offense is -1.6 points, and the quarterback situation is 1.1 points below usual.",
       "note_source": "ai"
@@ -2104,16 +2104,16 @@
       "chance_top5": 0.003,
       "odds": {
         "projected_wins": 9.4,
-        "make_playoffs": 0.809,
+        "make_playoffs": 0.803,
         "win_division": 0.019,
         "top_seed": 0.0,
         "win_conference": 0.017,
         "win_super_bowl": 0.004
       },
-      "vegas_rating": -1.61,
-      "vegas_difference": -3.39,
-      "note_hash": "84a245805f7503dc",
-      "note": "Pittsburgh is 8-6-1 with an 81% playoff chance, yet the model has them 27th at -5.0 points. Will Howard's start leaves them 3.7 points below their usual quarterback situation, and the offense is -1.9 points. They're underdogs by 0.3 at the Titans in week 17.",
+      "vegas_rating": -1.67,
+      "vegas_difference": -3.33,
+      "note_hash": "deb162ab75ea9ef5",
+      "note": "The Steelers fell five spots to #27 after a 16-6 home loss to the Panthers (ranked #13). With Will Howard starting, the model puts them 3.7 points below their usual quarterback situation, though they still have an 80 percent playoff chance.",
       "note_source": "ai"
     },
     {
@@ -2188,10 +2188,10 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -3.15,
-      "vegas_difference": -3.03,
-      "note_hash": "1b29a9e51b539b98",
-      "note": "Las Vegas beat Tennessee 16-10 and rose a spot to No. 28. The model rates them 3.0 points lower than the market does, and they're favored by 1.6 at Arizona.",
+      "vegas_rating": -3.32,
+      "vegas_difference": -2.86,
+      "note_hash": "13fa899178c53d80",
+      "note": "Las Vegas beat the Titans 16-10 and rose one spot to #28, but the point differential is still -67. The defense (-1.2 points) is the weak spot, and they're a 1.6-point favorite at the Cardinals.",
       "note_source": "ai"
     },
     {
@@ -2266,8 +2266,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -5.62,
-      "vegas_difference": -0.98,
+      "vegas_rating": -5.7,
+      "vegas_difference": -0.9,
       "note_hash": "6e12662085ba68b6",
       "note": "Tennessee lost 16-10 in Las Vegas and fell to No. 29 at 3-12. The defense is -1.8 points, but the Titans are 0.3-point favorites at home against Pittsburgh.",
       "note_source": "ai"
@@ -2344,8 +2344,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -5.96,
-      "vegas_difference": -1.14,
+      "vegas_rating": -5.98,
+      "vegas_difference": -1.13,
       "note_hash": "35b640d82dc1f313",
       "note": "Philadelphia has lost four straight, the latest 17-13 to Houston, and sits 4-11. The offense is -2.2 points, and a trip to San Francisco has them as 16.3-point underdogs.",
       "note_source": "ai"
@@ -2370,7 +2370,7 @@
         -13.6,
         -4.1
       ],
-      "healthy_rating": -6.95,
+      "healthy_rating": -8.81,
       "starter": "Kyle McCord",
       "breakdown": {
         "offense": -2.5,
@@ -2422,8 +2422,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -9.6,
-      "vegas_difference": 0.79,
+      "vegas_rating": -9.43,
+      "vegas_difference": 0.62,
       "note_hash": "1658b30abbdff5d0",
       "note": "Miami moved up a spot to No. 31 despite a 22-20 home loss to the Chargers, its ninth straight. At 1-14, the offense (-2.5 points) is the weak spot, and the Bills visit next.",
       "note_source": "ai"
@@ -2500,8 +2500,8 @@
         "win_conference": 0.0,
         "win_super_bowl": 0.0
       },
-      "vegas_rating": -8.76,
-      "vegas_difference": -0.89,
+      "vegas_rating": -8.68,
+      "vegas_difference": -0.97,
       "note_hash": "7fa3fd35310ad61f",
       "note": "Arizona is last at 32nd, and the 41-16 loss to the Saints didn't help. The -9.7 rating and a point differential of -187 tell the story, and this week's starter puts them 2.1 points below their usual quarterback situation.",
       "note_source": "ai"
@@ -2517,7 +2517,7 @@
       "away_starter": "Jacoby Brissett",
       "model_line": 7.3,
       "home_win_probability": 0.706,
-      "market_line": 10.5,
+      "market_line": 11.5,
       "starter_warning": null,
       "model_total": 48.2,
       "market_total": 51.5,
@@ -2571,7 +2571,7 @@
       "away_starter": "Josh Allen",
       "model_line": -12.8,
       "home_win_probability": 0.17,
-      "market_line": -16.5,
+      "market_line": -15.5,
       "starter_warning": null,
       "model_total": 44.7,
       "market_total": 43.5,
@@ -2589,7 +2589,7 @@
       "away_starter": "Anthony Richardson",
       "model_line": 2.3,
       "home_win_probability": 0.569,
-      "market_line": 4.5,
+      "market_line": 5.5,
       "starter_warning": null,
       "model_total": 38.2,
       "market_total": 40.5,
@@ -2628,7 +2628,7 @@
       "market_line": -4.5,
       "starter_warning": null,
       "model_total": 38.8,
-      "market_total": 37.5,
+      "market_total": 38.5,
       "projected_score": {
         "home": 18.5,
         "away": 20.3
@@ -2643,7 +2643,7 @@
       "away_starter": "Spencer Rattler",
       "model_line": 1.7,
       "home_win_probability": 0.55,
-      "market_line": -3.0,
+      "market_line": -2.5,
       "starter_warning": null,
       "model_total": 42.8,
       "market_total": 44.5,
@@ -2661,7 +2661,7 @@
       "away_starter": "J.J. McCarthy",
       "model_line": 3.8,
       "home_win_probability": 0.61,
-      "market_line": 3.5,
+      "market_line": 3.0,
       "starter_warning": null,
       "model_total": 51.9,
       "market_total": 53.5,
@@ -2682,7 +2682,7 @@
       "market_line": -2.5,
       "starter_warning": null,
       "model_total": 36.9,
-      "market_total": 37.5,
+      "market_total": 38.5,
       "projected_score": {
         "home": 18.6,
         "away": 18.3
@@ -2715,7 +2715,7 @@
       "away_starter": "Fernando Mendoza",
       "model_line": -1.6,
       "home_win_probability": 0.454,
-      "market_line": -6.0,
+      "market_line": -5.5,
       "starter_warning": null,
       "model_total": 42.9,
       "market_total": 46.5,
@@ -2754,7 +2754,7 @@
       "market_line": 16.5,
       "starter_warning": null,
       "model_total": 43.1,
-      "market_total": 40.5,
+      "market_total": 41.5,
       "projected_score": {
         "home": 29.7,
         "away": 13.4
@@ -2769,7 +2769,7 @@
       "away_starter": "Bo Nix",
       "model_line": -2.9,
       "home_win_probability": 0.414,
-      "market_line": -3.0,
+      "market_line": -2.5,
       "starter_warning": null,
       "model_total": 41.2,
       "market_total": 38.5,
@@ -2798,8 +2798,8 @@
     }
   ],
   "note_counts": {
-    "reused": 31,
-    "ai": 1,
+    "reused": 25,
+    "ai": 7,
     "template": 0
   }
 }
