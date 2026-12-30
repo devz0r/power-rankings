@@ -1,7 +1,13 @@
+import os
 import random
+import sys
+import time
+from types import SimpleNamespace
 
+import polars as pl
 import pytest
 
+from powerrank import preseason
 from powerrank.data import Game
 from powerrank.models.epa import FEATURES
 from powerrank.preseason import Preseason, SeasonEstimates, offseason_info
@@ -87,3 +93,29 @@ def test_projections_are_centered():
     projected = pre.project(2030, teams)
     for f in FEATURES:
         assert sum(projected[t][f] for t in teams) == pytest.approx(0.0, abs=1e-9)
+
+
+def test_saved_draft_picks_renew_monthly(tmp_path, monkeypatch):
+    path = tmp_path / "draft_picks.parquet"
+    monkeypatch.setattr(preseason, "CACHE_DIR", tmp_path)
+
+    def save(days: float) -> None:
+        pl.DataFrame({"season": [2025], "pick": [1], "team": ["GNB"]}).write_parquet(path)
+        then = time.time() - days * 86400
+        os.utime(path, (then, then))
+
+    def source(load) -> None:
+        monkeypatch.setitem(sys.modules, "nflreadpy", SimpleNamespace(load_draft_picks=load))
+
+    source(lambda: pl.DataFrame({"season": [2025, 2026], "pick": [1, 1], "team": ["GNB", "KAN"]}))
+    save(days=5)
+    assert set(preseason.draft_values()) == {(2025, "GB")}
+    save(days=40)
+    assert set(preseason.draft_values()) == {(2025, "GB"), (2026, "KC")}
+
+    def fail():
+        raise ConnectionError
+
+    source(fail)
+    save(days=40)
+    assert set(preseason.draft_values()) == {(2025, "GB")}

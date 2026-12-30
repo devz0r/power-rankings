@@ -87,3 +87,17 @@ def test_solve_and_predict_round_trip():
     weights = T.solve(rows)
     assert weights["points"] == pytest.approx(2.0)
     assert T.predict(weights, rows[3][1]) == pytest.approx(rows[3][2])
+
+
+def test_unlisted_roof_counts_as_closed_as_often_as_it_has_been():
+    tracker = T.ScoringTracker()
+    home = [g for g in season() if g.home == "BBB"]
+    tracker.start_season(2020, set(OFFENSE))
+    tracker.update_week([replace(home[0], roof="closed"), replace(home[1], roof="closed"),
+                         replace(home[2], roof="closed"), replace(home[0], roof="open")])
+    upcoming = replace(home[0], roof=None, home_score=None, away_score=None, week=T.LATE_WEEK)
+    f = T.features(upcoming, tracker, FakeEpa())
+    assert (f["indoor"], f["late_outdoor"]) == (0.75, 0.25)
+    # A listed roof wins, and a neutral site says nothing about the home team's stadium.
+    assert T.features(replace(upcoming, roof="open"), tracker, FakeEpa())["indoor"] == 0.0
+    assert T.features(replace(upcoming, neutral=True), tracker, FakeEpa())["indoor"] == 0.0
